@@ -11,6 +11,8 @@ Lists what changes are in the build.
 
 ## IGEL ICG
 
+- [12.15.110](Readme-12.15.110.txt) 27-November-2026
+- [12.15.100](Readme-12.15.100.txt) 16-November-2026
 - [12.14.100](Readme-12.14.100.txt) 09-September-2026
 - [12.13.100](Readme-12.13.100.txt) 31-July-2026
 - [12.12.100](Readme-12.12.100.txt) 10-June-2026

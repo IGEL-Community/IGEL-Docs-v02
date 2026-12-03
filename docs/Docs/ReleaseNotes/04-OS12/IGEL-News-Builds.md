@@ -146,6 +146,7 @@ Release Notes of installable IGEL OS 12 base system
 ```
 	- Added thirdparty mediatek mt76 WiFi drivers and added a registry key to use them (not in use on default)
 ```
+
 | Parameter | Registry | Range | Value |
 | ------ | ------ | ------ | ------ |
 | `Prefer thirdparty WLAN mediatek mt76 driver instead of in kernel one.` | `network.drivers.mediatek.prefer_thirdparty_mt76` | [Auto][Yes][No] | *Auto* |

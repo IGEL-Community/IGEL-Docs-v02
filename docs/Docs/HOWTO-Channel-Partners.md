@@ -19,7 +19,7 @@ This is a comment section. update
 
 ----------
 
-## Technical quickstart
+## Technical Quickstart
 
 Your path to hands-on testing with IGEL OS and the IGEL Universal Management Suite
 (UMS).

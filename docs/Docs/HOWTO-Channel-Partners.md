@@ -18,6 +18,41 @@ This is a comment section
 
 ----------
 
+## Technical quickstart
+
+Your path to hands-on testing with IGEL OS and the IGEL Universal Management Suite
+(UMS).
+
+### Learn - IGEL Academy - learn.igel.com
+
+- Register and complete the free, approximately 2-hour IGEL Certified Professional (ICP) course.
+- Even if previously certified, revisit the refreshed content for licensing, software and account guidance.
+- IGEL Academy - [learn.igel.com](https://learn.igel.com)
+
+### Access - IGEL Customer Portal - support.igel.com/csm
+
+- Create your main IGEL services account here. This also grants access to software downloads through the IGEL App Portal.
+- IGEL App Portal: [app.igel.com](https://app.igel.com)
+
+### License - IGEL Licensing Portal - activation.igel.com
+
+- Register for a separate licensing account. Use this portal to manage licenses and connect your UMS environment.
+- IGEL Licensing Portal: [activation.igel.com](https://activation.igel.com)
+
+### Start Testing - 90-day evaluations
+
+- IGEL OS: Activate the built-in 90-day evaluation directly on the endpoint
+- IGEL UMS: Connect UMS to the Licensing Portal, then ask your IGEL presales contact to assign a 90-day evaluation license
+
+**NOTES:**
+
+- Interested in full NFR licenses? Contact your IGEL channel team for more information.
+- Questions? Reach out to your IGEL channel presales contact.
+
+----------
+
+----------
+
 ## IGEL Sales Playbooks - Your home for IGEL's AI-assisted sales tools
 
 - Practical playbooks for IGEL use cases and our partner ecosystem, Built to be used, not admired.

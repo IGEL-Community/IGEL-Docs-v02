@@ -1,8 +1,9 @@
 # HOWTO Channel and MSP Partners
 
 <!---
-This is a comment section
+This is a comment section. update
 -->
+
 ## [IGEL Velocity Partner Program](https://www.igel.com/velocity-partner-program/)
 
 ## IGEL Velocity Partner Level

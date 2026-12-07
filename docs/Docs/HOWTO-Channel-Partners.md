@@ -33,7 +33,7 @@ Your path to hands-on testing with IGEL OS and the IGEL Universal Management Sui
 ### Access - IGEL Customer Portal - support.igel.com/csm
 
 - Create your main IGEL services account here. This also grants access to software downloads through the IGEL App Portal.
-- IGEL App Portal: [app.igel.com](https://app.igel.com)
+- IGEL Custom Portal: [support.igel.com/csm](https://support.igel.com/csm)
 
 ### License - IGEL Licensing Portal - activation.igel.com
 

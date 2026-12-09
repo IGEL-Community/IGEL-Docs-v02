@@ -121,17 +121,18 @@ echo "======== Creating UMS backup ========"
 confirm "create the UMS backup on ${SSH_TO_SERVER}"
 ssh -t "${SSH_TO_SERVER}" \
     'sudo umsadmin-cli --quiet db backup -o /tmp/ums-backup-$(date +%y%m%d%H%M).pbak --full; \
-     sudo chown igelums:igelums /tmp/ums-backup-*.pbak'
+     sudo umsadmin-cli licensing backup -o /tmp/ums-backup-id-$(date +%y%m%d%H%M) --password:file .ssh/.id; \
+     sudo chown igelums:igelums /tmp/ums-backup-*.*bak'
 echo "======== Finished UMS backup ========"
 
 echo "======== Starting - Copying UMS backup ========"
 confirm "copy the backup from ${SSH_TO_SERVER}"
-scp "${SSH_TO_SERVER}:/tmp/ums-backup-*.pbak" .
+scp "${SSH_TO_SERVER}:/tmp/ums-backup-*.*bak" .
 echo "======== Finished - Copying UMS backup ========"
 
 echo "======== Starting - Removing UMS backup ========"
 confirm "remove the backup from ${SSH_TO_SERVER}"
-ssh -t "${SSH_TO_SERVER}" 'rm -f /tmp/ums-backup-*.pbak'
+ssh -t "${SSH_TO_SERVER}" 'rm -f /tmp/ums-backup-*.*bak'
 echo "======== Finished - Removing UMS backup ========"
 EOF
 chmod a+x get-backups-from-ums.sh

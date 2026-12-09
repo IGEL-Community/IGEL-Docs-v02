@@ -2829,8 +2829,12 @@
 
 
 <h1 id="howto-setup-lab-sandbox-environment">HOWTO Setup Lab Sandbox Environment</h1>
+<!---
+This is a comment section
+-->
+
 <hr />
-<p>My 4+ year old home lab server: </p>
+<p>My 6+ year old home lab server: </p>
 <ul>
 <li>Intel NUC (NUC8i3BEH) 32GB RAM and 1TB SSD (such as - Kingston SKC2500M8/1000G)</li>
 </ul>
@@ -2952,18 +2956,18 @@
 <p>Create a folder called igel-lab to hold:</p>
 <ul>
 <li>igel-download/ - <code>Installers (UMS, ICG, IGEL OS)</code></li>
-<li>igel-packages/ - <code>Custom partitions from</code> <a href="https://github.com/IGEL-Community/IGEL-Custom-Partitions">IGEL Community GitHub</a></li>
+<li>igel-app-creator/ - <code>Custom Apps from</code> <a href="https://github.com/IGEL-Community/IGEL-Custom-Partitions">IGEL Community GitHub</a></li>
+<li>igel-packages/ - <code>Custom partitions from</code> <a href="https://github.com/IGEL-Community/IGEL-OS-APP-RECIPES">IGEL Community GitHub</a></li>
 <li>guest-download/ - <code>Installers (Ubuntu, Windows, pfSense, Zenmap)</code></li>
 <li>manuals/ - <code>Manuals (IGEL, VirtualBox, misc. documents)</code></li>
 </ul>
 <p>Download software:</p>
 <ul>
 <li><a href="https://www.virtualbox.org/">VirtualBox</a> and install. IGEL OS 11 / 12 has VirtualBox Guest Additions built in to support shared folders.</li>
-<li>Linux ISO <a href="https://releases.ubuntu.com/18.04/">Ubuntu Desktop 18.04</a></li>
-<li>Linux ISO <a href="https://releases.ubuntu.com/20.04/">Ubuntu Desktop 20.04</a></li>
 <li>Linux ISO <a href="https://releases.ubuntu.com/22.04/">Ubuntu Desktop 22.04</a></li>
-<li>Optional – <a href="https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2019?filetype=ISO">Windows Server 2019 ISO - 180 day trial</a></li>
+<li>Linux ISO <a href="https://releases.ubuntu.com/24.04/">Ubuntu Desktop 24.04</a></li>
 <li>Optional – <a href="https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2022?filetype=ISO">Windows Server 2022 ISO - 180 day trial</a></li>
+<li>Optional – <a href="https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2025?filetype=ISO">Windows Server 2025 ISO - 180 day trial</a></li>
 <li><a href="https://app.igel.com/software">IGEL Software</a> - OS 11 / 12, UMS - Workspace Edition, ICG - Enterprise Management Pack</li>
 <li><a href="https://github.com/IGEL-Community/IGEL-Custom-Partitions">IGEL Community GitHub: Custom Partitions</a></li>
 <li><a href="https://github.com/IGEL-Community/IGEL-OS-APP-RECIPES">IGEL Community GitHub: IGEL OS APP RECIPES</a></li>
@@ -2980,7 +2984,9 @@
 <span class="normal">4</span>
 <span class="normal">5</span>
 <span class="normal">6</span>
-<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>chrony<span class="w"> </span>-y
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>chrony<span class="w"> </span>-y
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>openssh-server<span class="w"> </span>-y
 sudo<span class="w"> </span>apt-get<span class="w"> </span>update<span class="w"> </span>-y
 sudo<span class="w"> </span>apt-get<span class="w"> </span>upgrade<span class="w"> </span>-y
 sudo<span class="w"> </span>apt<span class="w"> </span>autoremove<span class="w"> </span>-y
@@ -2988,6 +2994,13 @@ sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w
 sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>gdebi<span class="w"> </span>-y
 sudo<span class="w"> </span>reboot<span class="w"> </span>now
 </code></pre></div></td></tr></table></div>
+<!---
+Update the following for SSH setup
+https://github.com/IGEL-Community/IGEL-Scripts/tree/main/Script_Source/Server/UMS_Console_Ubuntu_Build
+
+ssh.service not sshd.service in 24.04
+-->
+
 <ul>
 <li>Mount VirtualBox Guest Additions CD image <code>VitrualBox VM &gt; Devices &gt; Insert Guest Additions CD image...</code></li>
 <li>Install VirtualBox Guest Additions <code>cd /media/.../VBox_GA...; sudo ./VBoxLinuxAdditions.run</code></li>

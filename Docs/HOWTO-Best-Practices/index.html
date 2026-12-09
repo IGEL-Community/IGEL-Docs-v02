@@ -2860,7 +2860,8 @@ This is a comment section
 <span class="normal">39</span>
 <span class="normal">40</span>
 <span class="normal">41</span>
-<span class="normal">42</span></pre></div></td><td class="code"><div><pre><span></span><code>cat<span class="w"> </span>&lt;&lt;<span class="w"> </span><span class="s2">"EOF"</span><span class="w"> </span>&gt;<span class="w"> </span>get-backups-from-ums.sh
+<span class="normal">42</span>
+<span class="normal">43</span></pre></div></td><td class="code"><div><pre><span></span><code>cat<span class="w"> </span>&lt;&lt;<span class="w"> </span><span class="s2">"EOF"</span><span class="w"> </span>&gt;<span class="w"> </span>get-backups-from-ums.sh
 <span class="c1">#!/bin/bash</span>
 <span class="c1">#set -x</span>
 <span class="c1">#trap read debug</span>
@@ -2888,17 +2889,18 @@ confirm<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 confirm<span class="w"> </span><span class="s2">"create the UMS backup on </span><span class="si">${</span><span class="nv">SSH_TO_SERVER</span><span class="si">}</span><span class="s2">"</span>
 ssh<span class="w"> </span>-t<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">SSH_TO_SERVER</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span><span class="s1">'sudo umsadmin-cli --quiet db backup -o /tmp/ums-backup-$(date +%y%m%d%H%M).pbak --full; \</span>
-<span class="s1">     sudo chown igelums:igelums /tmp/ums-backup-*.pbak'</span>
+<span class="s1">     sudo umsadmin-cli licensing backup -o /tmp/ums-backup-id-$(date +%y%m%d%H%M) --password:file .ssh/.id; \</span>
+<span class="s1">     sudo chown igelums:igelums /tmp/ums-backup-*.*bak'</span>
 <span class="nb">echo</span><span class="w"> </span><span class="s2">"======== Finished UMS backup ========"</span>
 
 <span class="nb">echo</span><span class="w"> </span><span class="s2">"======== Starting - Copying UMS backup ========"</span>
 confirm<span class="w"> </span><span class="s2">"copy the backup from </span><span class="si">${</span><span class="nv">SSH_TO_SERVER</span><span class="si">}</span><span class="s2">"</span>
-scp<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">SSH_TO_SERVER</span><span class="si">}</span><span class="s2">:/tmp/ums-backup-*.pbak"</span><span class="w"> </span>.
+scp<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">SSH_TO_SERVER</span><span class="si">}</span><span class="s2">:/tmp/ums-backup-*.*bak"</span><span class="w"> </span>.
 <span class="nb">echo</span><span class="w"> </span><span class="s2">"======== Finished - Copying UMS backup ========"</span>
 
 <span class="nb">echo</span><span class="w"> </span><span class="s2">"======== Starting - Removing UMS backup ========"</span>
 confirm<span class="w"> </span><span class="s2">"remove the backup from </span><span class="si">${</span><span class="nv">SSH_TO_SERVER</span><span class="si">}</span><span class="s2">"</span>
-ssh<span class="w"> </span>-t<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">SSH_TO_SERVER</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="s1">'rm -f /tmp/ums-backup-*.pbak'</span>
+ssh<span class="w"> </span>-t<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">SSH_TO_SERVER</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="s1">'rm -f /tmp/ums-backup-*.*bak'</span>
 <span class="nb">echo</span><span class="w"> </span><span class="s2">"======== Finished - Removing UMS backup ========"</span>
 EOF
 chmod<span class="w"> </span>a+x<span class="w"> </span>get-backups-from-ums.sh

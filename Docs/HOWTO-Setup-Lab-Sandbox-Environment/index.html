@@ -1876,13 +1876,47 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#appendix-linux-scripts" class="md-nav__link">
+  <a href="#appendix-linux-notes" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Appendix - Linux Scripts
+        Appendix - Linux Notes
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Appendix - Linux Notes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ubuntu-desktop-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ubuntu Desktop Setup
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ubuntu Desktop Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#setup-ssh-server-etcsshsshd_config" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Setup SSH Server: <code>/etc/ssh/sshd_config</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2994,13 +3028,6 @@ sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w
 sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>gdebi<span class="w"> </span>-y
 sudo<span class="w"> </span>reboot<span class="w"> </span>now
 </code></pre></div></td></tr></table></div>
-<!---
-Update the following for SSH setup
-https://github.com/IGEL-Community/IGEL-Scripts/tree/main/Script_Source/Server/UMS_Console_Ubuntu_Build
-
-ssh.service not sshd.service in 24.04
--->
-
 <ul>
 <li>Mount VirtualBox Guest Additions CD image <code>VitrualBox VM &gt; Devices &gt; Insert Guest Additions CD image...</code></li>
 <li>Install VirtualBox Guest Additions <code>cd /media/.../VBox_GA...; sudo ./VBoxLinuxAdditions.run</code></li>
@@ -3258,11 +3285,62 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">en
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">THINCLIENT</span><span class="p">.</span><span class="n">TCNAME</span><span class="p">,</span><span class="w"> </span><span class="n">HW</span><span class="p">.</span><span class="n">BIOS_VENDOR</span><span class="p">,</span><span class="w"> </span><span class="n">HW</span><span class="p">.</span><span class="n">BIOS_VERSION</span><span class="p">,</span><span class="w"> </span><span class="n">HW</span><span class="p">.</span><span class="n">BIOS_DATE</span><span class="p">,</span><span class="w"> </span><span class="n">FW</span><span class="p">.</span><span class="k">VERSION</span><span class="p">,</span><span class="w"> </span><span class="n">THINCLIENT</span><span class="p">.</span><span class="n">PRODUCTID</span><span class="p">,</span><span class="w"> </span><span class="n">THINCLIENT</span><span class="p">.</span><span class="n">LASTKNOWNIP</span><span class="p">,</span><span class="w"> </span><span class="n">THINCLIENT</span><span class="p">.</span><span class="n">LAST_INFO_UPDATETIME</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">THINCLIENT</span><span class="w"> </span><span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">FIRMWARE</span><span class="w"> </span><span class="n">FW</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">THINCLIENT</span><span class="p">.</span><span class="n">FIRMWAREID</span><span class="o">=</span><span class="n">FW</span><span class="p">.</span><span class="n">FIRMWAREID</span><span class="w"> </span><span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">HARDWARE_INFORMATION</span><span class="w">  </span><span class="n">HW</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">THINCLIENT</span><span class="p">.</span><span class="n">MACADDRESS</span><span class="o">=</span><span class="n">HW</span><span class="p">.</span><span class="n">MAC</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">FW</span><span class="p">.</span><span class="k">VERSION</span>
 </code></pre></div></td></tr></table></div>
 <hr />
-<h2 id="appendix-linux-scripts">Appendix - Linux Scripts</h2>
+<h2 id="appendix-linux-notes">Appendix - Linux Notes</h2>
 <ul>
 <li><a href="https://github.com/rneher-igel/Linux-Scripts/tree/master">Linux Scripts</a></li>
 <li><a href="https://github.com/IGEL-Community/IGEL-Scripts/tree/main/Script_Source/Server/UMS_Console_Ubuntu_Build">Linux UMS and X11 forwarding to IGEL OS endpoint</a></li>
 </ul>
+<h3 id="ubuntu-desktop-setup">Ubuntu Desktop Setup</h3>
+<ul>
+<li>Install NTP time, SSH Server, and update OS</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>chrony<span class="w"> </span>-y
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>openssh-server<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>update<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>upgrade<span class="w"> </span>-y
+sudo<span class="w"> </span>apt<span class="w"> </span>autoremove<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>build-essential<span class="w"> </span>gcc<span class="w"> </span>make<span class="w"> </span>perl<span class="w"> </span>dkms<span class="w"> </span>-y
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>gdebi<span class="w"> </span>-y
+sudo<span class="w"> </span>reboot<span class="w"> </span>now
+</code></pre></div></td></tr></table></div>
+<h4 id="setup-ssh-server-etcsshsshd_config">Setup SSH Server: <code>/etc/ssh/sshd_config</code></h4>
+<ul>
+<li>Edit file to include:</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>Port<span class="w"> </span><span class="m">22</span>
+X11Forwarding<span class="w"> </span>yes
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Enable and start SSH Server</li>
+</ul>
+<p>```bash linenums=1
+sudo systemctl enable ssh.server
+sudo systemctl start ssh.server
+<div class="highlight"><pre><span></span><code>- How to set server for headless (no monitor)
+
+```bash linenums="1"
+sudo systemctl set-default multi-user.target
+</code></pre></div></p>
+<ul>
+<li>How to set server for head (with monitor for GUI)</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>set-default<span class="w"> </span>graphical.target
+</code></pre></div></td></tr></table></div>
+<!---
+Update the following for SSH setup
+https://github.com/IGEL-Community/IGEL-Scripts/tree/main/Script_Source/Server/UMS_Console_Ubuntu_Build
+
+ssh.service not sshd.service in 24.04
+-->
+
 <hr />
 <h2 id="appendix-past-igel-downloads">Appendix - Past IGEL Downloads</h2>
 <p><strong>NOTE:</strong> Later versions of IGEL Downloads must be obtained from <a href="https://app.igel.com">IGEL App Portal - Software</a></p>

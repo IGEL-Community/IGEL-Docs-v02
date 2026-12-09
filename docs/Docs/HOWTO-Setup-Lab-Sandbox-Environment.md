@@ -1,8 +1,12 @@
 # HOWTO Setup Lab Sandbox Environment
 
+<!---
+This is a comment section
+-->
+
 -----
 
-My 4+ year old home lab server: 
+My 6+ year old home lab server: 
 
 - Intel NUC (NUC8i3BEH) 32GB RAM and 1TB SSD (such as - Kingston SKC2500M8/1000G)
 
@@ -138,18 +142,18 @@ IGEL OS on Hyper-V:
 Create a folder called igel-lab to hold:
 
 -	igel-download/ - `Installers (UMS, ICG, IGEL OS)`
--	igel-packages/ - `Custom partitions from` [IGEL Community GitHub](https://github.com/IGEL-Community/IGEL-Custom-Partitions)
+-	igel-app-creator/ - `Custom Apps from` [IGEL Community GitHub](https://github.com/IGEL-Community/IGEL-Custom-Partitions)
+-	igel-packages/ - `Custom partitions from` [IGEL Community GitHub](https://github.com/IGEL-Community/IGEL-OS-APP-RECIPES)
 -	guest-download/ - `Installers (Ubuntu, Windows, pfSense, Zenmap)`
 -	manuals/ - `Manuals (IGEL, VirtualBox, misc. documents)`
 
 Download software:
 
 -	[VirtualBox](https://www.virtualbox.org/) and install. IGEL OS 11 / 12 has VirtualBox Guest Additions built in to support shared folders.
--	Linux ISO [Ubuntu Desktop 18.04]( https://releases.ubuntu.com/18.04/)
--	Linux ISO [Ubuntu Desktop 20.04]( https://releases.ubuntu.com/20.04/)
 -	Linux ISO [Ubuntu Desktop 22.04]( https://releases.ubuntu.com/22.04/)
--	Optional – [Windows Server 2019 ISO - 180 day trial](https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2019?filetype=ISO)
+-	Linux ISO [Ubuntu Desktop 24.04]( https://releases.ubuntu.com/24.04/)
 -	Optional – [Windows Server 2022 ISO - 180 day trial](https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2022?filetype=ISO)
+-	Optional – [Windows Server 2025 ISO - 180 day trial](https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2025?filetype=ISO)
 -	[IGEL Software](https://app.igel.com/software) - OS 11 / 12, UMS - Workspace Edition, ICG - Enterprise Management Pack
 -	[IGEL Community GitHub: Custom Partitions](https://github.com/IGEL-Community/IGEL-Custom-Partitions)
 -	[IGEL Community GitHub: IGEL OS APP RECIPES](https://github.com/IGEL-Community/IGEL-OS-APP-RECIPES)
@@ -163,6 +167,7 @@ Download software:
 
 ```bash linenums="1"
 sudo apt install chrony -y
+sudo apt install openssh-server -y
 sudo apt-get update -y
 sudo apt-get upgrade -y
 sudo apt autoremove -y
@@ -170,6 +175,13 @@ sudo apt-get install build-essential gcc make perl dkms -y
 sudo apt-get install gdebi -y
 sudo reboot now
 ```
+
+<!---
+Update the following for SSH setup
+https://github.com/IGEL-Community/IGEL-Scripts/tree/main/Script_Source/Server/UMS_Console_Ubuntu_Build
+
+ssh.service not sshd.service in 24.04
+-->
 
 - Mount VirtualBox Guest Additions CD image `VitrualBox VM > Devices > Insert Guest Additions CD image...`
 - Install VirtualBox Guest Additions `cd /media/.../VBox_GA...; sudo ./VBoxLinuxAdditions.run`

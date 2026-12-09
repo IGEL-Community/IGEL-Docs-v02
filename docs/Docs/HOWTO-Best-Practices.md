@@ -88,7 +88,7 @@ Initial setup for UMS can be done with embedded database with plans to migrate t
 
 - Use a revision control system, such as GitHub, to hold the unzipped exported profiles for versioning.
 
-### Sample UMS Backup Scripts (Linux)
+### Sample UMS Backup and Restore Scripts (Linux)
 
 #### Backup UMS Embedded Database
 
@@ -218,6 +218,106 @@ echo
 echo "Backup completed: $(date)" | tee -a "$LOGFILE"
 EOF
 chmod a+x get-rsync-from-ums.sh
+```
+
+#### Restore UMS Files
+
+```bash linenums="1"
+cat << "EOF" > restore-rsync-to-ums.sh
+#!/bin/bash
+# Run from the Linux machine holding the backup made by get-rsync-from-ums.sh.
+# The remote SSH user needs passwordless sudo for /usr/bin/rsync.
+
+set -euo pipefail
+
+REMOTE_USER="${REMOTE_USER:-igel-user-admin}"
+REMOTE_HOST="${REMOTE_HOST:-igel-server-name}"
+REMOTE_PORT="${REMOTE_PORT:-22}"
+SSH_KEY="${SSH_KEY:-${HOME}/.ssh/id_ed25519}"
+LOCAL_BACKUP_ROOT="${LOCAL_BACKUP_ROOT:-/media/37221ab3-cd80-4536-9157-23d8dd1c9b73/Code/UMS-Backups}"
+BACKUP_HOST="${BACKUP_HOST:-${REMOTE_HOST}}"
+LOGFILE="${LOGFILE:-${REMOTE_HOST}-restore.log}"
+
+REMOTE_PATHS=(
+    "/opt/IGEL/RemoteManager/rmguiserver/webapps/ums_filetransfer/"
+    "/opt/IGEL/RemoteManager/rmguiserver/persistent/ums-appproxy/files/"
+)
+
+usage() {
+    cat <<'USAGE'
+Usage: restore-rsync-to-ums.sh [--dry-run | --apply] [--delete]
+
+  --dry-run  Preview changes (default).
+  --apply    Write changes to the UMS server.
+  --delete   Include deletion of remote files absent from the local backup.
+
+Set REMOTE_HOST for a different UMS server and BACKUP_HOST to select the
+original server's backup directory under LOCAL_BACKUP_ROOT.
+USAGE
+}
+
+mode=
+delete=false
+for arg in "$@"; do
+    case "$arg" in
+        --dry-run|--apply)
+            if [[ -n "$mode" && "$mode" != "$arg" ]]; then
+                echo "Choose either --dry-run or --apply." >&2
+                exit 2
+            fi
+            mode="$arg"
+            ;;
+        --delete) delete=true ;;
+        -h|--help) usage; exit 0 ;;
+        *) printf 'Unknown option: %s\n' "$arg" >&2; usage >&2; exit 2 ;;
+    esac
+done
+mode="${mode:---dry-run}"
+
+backup_dir="${LOCAL_BACKUP_ROOT%/}/${BACKUP_HOST}"
+for remote_path in "${REMOTE_PATHS[@]}"; do
+    local_path="${backup_dir}/${remote_path#/}"
+    if [[ ! -d "$local_path" ]]; then
+        printf 'Backup directory is missing: %s\n' "$local_path" >&2
+        exit 1
+    fi
+done
+
+# Create missing remote parent directories during an applied restore.
+rsync_options=(-aHAX --numeric-ids --mkpath --partial --itemize-changes --info=progress2 --human-readable)
+if [[ "$mode" == --dry-run ]]; then
+    rsync_options+=(--dry-run)
+fi
+if [[ "$delete" == true ]]; then
+    rsync_options+=(--delete-delay)
+fi
+
+# rsync parses the remote-shell string. Double any literal quote inside
+# the quoted identity path so paths with spaces or quotes stay one argument.
+ssh_key_for_rsync="${SSH_KEY//\"/\"\"}"
+ssh_command="ssh -i \"${ssh_key_for_rsync}\" -p ${REMOTE_PORT} -o Compression=no"
+
+{
+    printf 'UMS restore started (%s, delete=%s) at %s\n' "$mode" "$delete" "$(date)"
+    for remote_path in "${REMOTE_PATHS[@]}"; do
+        local_path="${backup_dir}/${remote_path#/}"
+        remote_target="${REMOTE_USER}@${REMOTE_HOST}:${remote_path}"
+        printf '\n%s -> %s\n' "$local_path" "$remote_target"
+
+        if rsync "${rsync_options[@]}" \
+            --rsync-path="sudo -n /usr/bin/rsync" \
+            -e "$ssh_command" -- "$local_path" "$remote_target"; then
+            :
+        else
+            status=$?
+            printf 'UMS restore stopped at %s (rsync exit %d).\n' "$remote_path" "$status" >&2
+            exit "$status"
+        fi
+    done
+    printf '\nUMS restore completed (%s) at %s\n' "$mode" "$(date)"
+} 2>&1 | tee -a "$LOGFILE"
+EOF
+chmod a+x restore-rsync-to-ums.sh
 ```
 
 -----

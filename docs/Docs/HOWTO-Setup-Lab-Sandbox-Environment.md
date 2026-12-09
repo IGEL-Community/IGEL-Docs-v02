@@ -176,13 +176,6 @@ sudo apt-get install gdebi -y
 sudo reboot now
 ```
 
-<!---
-Update the following for SSH setup
-https://github.com/IGEL-Community/IGEL-Scripts/tree/main/Script_Source/Server/UMS_Console_Ubuntu_Build
-
-ssh.service not sshd.service in 24.04
--->
-
 - Mount VirtualBox Guest Additions CD image `VitrualBox VM > Devices > Insert Guest Additions CD image...`
 - Install VirtualBox Guest Additions `cd /media/.../VBox_GA...; sudo ./VBoxLinuxAdditions.run`
 - Add login account to vboxfs group `sudo vi /etc/group; sudo reboot now`
@@ -432,10 +425,60 @@ SELECT THINCLIENT.TCNAME, HW.BIOS_VENDOR, HW.BIOS_VERSION, HW.BIOS_DATE, FW.VERS
 
 -----
 
-## Appendix - Linux Scripts
+## Appendix - Linux Notes
 
 - [Linux Scripts](https://github.com/rneher-igel/Linux-Scripts/tree/master)
 - [Linux UMS and X11 forwarding to IGEL OS endpoint](https://github.com/IGEL-Community/IGEL-Scripts/tree/main/Script_Source/Server/UMS_Console_Ubuntu_Build)
+
+### Ubuntu Desktop Setup
+
+- Install NTP time, SSH Server, and update OS
+
+```bash linenums="1"
+sudo apt install chrony -y
+sudo apt install openssh-server -y
+sudo apt-get update -y
+sudo apt-get upgrade -y
+sudo apt autoremove -y
+sudo apt-get install build-essential gcc make perl dkms -y
+sudo apt-get install gdebi -y
+sudo reboot now
+```
+
+#### Setup SSH Server: `/etc/ssh/sshd_config`
+
+- Edit file to include:
+    
+```bash linenums="1"
+Port 22
+X11Forwarding yes
+```
+
+- Enable and start SSH Server
+
+```bash linenums=1
+sudo systemctl enable ssh.server
+sudo systemctl start ssh.server
+```
+
+- How to set server for headless (no monitor)
+
+```bash linenums="1"
+sudo systemctl set-default multi-user.target
+```
+
+- How to set server for head (with monitor for GUI)
+
+```bash linenums="1"
+sudo systemctl set-default graphical.target
+```
+
+<!---
+Update the following for SSH setup
+https://github.com/IGEL-Community/IGEL-Scripts/tree/main/Script_Source/Server/UMS_Console_Ubuntu_Build
+
+ssh.service not sshd.service in 24.04
+-->
 
 -----
 

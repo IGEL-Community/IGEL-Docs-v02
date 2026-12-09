@@ -456,7 +456,7 @@ X11Forwarding yes
 
 - Enable and start SSH Server
 
-```bash linenums=1
+```bash linenums="1"
 sudo systemctl enable ssh.server
 sudo systemctl start ssh.server
 ```

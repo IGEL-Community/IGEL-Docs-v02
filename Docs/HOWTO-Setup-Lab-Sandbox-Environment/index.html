@@ -3321,14 +3321,15 @@ X11Forwarding<span class="w"> </span>yes
 <ul>
 <li>Enable and start SSH Server</li>
 </ul>
-<p>```bash linenums=1
-sudo systemctl enable ssh.server
-sudo systemctl start ssh.server
-<div class="highlight"><pre><span></span><code>- How to set server for headless (no monitor)
-
-```bash linenums="1"
-sudo systemctl set-default multi-user.target
-</code></pre></div></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>ssh.server
+sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>ssh.server
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>How to set server for headless (no monitor)</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>set-default<span class="w"> </span>multi-user.target
+</code></pre></div></td></tr></table></div>
 <ul>
 <li>How to set server for head (with monitor for GUI)</li>
 </ul>

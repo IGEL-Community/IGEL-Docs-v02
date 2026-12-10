@@ -295,6 +295,8 @@ chmod a+rx secure-disk-open.sh
 
 This is extremely important. If the LUKS header and necessary key material are destroyed, even knowing the correct password may not allow you to recover your data. 
 
+**NOTE:** `Store the header backup securely on a separate device`
+
 #### Back up LUKS2 header
 
 ```bash linenums="1"
@@ -326,5 +328,3 @@ cryptsetup open --test-passphrase /dev/sdc
 ```bash linenums="1"
 cryptsetup luksDump /dev/sdc
 ```
-
-- Store the header backup securely on a separate device

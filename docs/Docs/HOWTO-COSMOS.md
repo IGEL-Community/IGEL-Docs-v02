@@ -327,9 +327,7 @@ If you upgraded to 12.02.100 and your UMS Web search results return NOTHING, it'
   - [Video showing steps to create and enable a new web cert](https://raw.githubusercontent.com/IGEL-Community/IGEL-Docs-v02/main/docs/Docs/videos/HOWTO-COSMOS-New_Web_Cert.mp4)
   - Delete the obsolete (automatically created) UMS web certificates and restart the UMS server.
 
-  <video controls>
-<source src="../videos/HOWTO-COSMOS-New_Web_Cert.mp4" type="video/mp4">
-</video>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/oeiD8TIqJ-4?si=fA6sZXpabUZtUGvh" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 **Q:** When changing the Root CA for UMS Web Certificate does that impact the IGEL OS 12 clients in any way?
 

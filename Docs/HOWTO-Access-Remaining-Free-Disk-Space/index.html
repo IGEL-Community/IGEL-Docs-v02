@@ -3075,6 +3075,7 @@ chmod<span class="w"> </span>a+rx<span class="w"> </span>secure-disk-open.sh
 <hr />
 <h3 id="back-up-the-encryption-header">Back up the Encryption Header</h3>
 <p>This is extremely important. If the LUKS header and necessary key material are destroyed, even knowing the correct password may not allow you to recover your data. </p>
+<p><strong>NOTE:</strong> <code>Store the header backup securely on a separate device</code></p>
 <h4 id="back-up-luks2-header">Back up LUKS2 header</h4>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>cryptsetup<span class="w"> </span>luksHeaderBackup<span class="w"> </span>/dev/sdc<span class="w"> </span><span class="se">\</span>
@@ -3094,9 +3095,6 @@ chmod<span class="w"> </span>a+rx<span class="w"> </span>secure-disk-open.sh
 <h4 id="verify-restored-header">Verify restored header</h4>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>cryptsetup<span class="w"> </span>luksDump<span class="w"> </span>/dev/sdc
 </code></pre></div></td></tr></table></div>
-<ul>
-<li>Store the header backup securely on a separate device</li>
-</ul>
 
 
 

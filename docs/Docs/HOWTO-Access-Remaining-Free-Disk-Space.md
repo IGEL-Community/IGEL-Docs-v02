@@ -1,5 +1,9 @@
 # HOWTO Access Remaining Free Disk Space on IGEL OS 12 Device
 
+<!--
+Comments
+-->
+
 -----
 
 ## IGEL OS 12 and 64GB File System
@@ -21,17 +25,20 @@ The following steps can be used to get access to the remaining disk drive.
 
 - Configure the IGEL Setup (or UMS Profile), to enable Storage Hotplug at **Devices->Storage Devices->Storage Hotplug** and **User browse directory**
 - Plug in USB device created on PC
+
+<!--
 - Make USB device bootable (open a terminal window as root)
 
 ```bash linenums="1"
 cd /media/USB_Device_Name/utils/linux
 bash makeboot.sh /dev/device_mount_point (lsblk can be used to determine device_mount_point)
 ```
+-->
 
 - Reboot PC from USB created GParted
-- Select the `VGA display option` and then select the defaults for the remaining items
+- Select the top item and then select the defaults for the remaining items
 - Create and add/save a new partition from free space remaining on PC
-- Format the new partition as btrfs
+- Format the new partition as ext4
 - Reboot into IGEL OS and remove USB device
 
 -----
@@ -39,6 +46,7 @@ bash makeboot.sh /dev/device_mount_point (lsblk can be used to determine device_
 ## Script to link /media/hostname to /media mount point
 
 ```bash linenums="1"
+cat << "EOF" > cc-base-4fic-linkmediadisk.sh
 #!/bin/bash
 #set -x
 #trap read debug
@@ -74,4 +82,249 @@ elif [  -d ${NEWLINK} ]; then
 fi
 
 ln -svf ${MOUNTPOINT} ${NEWLINK}
+EOF
+chmod a+rx cc-base-4fic-linkmediadisk.sh
 ```
+
+-----
+
+## How to create and use an Encrypted Disk
+
+Summary of steps:
+
+- GParted to create the ext4 journaling filesystem partition
+- cryptsetup to encrypt it and format it with an ext4 journaling filesystem
+- Create script to mount disk
+- Create script to unmount disk
+- Back up the encryption header
+
+### Encrypt the partition with LUKS2
+
+- Determine the the device
+
+```bash linenums="1"
+lsblk -o NAME,SIZE,MODEL,FSTYPE,MOUNTPOINTS | head
+```
+
+```bash linenums="1"
+NAME          SIZE MODEL
+sdc           1.8T BUP Slim SL
+```
+
+- Encrypt disk
+
+```bash linenums="1"
+cryptsetup luksFormat \
+  --type luks2 \
+  --cipher aes-xts-plain64 \
+  --key-size 512 \
+  --hash sha256 \
+  --pbkdf argon2id \
+  /dev/sdc
+```
+
+- Type `YES` and then enter and verify your encryption passphrase
+- These settings provide AES-256-XTS encryption using two 256-bit keys
+
+### Unlock the Encrypted Partition
+
+```bash linenums="1"
+cryptsetup luksOpen /dev/sdc encrypted_disk
+```
+
+- This creates the decrypted block device
+
+```bash linenums="1"
+/dev/mapper/encrypted_disk
+```
+
+### Create the ext4 Journaling Filesystem
+
+```bash linenums="1"
+mkfs.ext4 -L EncryptedData /dev/mapper/encrypted_disk
+```
+
+- The disk will now have the following structure
+
+```mermaid
+flowchart TB
+    subgraph DISK["Physical disk — /dev/sdc"]
+        subgraph LUKS["LUKS2 encrypted container"]
+            subgraph HEADER["LUKS2 header — 16 MiB"]
+                KEY["Keyslot 0<br/>Argon2id<br/>Memory: 1 GiB<br/>Time cost: 4<br/>Threads: 4<br/>SHA-256"]
+            end
+            subgraph DATA["Encrypted data — AES-256-XTS"]
+                EXT4["ext4 journaling filesystem<br/>512-bit combined encryption key<br/>/dev/mapper/encrypted_disk"]
+            end
+        end
+    end
+
+    style DISK fill:#f1f3f5,stroke:#64748b,stroke-width:2px,color:#111
+    style LUKS fill:#e2d5c9,stroke:#d97706,stroke-width:2px,color:#111
+    style HEADER fill:#fef3c7,stroke:#ca8a04,stroke-width:2px,color:#111
+    style KEY fill:#fef9e7,stroke:#ca8a04,color:#111
+    style DATA fill:#dce8d5,stroke:#16a34a,stroke-width:2px,color:#111
+    style EXT4 fill:#c3cdb9,stroke:#16a34a,stroke-width:2px,color:#111
+```
+
+### Mount the Encrypted Disk
+
+```bash linenums="1"
+mkdir -p /media/secure
+mount /dev/mapper/encrypted_disk /media/secure
+```
+
+- Give user ownership
+
+```bash linenums="1"
+chown user:users /media/secure
+```
+
+- Verify
+
+```bash linenums="1"
+df -hT /media/secure
+lsblk -f
+```
+
+### Verify Encryption and Encryption Status
+
+```bash linenums="1"
+cryptsetup luksDump /dev/sdc
+cryptsetup status encrypted_disk
+```
+
+| Parameter           | Value           |
+|---------------------|-----------------|
+| Encryption type     | LUKS2           |
+| Cipher              | AES-XTS-Plain64 |
+| Combined key size   | 512 bits        |
+| Password derivation | Argon2id        |
+| Filesystem          | ext4            |
+| Journaling          | Enabled         |
+| Partition table     | GPT             |
+
+### Unmount and Lock the Disk
+
+```bash linenums="1"
+umount /media/secure
+cryptsetup luksClose encrypted_disk
+```
+
+### To Access the Disk Again
+
+```bash linenums="1"
+cryptsetup luksOpen /dev/sdc encrypted_disk
+mount /dev/mapper/encrypted_disk /media/secure
+```
+
+### Secure Disk Open and Close Scripts
+
+#### Secure Disk Open
+
+```bash linenums="1"
+cat << "EOF" > secure-disk-open.sh
+#!/bin/bash
+#set -x
+#trap read debug
+
+# Encrypt the partition with LUKS2
+
+# cryptsetup luksFormat \
+#   --type luks2 \
+#   --cipher aes-xts-plain64 \
+#   --key-size 512 \
+#   --hash sha256 \
+#   --pbkdf argon2id \
+#   /dev/sdc
+
+# Unlock the encrypted partition
+
+# cryptsetup luksOpen /dev/sdc encrypted_disk
+
+# Create the ext4 journaling filesystem
+
+# mkfs.ext4 -L EncryptedData /dev/mapper/encrypted_disk
+
+# Verify encryption
+
+# cryptsetup luksDump /dev/sdc
+
+# check the active encryption status
+
+# cryptsetup status encrypted_disk
+
+ACTION="secure-disk-open"
+# Send all stdout/stderr from this script to journald/syslog
+exec > >(logger -t "$ACTION") 2>&1
+
+# find disk
+lsblk | head
+
+cryptsetup -v luksOpen /dev/sdc encrypted_disk
+mkdir -pv /media/secure
+mount -v /dev/mapper/encrypted_disk /media/secure
+EOF
+chmod a+rx secure-disk-open.sh
+```
+
+#### Secure Disk Close
+
+```bash linenums="1"
+cat << "EOF" > secure-disk-close.sh
+#!/bin/bash
+#set -x
+#trap read debug
+
+ACTION="secure-disk-close"
+# Send all stdout/stderr from this script to journald/syslog
+exec > >(logger -t "$ACTION") 2>&1
+
+umount -v /media/secure
+cryptsetup -v luksClose encrypted_disk
+cryptsetup -v status encrypted_disk
+EOF
+chmod a+rx secure-disk-open.sh
+```
+
+-----
+
+-----
+
+### Back up the Encryption Header
+
+This is extremely important. If the LUKS header and necessary key material are destroyed, even knowing the correct password may not allow you to recover your data. 
+
+#### Back up LUKS2 header
+
+```bash linenums="1"
+cryptsetup luksHeaderBackup /dev/sdc \
+  --header-backup-file sdc-luks2-header.img
+```
+
+#### Inspect header backup
+
+```bash linenums="1"
+cryptsetup luksDump sdc-luks2-header.img
+```
+
+#### Restore LUKS2 header
+
+```bash linenums="1"
+cryptsetup luksHeaderRestore /dev/sdc \
+  --header-backup-file sdc-luks2-header.img
+```
+
+#### Test passphrase
+
+```bash linenums="1"
+cryptsetup open --test-passphrase /dev/sdc
+```
+
+#### Verify restored header
+
+```bash linenums="1"
+cryptsetup luksDump /dev/sdc
+```
+
+- Store the header backup securely on a separate device

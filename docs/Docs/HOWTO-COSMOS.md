@@ -324,7 +324,6 @@ If you upgraded to 12.02.100 and your UMS Web search results return NOTHING, it'
   - The web certificate is used for the web server port (Default port: 8443)
   - This port is used for transferring files to the device, all WebDav actions, interserver communication, the IMI, and the `UMS Web App`.
   - Additional details [IGEL KB: Creating the End Certificates](https://kb.igel.com/en/universal-management-suite/current/how-to-use-your-own-certificates-for-communication-over-the-web-port-default-8443-in-igel-ums)
-  - [Video showing steps to create and enable a new web cert](https://raw.githubusercontent.com/IGEL-Community/IGEL-Docs-v02/main/docs/Docs/videos/HOWTO-COSMOS-New_Web_Cert.mp4)
   - Delete the obsolete (automatically created) UMS web certificates and restart the UMS server.
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/oeiD8TIqJ-4?si=fA6sZXpabUZtUGvh" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

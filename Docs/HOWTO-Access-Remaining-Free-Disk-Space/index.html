@@ -615,6 +615,211 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#how-to-create-and-use-an-encrypted-disk" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How to create and use an Encrypted Disk
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How to create and use an Encrypted Disk">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#encrypt-the-partition-with-luks2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Encrypt the partition with LUKS2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unlock-the-encrypted-partition" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Unlock the Encrypted Partition
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create-the-ext4-journaling-filesystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Create the ext4 Journaling Filesystem
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mount-the-encrypted-disk" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mount the Encrypted Disk
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verify-encryption-and-encryption-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Verify Encryption and Encryption Status
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unmount-and-lock-the-disk" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Unmount and Lock the Disk
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#to-access-the-disk-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        To Access the Disk Again
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#secure-disk-open-and-close-scripts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Secure Disk Open and Close Scripts
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Secure Disk Open and Close Scripts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#secure-disk-open" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Secure Disk Open
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#secure-disk-close" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Secure Disk Close
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#back-up-the-encryption-header" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Back up the Encryption Header
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Back up the Encryption Header">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#back-up-luks2-header" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Back up LUKS2 header
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inspect-header-backup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Inspect header backup
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#restore-luks2-header" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Restore LUKS2 header
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-passphrase" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Test passphrase
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verify-restored-header" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Verify restored header
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2492,6 +2697,10 @@
 
 
 <h1 id="howto-access-remaining-free-disk-space-on-igel-os-12-device">HOWTO Access Remaining Free Disk Space on IGEL OS 12 Device</h1>
+<!--
+Comments
+-->
+
 <hr />
 <h2 id="igel-os-12-and-64gb-file-system">IGEL OS 12 and 64GB File System</h2>
 <p>IGEL OS 12 currently, as of 7 June 2025, only uses 64GB of the disk drive.</p>
@@ -2507,17 +2716,21 @@
 <ul>
 <li>Configure the IGEL Setup (or UMS Profile), to enable Storage Hotplug at <strong>Devices-&gt;Storage Devices-&gt;Storage Hotplug</strong> and <strong>User browse directory</strong></li>
 <li>Plug in USB device created on PC</li>
-<li>Make USB device bootable (open a terminal window as root)</li>
 </ul>
+<!--
+- Make USB device bootable (open a terminal window as root)
+
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/media/USB_Device_Name/utils/linux
 bash<span class="w"> </span>makeboot.sh<span class="w"> </span>/dev/device_mount_point<span class="w"> </span><span class="o">(</span>lsblk<span class="w"> </span>can<span class="w"> </span>be<span class="w"> </span>used<span class="w"> </span>to<span class="w"> </span>determine<span class="w"> </span>device_mount_point<span class="o">)</span>
 </code></pre></div></td></tr></table></div>
+-->
+
 <ul>
 <li>Reboot PC from USB created GParted</li>
-<li>Select the <code>VGA display option</code> and then select the defaults for the remaining items</li>
+<li>Select the top item and then select the defaults for the remaining items</li>
 <li>Create and add/save a new partition from free space remaining on PC</li>
-<li>Format the new partition as btrfs</li>
+<li>Format the new partition as ext4</li>
 <li>Reboot into IGEL OS and remove USB device</li>
 </ul>
 <hr />
@@ -2556,7 +2769,11 @@ bash<span class="w"> </span>makeboot.sh<span class="w"> </span>/dev/device_mount
 <span class="normal">32</span>
 <span class="normal">33</span>
 <span class="normal">34</span>
-<span class="normal">35</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="ch">#!/bin/bash</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span></pre></div></td><td class="code"><div><pre><span></span><code>cat<span class="w"> </span>&lt;&lt;<span class="w"> </span><span class="s2">"EOF"</span><span class="w"> </span>&gt;<span class="w"> </span>cc-base-4fic-linkmediadisk.sh
+<span class="c1">#!/bin/bash</span>
 <span class="c1">#set -x</span>
 <span class="c1">#trap read debug</span>
 
@@ -2591,7 +2808,295 @@ bash<span class="w"> </span>makeboot.sh<span class="w"> </span>/dev/device_mount
 <span class="k">fi</span>
 
 ln<span class="w"> </span>-svf<span class="w"> </span><span class="si">${</span><span class="nv">MOUNTPOINT</span><span class="si">}</span><span class="w"> </span><span class="si">${</span><span class="nv">NEWLINK</span><span class="si">}</span>
+EOF
+chmod<span class="w"> </span>a+rx<span class="w"> </span>cc-base-4fic-linkmediadisk.sh
 </code></pre></div></td></tr></table></div>
+<hr />
+<h2 id="how-to-create-and-use-an-encrypted-disk">How to create and use an Encrypted Disk</h2>
+<p>Summary of steps:</p>
+<ul>
+<li>GParted to create the ext4 journaling filesystem partition</li>
+<li>cryptsetup to encrypt it and format it with an ext4 journaling filesystem</li>
+<li>Create script to mount disk</li>
+<li>Create script to unmount disk</li>
+<li>Back up the encryption header</li>
+</ul>
+<h3 id="encrypt-the-partition-with-luks2">Encrypt the partition with LUKS2</h3>
+<ul>
+<li>Determine the the device</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>lsblk<span class="w"> </span>-o<span class="w"> </span>NAME,SIZE,MODEL,FSTYPE,MOUNTPOINTS<span class="w"> </span><span class="p">|</span><span class="w"> </span>head
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>NAME<span class="w">          </span>SIZE<span class="w"> </span>MODEL
+sdc<span class="w">           </span><span class="m">1</span>.8T<span class="w"> </span>BUP<span class="w"> </span>Slim<span class="w"> </span>SL
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Encrypt disk</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code>cryptsetup<span class="w"> </span>luksFormat<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--type<span class="w"> </span>luks2<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--cipher<span class="w"> </span>aes-xts-plain64<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--key-size<span class="w"> </span><span class="m">512</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hash<span class="w"> </span>sha256<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--pbkdf<span class="w"> </span>argon2id<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>/dev/sdc
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Type <code>YES</code> and then enter and verify your encryption passphrase</li>
+<li>These settings provide AES-256-XTS encryption using two 256-bit keys</li>
+</ul>
+<h3 id="unlock-the-encrypted-partition">Unlock the Encrypted Partition</h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>cryptsetup<span class="w"> </span>luksOpen<span class="w"> </span>/dev/sdc<span class="w"> </span>encrypted_disk
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>This creates the decrypted block device</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>/dev/mapper/encrypted_disk
+</code></pre></div></td></tr></table></div>
+<h3 id="create-the-ext4-journaling-filesystem">Create the ext4 Journaling Filesystem</h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>mkfs.ext4<span class="w"> </span>-L<span class="w"> </span>EncryptedData<span class="w"> </span>/dev/mapper/encrypted_disk
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>The disk will now have the following structure</li>
+</ul>
+<pre class="mermaid"><code>flowchart TB
+    subgraph DISK["Physical disk — /dev/sdc"]
+        subgraph LUKS["LUKS2 encrypted container"]
+            subgraph HEADER["LUKS2 header — 16 MiB"]
+                KEY["Keyslot 0&lt;br/&gt;Argon2id&lt;br/&gt;Memory: 1 GiB&lt;br/&gt;Time cost: 4&lt;br/&gt;Threads: 4&lt;br/&gt;SHA-256"]
+            end
+            subgraph DATA["Encrypted data — AES-256-XTS"]
+                EXT4["ext4 journaling filesystem&lt;br/&gt;512-bit combined encryption key&lt;br/&gt;/dev/mapper/encrypted_disk"]
+            end
+        end
+    end
+
+    style DISK fill:#f1f3f5,stroke:#64748b,stroke-width:2px,color:#111
+    style LUKS fill:#e2d5c9,stroke:#d97706,stroke-width:2px,color:#111
+    style HEADER fill:#fef3c7,stroke:#ca8a04,stroke-width:2px,color:#111
+    style KEY fill:#fef9e7,stroke:#ca8a04,color:#111
+    style DATA fill:#dce8d5,stroke:#16a34a,stroke-width:2px,color:#111
+    style EXT4 fill:#c3cdb9,stroke:#16a34a,stroke-width:2px,color:#111</code></pre>
+<h3 id="mount-the-encrypted-disk">Mount the Encrypted Disk</h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>/media/secure
+mount<span class="w"> </span>/dev/mapper/encrypted_disk<span class="w"> </span>/media/secure
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Give user ownership</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>chown<span class="w"> </span>user:users<span class="w"> </span>/media/secure
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Verify</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>df<span class="w"> </span>-hT<span class="w"> </span>/media/secure
+lsblk<span class="w"> </span>-f
+</code></pre></div></td></tr></table></div>
+<h3 id="verify-encryption-and-encryption-status">Verify Encryption and Encryption Status</h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>cryptsetup<span class="w"> </span>luksDump<span class="w"> </span>/dev/sdc
+cryptsetup<span class="w"> </span>status<span class="w"> </span>encrypted_disk
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Encryption type</td>
+<td>LUKS2</td>
+</tr>
+<tr>
+<td>Cipher</td>
+<td>AES-XTS-Plain64</td>
+</tr>
+<tr>
+<td>Combined key size</td>
+<td>512 bits</td>
+</tr>
+<tr>
+<td>Password derivation</td>
+<td>Argon2id</td>
+</tr>
+<tr>
+<td>Filesystem</td>
+<td>ext4</td>
+</tr>
+<tr>
+<td>Journaling</td>
+<td>Enabled</td>
+</tr>
+<tr>
+<td>Partition table</td>
+<td>GPT</td>
+</tr>
+</tbody>
+</table>
+<h3 id="unmount-and-lock-the-disk">Unmount and Lock the Disk</h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>umount<span class="w"> </span>/media/secure
+cryptsetup<span class="w"> </span>luksClose<span class="w"> </span>encrypted_disk
+</code></pre></div></td></tr></table></div>
+<h3 id="to-access-the-disk-again">To Access the Disk Again</h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>cryptsetup<span class="w"> </span>luksOpen<span class="w"> </span>/dev/sdc<span class="w"> </span>encrypted_disk
+mount<span class="w"> </span>/dev/mapper/encrypted_disk<span class="w"> </span>/media/secure
+</code></pre></div></td></tr></table></div>
+<h3 id="secure-disk-open-and-close-scripts">Secure Disk Open and Close Scripts</h3>
+<h4 id="secure-disk-open">Secure Disk Open</h4>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span></pre></div></td><td class="code"><div><pre><span></span><code>cat<span class="w"> </span>&lt;&lt;<span class="w"> </span><span class="s2">"EOF"</span><span class="w"> </span>&gt;<span class="w"> </span>secure-disk-open.sh
+<span class="c1">#!/bin/bash</span>
+<span class="c1">#set -x</span>
+<span class="c1">#trap read debug</span>
+
+<span class="c1"># Encrypt the partition with LUKS2</span>
+
+<span class="c1"># cryptsetup luksFormat \</span>
+<span class="c1">#   --type luks2 \</span>
+<span class="c1">#   --cipher aes-xts-plain64 \</span>
+<span class="c1">#   --key-size 512 \</span>
+<span class="c1">#   --hash sha256 \</span>
+<span class="c1">#   --pbkdf argon2id \</span>
+<span class="c1">#   /dev/sdc</span>
+
+<span class="c1"># Unlock the encrypted partition</span>
+
+<span class="c1"># cryptsetup luksOpen /dev/sdc encrypted_disk</span>
+
+<span class="c1"># Create the ext4 journaling filesystem</span>
+
+<span class="c1"># mkfs.ext4 -L EncryptedData /dev/mapper/encrypted_disk</span>
+
+<span class="c1"># Verify encryption</span>
+
+<span class="c1"># cryptsetup luksDump /dev/sdc</span>
+
+<span class="c1"># check the active encryption status</span>
+
+<span class="c1"># cryptsetup status encrypted_disk</span>
+
+<span class="nv">ACTION</span><span class="o">=</span><span class="s2">"secure-disk-open"</span>
+<span class="c1"># Send all stdout/stderr from this script to journald/syslog</span>
+<span class="nb">exec</span><span class="w"> </span>&gt;<span class="w"> </span>&gt;<span class="o">(</span>logger<span class="w"> </span>-t<span class="w"> </span><span class="s2">"</span><span class="nv">$ACTION</span><span class="s2">"</span><span class="o">)</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+
+<span class="c1"># find disk</span>
+lsblk<span class="w"> </span><span class="p">|</span><span class="w"> </span>head
+
+cryptsetup<span class="w"> </span>-v<span class="w"> </span>luksOpen<span class="w"> </span>/dev/sdc<span class="w"> </span>encrypted_disk
+mkdir<span class="w"> </span>-pv<span class="w"> </span>/media/secure
+mount<span class="w"> </span>-v<span class="w"> </span>/dev/mapper/encrypted_disk<span class="w"> </span>/media/secure
+EOF
+chmod<span class="w"> </span>a+rx<span class="w"> </span>secure-disk-open.sh
+</code></pre></div></td></tr></table></div>
+<h4 id="secure-disk-close">Secure Disk Close</h4>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code>cat<span class="w"> </span>&lt;&lt;<span class="w"> </span><span class="s2">"EOF"</span><span class="w"> </span>&gt;<span class="w"> </span>secure-disk-close.sh
+<span class="c1">#!/bin/bash</span>
+<span class="c1">#set -x</span>
+<span class="c1">#trap read debug</span>
+
+<span class="nv">ACTION</span><span class="o">=</span><span class="s2">"secure-disk-close"</span>
+<span class="c1"># Send all stdout/stderr from this script to journald/syslog</span>
+<span class="nb">exec</span><span class="w"> </span>&gt;<span class="w"> </span>&gt;<span class="o">(</span>logger<span class="w"> </span>-t<span class="w"> </span><span class="s2">"</span><span class="nv">$ACTION</span><span class="s2">"</span><span class="o">)</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+
+umount<span class="w"> </span>-v<span class="w"> </span>/media/secure
+cryptsetup<span class="w"> </span>-v<span class="w"> </span>luksClose<span class="w"> </span>encrypted_disk
+cryptsetup<span class="w"> </span>-v<span class="w"> </span>status<span class="w"> </span>encrypted_disk
+EOF
+chmod<span class="w"> </span>a+rx<span class="w"> </span>secure-disk-open.sh
+</code></pre></div></td></tr></table></div>
+<hr />
+<hr />
+<h3 id="back-up-the-encryption-header">Back up the Encryption Header</h3>
+<p>This is extremely important. If the LUKS header and necessary key material are destroyed, even knowing the correct password may not allow you to recover your data. </p>
+<h4 id="back-up-luks2-header">Back up LUKS2 header</h4>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>cryptsetup<span class="w"> </span>luksHeaderBackup<span class="w"> </span>/dev/sdc<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--header-backup-file<span class="w"> </span>sdc-luks2-header.img
+</code></pre></div></td></tr></table></div>
+<h4 id="inspect-header-backup">Inspect header backup</h4>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>cryptsetup<span class="w"> </span>luksDump<span class="w"> </span>sdc-luks2-header.img
+</code></pre></div></td></tr></table></div>
+<h4 id="restore-luks2-header">Restore LUKS2 header</h4>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>cryptsetup<span class="w"> </span>luksHeaderRestore<span class="w"> </span>/dev/sdc<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--header-backup-file<span class="w"> </span>sdc-luks2-header.img
+</code></pre></div></td></tr></table></div>
+<h4 id="test-passphrase">Test passphrase</h4>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>cryptsetup<span class="w"> </span>open<span class="w"> </span>--test-passphrase<span class="w"> </span>/dev/sdc
+</code></pre></div></td></tr></table></div>
+<h4 id="verify-restored-header">Verify restored header</h4>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>cryptsetup<span class="w"> </span>luksDump<span class="w"> </span>/dev/sdc
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Store the header backup securely on a separate device</li>
+</ul>
 
 
 

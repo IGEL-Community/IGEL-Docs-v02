@@ -52,6 +52,7 @@ Open the following link and type in command to get examples of usage - [Cheat Sh
 | [date](Cheatsheet-Linux-General.md#date)                   | :material-check-bold: | :material-check-bold: | date tool                                  |
 | [diff](Cheatsheet-Linux-General.md#diff)                       | :material-check-bold: | :material-check-bold: | Compare files line by line |
 | [dig](Cheatsheet-Linux-General.md#dig)                       | :material-check-bold: | :material-check-bold: | DNS lookup utility |
+| [du](Cheatsheet-Linux-General.md#du)                       | :material-check-bold: | :material-check-bold: | Summarize device usage of the set of FILEs, recursively for directories |
 | [echo](Cheatsheet-Linux-General.md#echo)                   | :material-check-bold: | :material-check-bold: | output strings                             |
 | [find](Cheatsheet-Linux-General.md#find)                   | :material-check-bold: | :material-check-bold: | search for files in a directory hierarchy  |
 | [grep](Cheatsheet-Linux-General.md#grep)                   | :material-check-bold: | :material-check-bold: | search for regular expression              |

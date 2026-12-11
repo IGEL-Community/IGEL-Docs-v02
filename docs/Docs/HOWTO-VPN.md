@@ -222,13 +222,17 @@ openvpn --show-ciphers
 
 ## OS 12 - Other VPN Clients (IGEL Community App Recipes on GitHub)
 
-- [Cisco Secure Client - AnyConnect VPN](https://github.com/IGEL-Community/IGEL-OS-APP-RECIPES/tree/main/APP_Source/Network/cisco_secure_client)
+- [AWS VPN Client](https://github.com/IGEL-Community/IGEL-OS-APP-RECIPES/tree/main/APP_Source/Network/awsvpn)
 
-    - **NOTE:** Edit recipe to update Cisco secure client app version number in file `install.json`
+- [Check Point VPN - snx-rs](https://github.com/IGEL-Community/IGEL-OS-APP-RECIPES/tree/main/APP_Source/Network/snx_rs)
+
+- [Cisco Secure Client - AnyConnect VPN](https://github.com/IGEL-Community/IGEL-OS-APP-RECIPES/tree/main/APP_Source/Network/cisco_secure_client)
 
 - [F5 VPN](https://github.com/IGEL-Community/IGEL-OS-APP-RECIPES/tree/main/APP_Source/Network/f5_vpn)
 
 - [Ivanti Secure Access Client for Linux VPN (Pulse Secure)](https://github.com/IGEL-Community/IGEL-OS-APP-RECIPES/tree/main/APP_Source/Network/pulsesecure)
+
+- [OpenConnect VPN](https://github.com/IGEL-Community/IGEL-OS-APP-RECIPES/tree/main/APP_Source/Network/openconnect)
 
 - [Sonicwall Netextender](https://github.com/IGEL-Community/IGEL-OS-APP-RECIPES/tree/main/APP_Source/Network/sonicwall_netextender)
 

@@ -211,6 +211,14 @@ else
 fi
 ```
 
+## du
+
+Summarize device usage of the set of FILEs, recursively for directories
+
+```bash linenums="1"
+du -cms * | sort -n
+```
+
 ## echo
 
 output strings

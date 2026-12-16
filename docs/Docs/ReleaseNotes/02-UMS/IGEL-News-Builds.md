@@ -255,6 +255,108 @@ Reverse Proxy Configuration: Due to an Apache Tomcat update, WebSocket upgrades 
 
 ----
 
+## 2026-11-27 - [12.15.110](Readme-12.15.110.txt)
+
+```
+=============================================================================
+IGEL Universal Management Suite
+=============================================================================
+Version 12.15.110
+Release date: 27.11.2026
+
+HTML version of this Readme is available at:  https://kb.igel.com/en/universal-management-suite/current/ums-release-notes
+
+=============================================================================
+Supported environment:
+=============================================================================
+
+UMS Server: 
+
+Microsoft Windows Server 2019 (64 bit)
+Microsoft Windows Server 2022 (64 bit)
+Microsoft Windows Server 2025 (64 bit)
+Ubuntu 22.04 (64 bit)
+Ubuntu 24.04 (64 bit)
+Oracle Linux 7 (64 bit)
+Oracle Linux 8 (64 bit)
+Red Hat Enterprise Linux (RHEL) 7 (64 bit)
+Red Hat Enterprise Linux (RHEL) 8 (64 bit)
+Red Hat Enterprise Linux (RHEL) 9 (64 bit)
+Amazon Linux 2
+
+UMS Client: 
+
+Microsoft Windows 10 (64 bit) 	
+Microsoft Windows 11 (64 bit) 
+Microsoft Windows Server 2019 (64 bit)
+Microsoft Windows Server 2022 (64 bit)
+Microsoft Windows Server 2025 (64 bit)
+Ubuntu 22.04 (64 bit)
+Ubuntu 24.04 (64 bit)
+Oracle Linux 7 (64 bit)
+Oracle Linux 8 (64 bit)
+Red Hat Enterprise Linux (RHEL) 7 (64 bit)
+Red Hat Enterprise Linux (RHEL) 8 (64 bit)
+Red Hat Enterprise Linux (RHEL) 9 (64 bit)
+Amazon Linux 2
+
+Backend database (DBMS):
+
+Microsoft SQL Server 2017 (with cluster support)
+Microsoft SQL Server 2019 (with cluster support)
+Microsoft SQL Server 2022 (with cluster support)
+Oracle 19c (with cluster support)
+Oracle 21c (with cluster support)
+PostgreSQL 11–18
+Apache Derby 10.9–10.14
+Amazon Aurora PostgreSQL (compatible with PostgreSQL 11–18)
+Azure SQL Managed Instance
+
+Regular support for Apache Derby has expired. The support for Apache Derby will end in a later UMS version.
+	See also: https://kb.igel.com/en/igel-subscription-and-more/current/support-policies-for-connections-to-third-party-en
+
+Browser:
+
+Microsoft Edge 154.0+
+Mozilla Firefox 154.0+
+Google Chrome 155.0+
+
+=============================================================================
+Known issues and important information:
+=============================================================================
+
+After Reset to Factory Defaults by a non-imported AD user, the UI/tree is not automatically refreshed. The device may remain visible despite its changed state, and selecting it before refreshing the tree may trigger error messages.
+
+=============================================================================
+New features:
+=============================================================================
+
+[Installer (linux)]
+- Updated: Azul Zulu JRE from version 21.0.12.1+1 to 21.0.13.1+2
+
+[Installer (windows)]
+- Updated: Azul Zulu JRE from version 21.0.12.1+1 to 21.0.13.1+2
+
+=============================================================================
+Resolved issues:
+=============================================================================
+
+[Device Connector]
+- Fixed: UMS permanently disconnect and reconnect to ICG
+
+=============================================================================
+# UMS Web App #
+=============================================================================
+=============================================================================
+Resolved issues:
+=============================================================================
+
+[Devices]
+- Fixed: Issue where device cards incorrectly displayed an "Active Security Level false" badge. 
+```
+
+----
+
 ## 2026-11-16 - [12.15.100](Readme-12.15.100.txt)
 
 ```

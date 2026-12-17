@@ -2,15 +2,166 @@
 
 IGEL Management Interface (IMI) enables you to connect UMS to systems management tools. It is a programming interface that can create and delete thin clients, move them between directories, reboot them and much more. Its implementation as a REST API makes IMI agnostic of hardware platforms, operating systems and programming languages, thus ensuring maximum interoperability.
 
+**NOTE:** The existing IGEL Management Interface (IMI) API V3 and the new IGEL Management Interface 2.0 are separate APIs. Both APIs are currently supported.
+
 -----
 
-## IMI Documentation
+## IGEL Management Interface 2.0 (IMI 2.0) (UMS 12.16.100+)
+
+- [IGEL KB: IGEL Management Interface 2.0 (IMI 2.0)](https://kb.igel.com/en/igel-management-interface/current/igel-management-interface-2-0-imi-2-0)
+
+- [IGEL KB: Create a Personal Access Token for IMI 2.0](https://kb.igel.com/en/igel-management-interface/current/create-a-personal-access-token-for-imi-2-0)
+
+### Sample Scripts with IMI 2.0
+
+- List the applications in the UMS, sorted by category and name, with their default version and number of versions
+
+```bash linenums="1"
+cat << "EOF" > igel-imi2-list-apps.sh
+#!/bin/bash
+#set -x
+#trap read debug
+
+UMS_SERVER="UMS-SERVER-HERE"
+IMI_BASE_URL="https://${UMS_SERVER}:8443/imi-service/api/v1"
+IMI_TOKEN="PAT-STRING-HERE"
+
+#
+# List the applications in the UMS, sorted by category and name,
+# with their default version and number of versions.
+#
+
+{
+  printf 'APP ID\tAPPLICATION\tDEFAULT VERSION\tCATEGORY\tVERSIONS\n'
+
+  for offset in 0 100 200 300; do
+    curl --get --silent --show-error --fail \
+      --header "Authorization: Bearer ${IMI_TOKEN}" \
+      --data-urlencode 'sort=name asc' \
+      --data-urlencode 'limit=100' \
+      --data-urlencode "offset=${offset}" \
+      "${IMI_BASE_URL}/apps" |
+    jq -r '
+      .items[] |
+      .currentDefaultVersionId as $id |
+      [
+        .appLineId,
+        .name,
+        ([.versions[] | select(.versionId == $id) | .version][0] // "-"),
+        (.category // "-"),
+        (.versions | length)
+      ] | @tsv
+    '
+  done | sort -f -t $'\t' -k4,4 -k2,2
+
+} | awk -F '\t' '
+BEGIN {
+    printf "\n\n"
+}
+{
+    for (i = 1; i <= NF; i++) {
+        if (length($i) > width[i])
+            width[i] = length($i)
+        data[NR,i] = $i
+    }
+    if (NF > maxfields)
+        maxfields = NF
+}
+END {
+    for (row = 1; row <= NR; row++) {
+        for (i = 1; i <= maxfields; i++)
+            printf "%-*s  ", width[i], data[row,i]
+        printf "\n"
+
+        if (row == 1) {
+            for (i = 1; i <= maxfields; i++) {
+                for (j = 1; j <= width[i]; j++)
+                    printf "-"
+                printf "  "
+            }
+            printf "\n"
+        }
+    }
+    printf "\nTotal Applications: %d\n\n", NR-1
+}'
+EOF
+chmod a+rx igel-imi2-list-apps.sh
+```
+
+- List all versions of the base system application in the UMS
+
+```bash linenums="1"
+cat << "EOF" > igel-imi2-list-base_system.sh
+#!/bin/bash
+#set -x
+#trap read debug
+
+UMS_SERVER="UMS-SERVER-HERE"
+IMI_BASE_URL="https://${UMS_SERVER}:8443/imi-service/api/v1"
+IMI_TOKEN="PAT-STRING-HERE"
+
+#
+# List all versions of the base system application in the IMI system
+#
+
+{
+  printf 'APP ID\tAPPLICATION\tVERSION ID\tVERSION\tDEFAULT\n'
+
+  for offset in 0 100 200 300; do
+    curl --get --silent --show-error --fail \
+      --header "Authorization: Bearer ${IMI_TOKEN}" \
+      --data-urlencode 'sort=name asc' \
+      --data-urlencode 'limit=100' \
+      --data-urlencode "offset=${offset}" \
+      "${IMI_BASE_URL}/apps" |
+    jq -r '
+      .items[] |
+      select(.name == "base_system") as $app |
+      $app.versions[] |
+      [
+        $app.appLineId,
+        $app.name,
+        .versionId,
+        .version,
+        (if .versionId == $app.currentDefaultVersionId
+         then "Yes" else "No" end)
+      ] | @tsv
+    '
+  done | sort -t $'\t' -k4,4Vr
+
+} | awk -F '\t' '
+BEGIN {
+    printf "\n\n"
+    fmt = "%-10s %-20s %-12s %-25s %-10s\n"
+}
+NR == 1 {
+    printf fmt, $1, $2, $3, $4, $5
+    printf fmt, "----------", "--------------------",
+                "------------", "-------------------------",
+                "----------"
+    next
+}
+{
+    printf fmt, $1, $2, $3, $4, $5
+}
+END {
+    printf "\nTotal Versions: %d\n\n", NR-1
+}'
+EOF
+chmod a+rx igel-imi2-list-base_system.sh
+```
+
+-----
+
+-----
+
+## IMI Documentation (Pre UMS 12.16.100)
 
 - [KB: IGEL Management Interface (IMI)](https://kb.igel.com/en/igel-management-interface/current/imi-manual)
 
 -----
 
-## Powershell IGEL API
+### Powershell IGEL API
 
 
 PSIGEL is a powershell module that makes use of the REST API provided by the IGEL Management Interface (IMI).
@@ -21,7 +172,7 @@ PSIGEL is a powershell module that makes use of the REST API provided by the IGE
 
 -----
 
-## Sample Scripts
+### Sample Scripts
 
 Script using the `curl` command
 

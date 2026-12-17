@@ -151,6 +151,94 @@ EOF
 chmod a+rx igel-imi2-list-base_system.sh
 ```
 
+- Retrieve device directories and create ID-to-name lookup sorted by device folder and device name
+
+```bash linenums="1"
+cat << "EOF" > igel-imi2-list-devices.sh
+#!/bin/bash
+#set -x
+#trap read debug
+
+UMS_SERVER="UMS-SERVER-HERE"
+IMI_BASE_URL="https://${UMS_SERVER}:8443/imi-service/api/v1"
+IMI_TOKEN="PAT-STRING-HERE"
+
+#
+# Retrieve device directories and create ID-to-name lookup sorted by
+# device folder and device name.
+#
+
+DEVICE_FOLDERS=$(
+  curl --get --silent --show-error --fail \
+    --header "Authorization: Bearer ${IMI_TOKEN}" \
+    --data-urlencode 'limit=10000' \
+    --data-urlencode 'offset=0' \
+    "${IMI_BASE_URL}/device-directories" |
+  jq -ce '
+    .items |
+    map({key: (.id | tostring), value: .name}) |
+    from_entries
+  '
+) && {
+
+  printf 'DEVICE ID\tDEVICE NAME\tUNIT ID\tIP ADDRESS\tOS VERSION\tMAC ADDRESS\tDEVICE FOLDER\tMOVED TO BIN\n'
+
+  for offset in 0 100 200 300; do
+    curl --get --silent --show-error --fail \
+      --header "Authorization: Bearer ${IMI_TOKEN}" \
+      --data-urlencode 'sort=name asc' \
+      --data-urlencode 'limit=100' \
+      --data-urlencode "offset=${offset}" \
+      "${IMI_BASE_URL}/devices" |
+    jq -r --argjson folders "$DEVICE_FOLDERS" '
+      .items[] |
+      [
+        .id,
+        .name,
+        (.unitId // "-"),
+        (.ip // "-"),
+        (.version // "-"),
+        (.macAddress // "-"),
+        ($folders[.parentId | tostring] // ("Unknown (" + (.parentId | tostring) + ")")),
+        (.movedToBin // "-")
+      ] | @tsv
+    '
+  done | sort -f -t $'\t' -k7,7 -k2,2
+
+} | awk -F '\t' '
+BEGIN {
+    printf "\n\n"
+}
+{
+    for (i = 1; i <= NF; i++) {
+        if (length($i) > width[i])
+            width[i] = length($i)
+        data[NR,i] = $i
+    }
+    if (NF > maxfields)
+        maxfields = NF
+}
+END {
+    for (row = 1; row <= NR; row++) {
+        for (i = 1; i <= maxfields; i++)
+            printf "%-*s  ", width[i], data[row,i]
+        printf "\n"
+
+        if (row == 1) {
+            for (i = 1; i <= maxfields; i++) {
+                for (j = 1; j <= width[i]; j++)
+                    printf "-"
+                printf "  "
+            }
+            printf "\n"
+        }
+    }
+    printf "\nTotal Devices: %d\n\n", NR-1
+}'
+EOF
+chmod a+rx igel-imi2-list-devices.sh
+```
+
 -----
 
 -----

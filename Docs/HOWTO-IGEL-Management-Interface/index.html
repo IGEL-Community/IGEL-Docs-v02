@@ -2855,8 +2855,7 @@ chmod<span class="w"> </span>a+rx<span class="w"> </span>igel-imi2-list-base_sys
 <span class="normal">79</span>
 <span class="normal">80</span>
 <span class="normal">81</span>
-<span class="normal">82</span>
-<span class="normal">83</span></pre></div></td><td class="code"><div><pre><span></span><code>cat<span class="w"> </span>&lt;&lt;<span class="w"> </span><span class="s2">"EOF"</span><span class="w"> </span>&gt;<span class="w"> </span>igel-imi2-list-devices.sh
+<span class="normal">82</span></pre></div></td><td class="code"><div><pre><span></span><code>cat<span class="w"> </span>&lt;&lt;<span class="w"> </span><span class="s2">"EOF"</span><span class="w"> </span>&gt;<span class="w"> </span>igel-imi2-list-devices.sh
 <span class="c1">#!/bin/bash</span>
 <span class="c1">#set -x</span>
 <span class="c1">#trap read debug</span>
@@ -2883,7 +2882,7 @@ chmod<span class="w"> </span>a+rx<span class="w"> </span>igel-imi2-list-base_sys
 <span class="s1">  '</span>
 <span class="k">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">{</span>
 
-<span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'DEVICE ID\tDEVICE NAME\tUNIT ID\tIP ADDRESS\tOS VERSION\tMAC ADDRESS\tDEVICE FOLDER\tMOVED TO BIN\n'</span>
+<span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'DEVICE ID\tDEVICE NAME\tUNIT ID\tIP ADDRESS\tOS VERSION\tMAC ADDRESS\tDEVICE FOLDER\n'</span>
 
 <span class="w">  </span><span class="k">for</span><span class="w"> </span>offset<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">100</span><span class="w"> </span><span class="m">200</span><span class="w"> </span><span class="m">300</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
 <span class="w">    </span>curl<span class="w"> </span>--get<span class="w"> </span>--silent<span class="w"> </span>--show-error<span class="w"> </span>--fail<span class="w"> </span><span class="se">\</span>
@@ -2901,8 +2900,7 @@ chmod<span class="w"> </span>a+rx<span class="w"> </span>igel-imi2-list-base_sys
 <span class="s1">        (.ip // "-"),</span>
 <span class="s1">        (.version // "-"),</span>
 <span class="s1">        (.macAddress // "-"),</span>
-<span class="s1">        ($folders[.parentId | tostring] // ("Unknown (" + (.parentId | tostring) + ")")),</span>
-<span class="s1">        (.movedToBin // "-")</span>
+<span class="s1">        ($folders[.parentId | tostring] // ("Unknown (" + (.parentId | tostring) + ")"))</span>
 <span class="s1">      ] | @tsv</span>
 <span class="s1">    '</span>
 <span class="w">  </span><span class="k">done</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-f<span class="w"> </span>-t<span class="w"> </span><span class="s1">$'\t'</span><span class="w"> </span>-k7,7<span class="w"> </span>-k2,2

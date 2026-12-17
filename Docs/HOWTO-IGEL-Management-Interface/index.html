@@ -1149,17 +1149,46 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#imi-documentation" class="md-nav__link">
+  <a href="#igel-management-interface-20-imi-20-ums-1216100" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        IMI Documentation
+        IGEL Management Interface 2.0 (IMI 2.0) (UMS 12.16.100+)
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="IGEL Management Interface 2.0 (IMI 2.0) (UMS 12.16.100+)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sample-scripts-with-imi-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sample Scripts with IMI 2.0
       </span>
     </span>
   </a>
   
 </li>
+        
+      </ul>
+    </nav>
+  
+</li>
       
         <li class="md-nav__item">
+  <a href="#imi-documentation-pre-ums-1216100" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        IMI Documentation (Pre UMS 12.16.100)
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="IMI Documentation (Pre UMS 12.16.100)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#powershell-igel-api" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1169,8 +1198,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#sample-scripts" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1178,6 +1207,11 @@
       </span>
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2465,20 +2499,293 @@
 
 <h1 id="howto-igel-management-interface-imi">HOWTO IGEL Management Interface (IMI)</h1>
 <p>IGEL Management Interface (IMI) enables you to connect UMS to systems management tools. It is a programming interface that can create and delete thin clients, move them between directories, reboot them and much more. Its implementation as a REST API makes IMI agnostic of hardware platforms, operating systems and programming languages, thus ensuring maximum interoperability.</p>
+<p><strong>NOTE:</strong> The existing IGEL Management Interface (IMI) API V3 and the new IGEL Management Interface 2.0 are separate APIs. Both APIs are currently supported.</p>
 <hr />
-<h2 id="imi-documentation">IMI Documentation</h2>
+<h2 id="igel-management-interface-20-imi-20-ums-1216100">IGEL Management Interface 2.0 (IMI 2.0) (UMS 12.16.100+)</h2>
+<ul>
+<li>
+<p><a href="https://kb.igel.com/en/igel-management-interface/current/igel-management-interface-2-0-imi-2-0">IGEL KB: IGEL Management Interface 2.0 (IMI 2.0)</a></p>
+</li>
+<li>
+<p><a href="https://kb.igel.com/en/igel-management-interface/current/create-a-personal-access-token-for-imi-2-0">IGEL KB: Create a Personal Access Token for IMI 2.0</a></p>
+</li>
+</ul>
+<h3 id="sample-scripts-with-imi-20">Sample Scripts with IMI 2.0</h3>
+<ul>
+<li>List the applications in the UMS, sorted by category and name, with their default version and number of versions</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span></pre></div></td><td class="code"><div><pre><span></span><code>cat<span class="w"> </span>&lt;&lt;<span class="w"> </span><span class="s2">"EOF"</span><span class="w"> </span>&gt;<span class="w"> </span>igel-imi2-list-apps.sh
+<span class="c1">#!/bin/bash</span>
+<span class="c1">#set -x</span>
+<span class="c1">#trap read debug</span>
+
+<span class="nv">UMS_SERVER</span><span class="o">=</span><span class="s2">"UMS-SERVER-HERE"</span>
+<span class="nv">IMI_BASE_URL</span><span class="o">=</span><span class="s2">"https://</span><span class="si">${</span><span class="nv">UMS_SERVER</span><span class="si">}</span><span class="s2">:8443/imi-service/api/v1"</span>
+<span class="nv">IMI_TOKEN</span><span class="o">=</span><span class="s2">"PAT-STRING-HERE"</span>
+
+<span class="c1">#</span>
+<span class="c1"># List the applications in the UMS, sorted by category and name,</span>
+<span class="c1"># with their default version and number of versions.</span>
+<span class="c1">#</span>
+
+<span class="o">{</span>
+<span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'APP ID\tAPPLICATION\tDEFAULT VERSION\tCATEGORY\tVERSIONS\n'</span>
+
+<span class="w">  </span><span class="k">for</span><span class="w"> </span>offset<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">100</span><span class="w"> </span><span class="m">200</span><span class="w"> </span><span class="m">300</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span>curl<span class="w"> </span>--get<span class="w"> </span>--silent<span class="w"> </span>--show-error<span class="w"> </span>--fail<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>--header<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="si">${</span><span class="nv">IMI_TOKEN</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>--data-urlencode<span class="w"> </span><span class="s1">'sort=name asc'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>--data-urlencode<span class="w"> </span><span class="s1">'limit=100'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>--data-urlencode<span class="w"> </span><span class="s2">"offset=</span><span class="si">${</span><span class="nv">offset</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">      </span><span class="s2">"</span><span class="si">${</span><span class="nv">IMI_BASE_URL</span><span class="si">}</span><span class="s2">/apps"</span><span class="w"> </span><span class="p">|</span>
+<span class="w">    </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'</span>
+<span class="s1">      .items[] |</span>
+<span class="s1">      .currentDefaultVersionId as $id |</span>
+<span class="s1">      [</span>
+<span class="s1">        .appLineId,</span>
+<span class="s1">        .name,</span>
+<span class="s1">        ([.versions[] | select(.versionId == $id) | .version][0] // "-"),</span>
+<span class="s1">        (.category // "-"),</span>
+<span class="s1">        (.versions | length)</span>
+<span class="s1">      ] | @tsv</span>
+<span class="s1">    '</span>
+<span class="w">  </span><span class="k">done</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-f<span class="w"> </span>-t<span class="w"> </span><span class="s1">$'\t'</span><span class="w"> </span>-k4,4<span class="w"> </span>-k2,2
+
+<span class="o">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F<span class="w"> </span><span class="s1">'\t'</span><span class="w"> </span><span class="s1">'</span>
+<span class="s1">BEGIN {</span>
+<span class="s1">    printf "\n\n"</span>
+<span class="s1">}</span>
+<span class="s1">{</span>
+<span class="s1">    for (i = 1; i &lt;= NF; i++) {</span>
+<span class="s1">        if (length($i) &gt; width[i])</span>
+<span class="s1">            width[i] = length($i)</span>
+<span class="s1">        data[NR,i] = $i</span>
+<span class="s1">    }</span>
+<span class="s1">    if (NF &gt; maxfields)</span>
+<span class="s1">        maxfields = NF</span>
+<span class="s1">}</span>
+<span class="s1">END {</span>
+<span class="s1">    for (row = 1; row &lt;= NR; row++) {</span>
+<span class="s1">        for (i = 1; i &lt;= maxfields; i++)</span>
+<span class="s1">            printf "%-*s  ", width[i], data[row,i]</span>
+<span class="s1">        printf "\n"</span>
+
+<span class="s1">        if (row == 1) {</span>
+<span class="s1">            for (i = 1; i &lt;= maxfields; i++) {</span>
+<span class="s1">                for (j = 1; j &lt;= width[i]; j++)</span>
+<span class="s1">                    printf "-"</span>
+<span class="s1">                printf "  "</span>
+<span class="s1">            }</span>
+<span class="s1">            printf "\n"</span>
+<span class="s1">        }</span>
+<span class="s1">    }</span>
+<span class="s1">    printf "\nTotal Applications: %d\n\n", NR-1</span>
+<span class="s1">}'</span>
+EOF
+chmod<span class="w"> </span>a+rx<span class="w"> </span>igel-imi2-list-apps.sh
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>List all versions of the base system application in the UMS</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span></pre></div></td><td class="code"><div><pre><span></span><code>cat<span class="w"> </span>&lt;&lt;<span class="w"> </span><span class="s2">"EOF"</span><span class="w"> </span>&gt;<span class="w"> </span>igel-imi2-list-base_system.sh
+<span class="c1">#!/bin/bash</span>
+<span class="c1">#set -x</span>
+<span class="c1">#trap read debug</span>
+
+<span class="nv">UMS_SERVER</span><span class="o">=</span><span class="s2">"UMS-SERVER-HERE"</span>
+<span class="nv">IMI_BASE_URL</span><span class="o">=</span><span class="s2">"https://</span><span class="si">${</span><span class="nv">UMS_SERVER</span><span class="si">}</span><span class="s2">:8443/imi-service/api/v1"</span>
+<span class="nv">IMI_TOKEN</span><span class="o">=</span><span class="s2">"PAT-STRING-HERE"</span>
+
+<span class="c1">#</span>
+<span class="c1"># List all versions of the base system application in the IMI system</span>
+<span class="c1">#</span>
+
+<span class="o">{</span>
+<span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'APP ID\tAPPLICATION\tVERSION ID\tVERSION\tDEFAULT\n'</span>
+
+<span class="w">  </span><span class="k">for</span><span class="w"> </span>offset<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">100</span><span class="w"> </span><span class="m">200</span><span class="w"> </span><span class="m">300</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span>curl<span class="w"> </span>--get<span class="w"> </span>--silent<span class="w"> </span>--show-error<span class="w"> </span>--fail<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>--header<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="si">${</span><span class="nv">IMI_TOKEN</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>--data-urlencode<span class="w"> </span><span class="s1">'sort=name asc'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>--data-urlencode<span class="w"> </span><span class="s1">'limit=100'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>--data-urlencode<span class="w"> </span><span class="s2">"offset=</span><span class="si">${</span><span class="nv">offset</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">      </span><span class="s2">"</span><span class="si">${</span><span class="nv">IMI_BASE_URL</span><span class="si">}</span><span class="s2">/apps"</span><span class="w"> </span><span class="p">|</span>
+<span class="w">    </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'</span>
+<span class="s1">      .items[] |</span>
+<span class="s1">      select(.name == "base_system") as $app |</span>
+<span class="s1">      $app.versions[] |</span>
+<span class="s1">      [</span>
+<span class="s1">        $app.appLineId,</span>
+<span class="s1">        $app.name,</span>
+<span class="s1">        .versionId,</span>
+<span class="s1">        .version,</span>
+<span class="s1">        (if .versionId == $app.currentDefaultVersionId</span>
+<span class="s1">         then "Yes" else "No" end)</span>
+<span class="s1">      ] | @tsv</span>
+<span class="s1">    '</span>
+<span class="w">  </span><span class="k">done</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-t<span class="w"> </span><span class="s1">$'\t'</span><span class="w"> </span>-k4,4Vr
+
+<span class="o">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F<span class="w"> </span><span class="s1">'\t'</span><span class="w"> </span><span class="s1">'</span>
+<span class="s1">BEGIN {</span>
+<span class="s1">    printf "\n\n"</span>
+<span class="s1">    fmt = "%-10s %-20s %-12s %-25s %-10s\n"</span>
+<span class="s1">}</span>
+<span class="s1">NR == 1 {</span>
+<span class="s1">    printf fmt, $1, $2, $3, $4, $5</span>
+<span class="s1">    printf fmt, "----------", "--------------------",</span>
+<span class="s1">                "------------", "-------------------------",</span>
+<span class="s1">                "----------"</span>
+<span class="s1">    next</span>
+<span class="s1">}</span>
+<span class="s1">{</span>
+<span class="s1">    printf fmt, $1, $2, $3, $4, $5</span>
+<span class="s1">}</span>
+<span class="s1">END {</span>
+<span class="s1">    printf "\nTotal Versions: %d\n\n", NR-1</span>
+<span class="s1">}'</span>
+EOF
+chmod<span class="w"> </span>a+rx<span class="w"> </span>igel-imi2-list-base_system.sh
+</code></pre></div></td></tr></table></div>
+<hr />
+<hr />
+<h2 id="imi-documentation-pre-ums-1216100">IMI Documentation (Pre UMS 12.16.100)</h2>
 <ul>
 <li><a href="https://kb.igel.com/en/igel-management-interface/current/imi-manual">KB: IGEL Management Interface (IMI)</a></li>
 </ul>
 <hr />
-<h2 id="powershell-igel-api">Powershell IGEL API</h2>
+<h3 id="powershell-igel-api">Powershell IGEL API</h3>
 <p>PSIGEL is a powershell module that makes use of the REST API provided by the IGEL Management Interface (IMI).</p>
 <ul>
 <li><a href="https://codeberg.org/falkheiland/PSIGEL">PSIGEL</a></li>
 </ul>
 <hr />
 <hr />
-<h2 id="sample-scripts">Sample Scripts</h2>
+<h3 id="sample-scripts">Sample Scripts</h3>
 <p>Script using the <code>curl</code> command</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>

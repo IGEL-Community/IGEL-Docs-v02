@@ -2938,6 +2938,319 @@ chmod<span class="w"> </span>a+rx<span class="w"> </span>igel-imi2-list-base_sys
 EOF
 chmod<span class="w"> </span>a+rx<span class="w"> </span>igel-imi2-list-devices.sh
 </code></pre></div></td></tr></table></div>
+<ul>
+<li>Reboot a device</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">  1</span>
+<span class="normal">  2</span>
+<span class="normal">  3</span>
+<span class="normal">  4</span>
+<span class="normal">  5</span>
+<span class="normal">  6</span>
+<span class="normal">  7</span>
+<span class="normal">  8</span>
+<span class="normal">  9</span>
+<span class="normal"> 10</span>
+<span class="normal"> 11</span>
+<span class="normal"> 12</span>
+<span class="normal"> 13</span>
+<span class="normal"> 14</span>
+<span class="normal"> 15</span>
+<span class="normal"> 16</span>
+<span class="normal"> 17</span>
+<span class="normal"> 18</span>
+<span class="normal"> 19</span>
+<span class="normal"> 20</span>
+<span class="normal"> 21</span>
+<span class="normal"> 22</span>
+<span class="normal"> 23</span>
+<span class="normal"> 24</span>
+<span class="normal"> 25</span>
+<span class="normal"> 26</span>
+<span class="normal"> 27</span>
+<span class="normal"> 28</span>
+<span class="normal"> 29</span>
+<span class="normal"> 30</span>
+<span class="normal"> 31</span>
+<span class="normal"> 32</span>
+<span class="normal"> 33</span>
+<span class="normal"> 34</span>
+<span class="normal"> 35</span>
+<span class="normal"> 36</span>
+<span class="normal"> 37</span>
+<span class="normal"> 38</span>
+<span class="normal"> 39</span>
+<span class="normal"> 40</span>
+<span class="normal"> 41</span>
+<span class="normal"> 42</span>
+<span class="normal"> 43</span>
+<span class="normal"> 44</span>
+<span class="normal"> 45</span>
+<span class="normal"> 46</span>
+<span class="normal"> 47</span>
+<span class="normal"> 48</span>
+<span class="normal"> 49</span>
+<span class="normal"> 50</span>
+<span class="normal"> 51</span>
+<span class="normal"> 52</span>
+<span class="normal"> 53</span>
+<span class="normal"> 54</span>
+<span class="normal"> 55</span>
+<span class="normal"> 56</span>
+<span class="normal"> 57</span>
+<span class="normal"> 58</span>
+<span class="normal"> 59</span>
+<span class="normal"> 60</span>
+<span class="normal"> 61</span>
+<span class="normal"> 62</span>
+<span class="normal"> 63</span>
+<span class="normal"> 64</span>
+<span class="normal"> 65</span>
+<span class="normal"> 66</span>
+<span class="normal"> 67</span>
+<span class="normal"> 68</span>
+<span class="normal"> 69</span>
+<span class="normal"> 70</span>
+<span class="normal"> 71</span>
+<span class="normal"> 72</span>
+<span class="normal"> 73</span>
+<span class="normal"> 74</span>
+<span class="normal"> 75</span>
+<span class="normal"> 76</span>
+<span class="normal"> 77</span>
+<span class="normal"> 78</span>
+<span class="normal"> 79</span>
+<span class="normal"> 80</span>
+<span class="normal"> 81</span>
+<span class="normal"> 82</span>
+<span class="normal"> 83</span>
+<span class="normal"> 84</span>
+<span class="normal"> 85</span>
+<span class="normal"> 86</span>
+<span class="normal"> 87</span>
+<span class="normal"> 88</span>
+<span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span>
+<span class="normal">149</span>
+<span class="normal">150</span>
+<span class="normal">151</span>
+<span class="normal">152</span>
+<span class="normal">153</span>
+<span class="normal">154</span>
+<span class="normal">155</span></pre></div></td><td class="code"><div><pre><span></span><code>cat<span class="w"> </span>&lt;&lt;<span class="w"> </span><span class="s2">"EOF"</span><span class="w"> </span>&gt;<span class="w"> </span>igel-imi2-reboot-device.sh
+<span class="c1">#!/usr/bin/env bash</span>
+<span class="c1"># Requires Bash, curl, jq and IMI scopes imi:devices:read and imi:devices:command.</span>
+
+<span class="c1">#</span>
+<span class="c1"># Prompt for the device name and IMI token if not supplied in environment</span>
+<span class="c1"># variables. Then submit a reboot command to UMS and monitor the device</span>
+<span class="c1"># until it is offline and then online again.</span>
+<span class="c1">#</span>
+
+<span class="nv">UMS_SERVER</span><span class="o">=</span><span class="s2">"UMS-SERVER-HERE"</span>
+
+<span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail
+die<span class="o">()</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$*</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+<span class="nv">mode</span><span class="o">=</span>confirm
+<span class="k">case</span><span class="w"> </span><span class="si">${</span><span class="nv">1</span><span class="k">:-</span><span class="si">}</span><span class="w"> </span><span class="k">in</span>
+<span class="w">  </span>--dry-run<span class="p">|</span>--yes<span class="p">|</span>--monitor<span class="o">)</span><span class="w"> </span><span class="nv">mode</span><span class="o">=</span><span class="nv">$1</span><span class="p">;</span><span class="w"> </span><span class="nb">shift</span><span class="w"> </span><span class="p">;;</span>
+<span class="w">  </span>-h<span class="p">|</span>--help<span class="o">)</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Usage: </span><span class="nv">$0</span><span class="s2"> [--dry-run|--yes|--monitor] [DEVICE_NAME]"</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="p">;;</span>
+<span class="k">esac</span>
+<span class="o">((</span><span class="w"> </span><span class="nv">$#</span><span class="w"> </span>&lt;<span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">))</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>die<span class="w"> </span><span class="s2">"Supply exactly one device name."</span>
+<span class="nv">name</span><span class="o">=</span><span class="si">${</span><span class="nv">1</span><span class="k">:-</span><span class="si">}</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-z<span class="w"> </span><span class="nv">$name</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nv">IFS</span><span class="o">=</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>-rp<span class="w"> </span><span class="s2">"Device name: "</span><span class="w"> </span>name<span class="p">;</span><span class="w"> </span><span class="k">fi</span>
+<span class="o">[[</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$name</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">$name</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span>-*<span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>die<span class="w"> </span><span class="s2">"Invalid device name or option."</span>
+<span class="nv">base</span><span class="o">=</span><span class="si">${</span><span class="nv">IMI_BASE_URL</span><span class="k">:-</span><span class="nv">https</span><span class="p">://</span><span class="si">${</span><span class="nv">UMS_SERVER</span><span class="si">}</span><span class="p">:</span><span class="nv">8443</span><span class="p">/imi-service/api/v1</span><span class="si">}</span>
+<span class="nv">base</span><span class="o">=</span><span class="si">${</span><span class="nv">base</span><span class="p">%/</span><span class="si">}</span>
+<span class="o">[[</span><span class="w"> </span><span class="nv">$base</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>https://*<span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>die<span class="w"> </span><span class="s2">"HTTPS required."</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-z<span class="w"> </span><span class="si">${</span><span class="nv">IMI_TOKEN</span><span class="k">:-</span><span class="si">}</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">  </span><span class="nv">IFS</span><span class="o">=</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>-rsp<span class="w"> </span><span class="s2">"IMI token: "</span><span class="w"> </span>IMI_TOKEN
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="k">fi</span>
+<span class="o">[[</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$IMI_TOKEN</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">$IMI_TOKEN</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span>*<span class="s1">$'\n'</span>*<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">$IMI_TOKEN</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span>*<span class="s1">$'\r'</span>*<span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>die<span class="w"> </span><span class="s2">"Invalid token."</span>
+<span class="nb">export</span><span class="w"> </span>-n<span class="w"> </span>IMI_TOKEN
+request<span class="o">()</span><span class="w"> </span><span class="o">{</span>
+<span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'Authorization: Bearer %s\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$IMI_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span>
+<span class="w">    </span>curl<span class="w"> </span>-q<span class="w"> </span>-fsS<span class="w"> </span>--connect-timeout<span class="w"> </span><span class="m">10</span><span class="w"> </span>--max-time<span class="w"> </span><span class="m">120</span><span class="w"> </span>-H<span class="w"> </span>@-<span class="w"> </span><span class="s2">"</span><span class="nv">$@</span><span class="s2">"</span>
+<span class="o">}</span>
+<span class="nv">offset</span><span class="o">=</span><span class="m">0</span>
+<span class="nv">id</span><span class="o">=</span><span class="s1">''</span>
+<span class="k">while</span><span class="w"> </span>:<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="nv">page</span><span class="o">=</span><span class="k">$(</span>request<span class="w"> </span>-G<span class="w"> </span>--data-urlencode<span class="w"> </span><span class="s1">'sort=name asc'</span><span class="w"> </span>--data-urlencode<span class="w"> </span><span class="nv">limit</span><span class="o">=</span><span class="m">100</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--data-urlencode<span class="w"> </span><span class="s2">"offset=</span><span class="nv">$offset</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$base</span><span class="s2">/devices"</span><span class="k">)</span>
+<span class="w">  </span>jq<span class="w"> </span>-e<span class="w"> </span>--argjson<span class="w"> </span>off<span class="w"> </span><span class="s2">"</span><span class="nv">$offset</span><span class="s2">"</span><span class="w"> </span><span class="s1">'(.items|type)=="array" and (.total|type)=="number" and .offset==$off'</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="s2">"</span><span class="nv">$page</span><span class="s2">"</span><span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span>die<span class="w"> </span><span class="s2">"Invalid inventory response."</span>
+<span class="w">  </span><span class="nv">matches</span><span class="o">=</span><span class="k">$(</span>jq<span class="w"> </span>-c<span class="w"> </span>--arg<span class="w"> </span>n<span class="w"> </span><span class="s2">"</span><span class="nv">$name</span><span class="s2">"</span><span class="w"> </span><span class="s1">'[.items[]|select(.name==$n)]'</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="s2">"</span><span class="nv">$page</span><span class="s2">"</span><span class="k">)</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$matches</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s1">'[]'</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="o">[[</span><span class="w"> </span>-z<span class="w"> </span><span class="nv">$id</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="k">$(</span>jq<span class="w"> </span>length<span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="s2">"</span><span class="nv">$matches</span><span class="s2">"</span><span class="k">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>die<span class="w"> </span><span class="s2">"Duplicate device name. No command sent."</span>
+<span class="w">    </span><span class="nv">device</span><span class="o">=</span><span class="k">$(</span>jq<span class="w"> </span>-c<span class="w"> </span><span class="s1">'.[0]'</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="s2">"</span><span class="nv">$matches</span><span class="s2">"</span><span class="k">)</span>
+<span class="w">    </span><span class="nv">id</span><span class="o">=</span><span class="k">$(</span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.id'</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="s2">"</span><span class="nv">$device</span><span class="s2">"</span><span class="k">)</span>
+<span class="w">    </span><span class="o">[[</span><span class="w"> </span><span class="nv">$id</span><span class="w"> </span><span class="o">=</span>~<span class="w"> </span>^<span class="o">[</span><span class="m">0</span>-9<span class="o">]</span>+$<span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>die<span class="w"> </span><span class="s2">"Invalid device ID."</span>
+<span class="w">    </span>jq<span class="w"> </span>-e<span class="w"> </span><span class="s1">'.movedToBin==null or .movedToBin==false'</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="s2">"</span><span class="nv">$device</span><span class="s2">"</span><span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span>die<span class="w"> </span><span class="s2">"Device is in the Recycling Bin."</span>
+<span class="w">  </span><span class="k">fi</span>
+<span class="w">  </span><span class="nv">count</span><span class="o">=</span><span class="k">$(</span>jq<span class="w"> </span><span class="s1">'.items|length'</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="s2">"</span><span class="nv">$page</span><span class="s2">"</span><span class="k">)</span>
+<span class="w">  </span><span class="nv">total</span><span class="o">=</span><span class="k">$(</span>jq<span class="w"> </span><span class="s1">'.total'</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="s2">"</span><span class="nv">$page</span><span class="s2">"</span><span class="k">)</span>
+<span class="w">  </span><span class="nv">offset</span><span class="o">=</span><span class="k">$((</span><span class="nv">offset</span><span class="o">+</span><span class="nv">count</span><span class="k">))</span>
+<span class="w">  </span><span class="o">((</span>offset<span class="w"> </span>&lt;<span class="w"> </span>total<span class="o">))</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">break</span>
+<span class="w">  </span><span class="o">((</span>count<span class="w"> </span>&gt;<span class="w"> </span><span class="m">0</span><span class="o">))</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>die<span class="w"> </span><span class="s2">"Incomplete inventory."</span>
+<span class="k">done</span>
+<span class="o">[[</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$id</span><span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>die<span class="w"> </span><span class="s2">"No exact match for </span><span class="nv">$name</span><span class="s2">."</span>
+jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'"Device: \(.name)  ID: \(.id)  IP: \(.ip // "-")  Unit: \(.unitId // "-")"'</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="s2">"</span><span class="nv">$device</span><span class="s2">"</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$mode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>--dry-run<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Dry run. No command sent."</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">0</span><span class="p">;</span><span class="w"> </span><span class="k">fi</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$mode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>confirm<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">  </span><span class="nb">read</span><span class="w"> </span>-rp<span class="w"> </span><span class="s2">"Reboot </span><span class="nv">$name</span><span class="s2"> and interrupt active sessions? [y/N] "</span><span class="w"> </span>answer
+<span class="w">  </span><span class="o">[[</span><span class="w"> </span><span class="nv">$answer</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="o">[</span>yY<span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">$answer</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>yes<span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Cancelled."</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">0</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+<span class="k">fi</span>
+<span class="nv">interval</span><span class="o">=</span><span class="si">${</span><span class="nv">POLL_INTERVAL</span><span class="k">:-</span><span class="nv">2</span><span class="si">}</span>
+<span class="nv">timeout</span><span class="o">=</span><span class="si">${</span><span class="nv">REBOOT_TIMEOUT</span><span class="k">:-</span><span class="nv">600</span><span class="si">}</span>
+<span class="o">[[</span><span class="w"> </span><span class="nv">$interval</span><span class="w"> </span><span class="o">=</span>~<span class="w"> </span>^<span class="o">[</span><span class="m">1</span>-9<span class="o">][</span><span class="m">0</span>-9<span class="o">]{</span><span class="m">0</span>,6<span class="o">}</span>$<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">$timeout</span><span class="w"> </span><span class="o">=</span>~<span class="w"> </span>^<span class="o">(</span><span class="m">0</span><span class="p">|</span><span class="o">[</span><span class="m">1</span>-9<span class="o">][</span><span class="m">0</span>-9<span class="o">]{</span><span class="m">0</span>,6<span class="o">})</span>$<span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">||</span>
+<span class="w">  </span>die<span class="w"> </span><span class="s2">"Use whole seconds for POLL_INTERVAL (&gt;0) and REBOOT_TIMEOUT (0 disables timeout)."</span>
+
+<span class="c1"># Boot-time fields vary across UMS releases. Ignore absent or empty values.</span>
+boot_time<span class="o">()</span><span class="w"> </span><span class="o">{</span>
+<span class="w">  </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'(.details.lastBootTime // .details.lastBoottime // .lastBootTime // .lastBoottime // empty)</span>
+<span class="s1">    | select(type=="string" or type=="number") | tostring | select(.!="0" and .!="-" and .!="unknown")'</span>
+<span class="o">}</span>
+<span class="nv">url</span><span class="o">=</span><span class="s2">"</span><span class="nv">$base</span><span class="s2">/devices/</span><span class="nv">$id</span><span class="s2">?include=details,connectionstate"</span>
+<span class="nv">before</span><span class="o">=</span><span class="k">$(</span>request<span class="w"> </span><span class="s2">"</span><span class="nv">$url</span><span class="s2">"</span><span class="k">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>die<span class="w"> </span><span class="s2">"Cannot read device details. No reboot sent."</span>
+<span class="nv">initial</span><span class="o">=</span><span class="k">$(</span>boot_time<span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="s2">"</span><span class="nv">$before</span><span class="s2">"</span><span class="k">)</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Initial boot time: </span><span class="si">${</span><span class="nv">initial</span><span class="k">:-</span><span class="nv">unavailable</span><span class="si">}</span><span class="s2">"</span>
+<span class="nv">ip</span><span class="o">=</span><span class="k">$(</span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.ip // empty'</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="s2">"</span><span class="nv">$device</span><span class="s2">"</span><span class="k">)</span>
+<span class="nv">probe</span><span class="o">=</span><span class="m">0</span>
+<span class="nv">misses</span><span class="o">=</span><span class="m">0</span>
+<span class="nv">hits</span><span class="o">=</span><span class="m">0</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="si">${</span><span class="nv">USE_PING</span><span class="k">:-</span><span class="nv">0</span><span class="si">}</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">  </span><span class="o">[[</span><span class="w"> </span><span class="nv">$ip</span><span class="w"> </span><span class="o">=</span>~<span class="w"> </span>^<span class="o">[</span><span class="m">0</span>-9<span class="o">]</span>+<span class="o">(</span><span class="se">\.</span><span class="o">[</span><span class="m">0</span>-9<span class="o">]</span>+<span class="o">){</span><span class="m">3</span><span class="o">}</span>$<span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>die<span class="w"> </span><span class="s2">"No IPv4 address to ping."</span>
+<span class="w">  </span><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>ping<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span>die<span class="w"> </span><span class="s2">"ping is required for USE_PING=1."</span>
+<span class="w">  </span>ping<span class="w"> </span>-n<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span>-W<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ip</span><span class="s2">"</span><span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span>die<span class="w"> </span><span class="s2">"No initial ping reply from </span><span class="nv">$ip</span><span class="s2">. No reboot sent."</span>
+<span class="w">  </span><span class="nv">probe</span><span class="o">=</span><span class="m">1</span>
+<span class="k">fi</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$mode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>--monitor<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Monitoring only. No reboot sent."</span>
+<span class="w">  </span><span class="nv">status</span><span class="o">=</span>unknown
+<span class="k">else</span>
+<span class="w">  </span><span class="nv">result</span><span class="o">=</span><span class="k">$(</span>request<span class="w"> </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span>--data<span class="w"> </span><span class="s1">'{"commandType":"reboot"}'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="s2">"</span><span class="nv">$base</span><span class="s2">/devices/</span><span class="nv">$id</span><span class="s2">/command?waitForResult=false"</span><span class="k">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>die<span class="w"> </span><span class="s2">"Reboot unconfirmed. Check UMS before retrying."</span>
+<span class="w">  </span><span class="nv">cmdid</span><span class="o">=</span><span class="k">$(</span>jq<span class="w"> </span>-er<span class="w"> </span><span class="s1">'.commandId | select(. != null) | tostring | @uri'</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="s2">"</span><span class="nv">$result</span><span class="s2">"</span><span class="k">)</span><span class="w"> </span><span class="o">||</span>
+<span class="w">    </span>die<span class="w"> </span><span class="s2">"Missing command ID. Check UMS before retrying."</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Reboot submitted (</span><span class="nv">$cmdid</span><span class="s2">)."</span>
+<span class="w">  </span><span class="nv">status</span><span class="o">=</span>pending
+<span class="k">fi</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Waiting for a boot-time change or reconnect. Ctrl+C stops monitoring."</span>
+<span class="nv">start</span><span class="o">=</span><span class="nv">$SECONDS</span>
+<span class="nv">offline</span><span class="o">=</span><span class="m">0</span>
+<span class="k">while</span><span class="w"> </span>:<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="nv">remaining</span><span class="o">=</span><span class="m">15</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">((</span>timeout<span class="o">))</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nv">left</span><span class="o">=</span><span class="k">$((</span><span class="nv">timeout</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">SECONDS</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">start</span><span class="k">))</span>
+<span class="w">    </span><span class="o">((</span><span class="w"> </span>left<span class="w"> </span>&gt;<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">))</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>die<span class="w"> </span><span class="s2">"Timed out after </span><span class="si">${</span><span class="nv">timeout</span><span class="si">}</span><span class="s2">s. No confirmed recovery. Check UMS before retrying."</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">((</span><span class="w"> </span>left<span class="w"> </span>&lt;<span class="w"> </span>remaining<span class="w"> </span><span class="o">))</span><span class="p">;</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nv">remaining</span><span class="o">=</span><span class="nv">$left</span><span class="p">;</span><span class="w"> </span><span class="k">fi</span>
+<span class="w">  </span><span class="k">fi</span>
+<span class="w">  </span><span class="nv">state</span><span class="o">=</span>unknown
+<span class="w">  </span><span class="nv">boot</span><span class="o">=</span><span class="s2">""</span>
+<span class="w">  </span><span class="nv">network</span><span class="o">=</span>disabled
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">((</span>probe<span class="o">))</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span>ping<span class="w"> </span>-n<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span>-W<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ip</span><span class="s2">"</span><span class="w"> </span>&gt;/dev/null<span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">      </span><span class="nv">network</span><span class="o">=</span>up
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="o">((</span>misses&gt;<span class="o">=</span><span class="m">2</span><span class="o">))</span><span class="p">;</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nv">hits</span><span class="o">=</span><span class="k">$((</span><span class="nv">hits</span><span class="o">+</span><span class="m">1</span><span class="k">))</span><span class="p">;</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="nv">misses</span><span class="o">=</span><span class="m">0</span><span class="p">;</span><span class="w"> </span><span class="k">fi</span>
+<span class="w">    </span><span class="k">elif</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$?</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">      </span><span class="nv">network</span><span class="o">=</span>down
+<span class="w">      </span><span class="nv">misses</span><span class="o">=</span><span class="k">$((</span><span class="nv">misses</span><span class="o">+</span><span class="m">1</span><span class="k">))</span>
+<span class="w">      </span><span class="nv">hits</span><span class="o">=</span><span class="m">0</span>
+<span class="w">    </span><span class="k">else</span>
+<span class="w">      </span><span class="nv">network</span><span class="o">=</span>error
+<span class="w">      </span><span class="nv">misses</span><span class="o">=</span><span class="m">0</span>
+<span class="w">      </span><span class="nv">hits</span><span class="o">=</span><span class="m">0</span>
+<span class="w">    </span><span class="k">fi</span>
+<span class="w">  </span><span class="k">fi</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="nv">reply</span><span class="o">=</span><span class="k">$(</span>request<span class="w"> </span>--max-time<span class="w"> </span><span class="s2">"</span><span class="nv">$remaining</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$url</span><span class="s2">"</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nv">boot</span><span class="o">=</span><span class="k">$(</span>boot_time<span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="s2">"</span><span class="nv">$reply</span><span class="s2">"</span><span class="k">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">boot</span><span class="o">=</span><span class="s2">""</span>
+<span class="w">    </span><span class="nv">state</span><span class="o">=</span><span class="k">$(</span>jq<span class="w"> </span>-er<span class="w"> </span><span class="s1">'.connectionState.state | ascii_downcase'</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="s2">"</span><span class="nv">$reply</span><span class="s2">"</span><span class="k">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">state</span><span class="o">=</span>unknown
+<span class="w">  </span><span class="k">fi</span>
+<span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'[%ss] %s  UMS=%s  boot=%s  ping=%s\n'</span><span class="w"> </span><span class="s2">"</span><span class="k">$((</span><span class="nv">SECONDS</span><span class="o">-</span><span class="nv">start</span><span class="k">))</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$name</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$state</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">boot</span><span class="k">:-</span><span class="nv">unavailable</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$network</span><span class="s2">"</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$state</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>offline<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nv">offline</span><span class="o">=</span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="k">fi</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$state</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>online<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$initial</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$boot</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">$initial</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s2">"</span><span class="nv">$boot</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">      </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$name</span><span class="s2"> is online with a changed boot time."</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">0</span>
+<span class="w">    </span><span class="k">elif</span><span class="w"> </span><span class="o">((</span>offline<span class="o">))</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">      </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$name</span><span class="s2"> reconnected to UMS."</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">0</span>
+<span class="w">    </span><span class="k">elif</span><span class="w"> </span><span class="o">((</span>hits&gt;<span class="o">=</span><span class="m">2</span><span class="o">))</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">      </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ip</span><span class="s2"> is reachable again and UMS reports online. Network recovery only; reboot unverified."</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">0</span>
+<span class="w">    </span><span class="k">fi</span>
+<span class="w">  </span><span class="k">fi</span>
+<span class="w">  </span><span class="c1"># Only explicit device states count. A failed HTTP request is not a disconnect.</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$status</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span>success<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">$status</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span>timeout<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">$status</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span>unknown<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">((</span><span class="w"> </span>timeout<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>SECONDS-start+remaining<span class="w"> </span>&gt;<span class="w"> </span>timeout<span class="w"> </span><span class="o">))</span><span class="p">;</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nv">remaining</span><span class="o">=</span><span class="k">$((</span><span class="nv">timeout</span><span class="o">-</span><span class="nv">SECONDS</span><span class="o">+</span><span class="nv">start</span><span class="k">))</span><span class="p">;</span><span class="w"> </span><span class="k">fi</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">((</span>remaining&gt;0<span class="o">))</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">reply</span><span class="o">=</span><span class="k">$(</span>request<span class="w"> </span>--max-time<span class="w"> </span><span class="s2">"</span><span class="nv">$remaining</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$base</span><span class="s2">/devices/commands/</span><span class="nv">$cmdid</span><span class="s2">"</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">      </span><span class="nv">status</span><span class="o">=</span><span class="k">$(</span>jq<span class="w"> </span>-er<span class="w"> </span><span class="s1">'.status | ascii_downcase'</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="s2">"</span><span class="nv">$reply</span><span class="s2">"</span><span class="k">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">status</span><span class="o">=</span>pending
+<span class="w">      </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Command status: </span><span class="nv">$status</span><span class="s2">"</span>
+<span class="w">      </span><span class="o">[[</span><span class="w"> </span><span class="nv">$status</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span>failed<span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>die<span class="w"> </span><span class="s2">"UMS reported reboot failure: </span><span class="nv">$reply</span><span class="s2">"</span>
+<span class="w">    </span><span class="k">fi</span>
+<span class="w">  </span><span class="k">fi</span>
+<span class="w">  </span><span class="nv">delay</span><span class="o">=</span><span class="nv">$interval</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">((</span>timeout<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>SECONDS-start+delay<span class="w"> </span>&gt;<span class="w"> </span>timeout<span class="o">))</span><span class="p">;</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nv">delay</span><span class="o">=</span><span class="k">$((</span><span class="nv">timeout</span><span class="o">-</span><span class="nv">SECONDS</span><span class="o">+</span><span class="nv">start</span><span class="k">))</span><span class="p">;</span><span class="w"> </span><span class="k">fi</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">((</span>delay&gt;0<span class="o">))</span><span class="p">;</span><span class="w"> </span><span class="k">then</span><span class="w"> </span>sleep<span class="w"> </span><span class="s2">"</span><span class="nv">$delay</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">fi</span>
+<span class="k">done</span>
+EOF
+chmod<span class="w"> </span>a+rx<span class="w"> </span>igel-imi2-reboot-device.sh
+</code></pre></div></td></tr></table></div>
 <hr />
 <hr />
 <h2 id="imi-documentation-pre-ums-1216100">IMI Documentation (Pre UMS 12.16.100)</h2>

@@ -238,6 +238,166 @@ EOF
 chmod a+rx igel-imi2-list-devices.sh
 ```
 
+- Reboot a device
+
+```bash linenums="1"
+cat << "EOF" > igel-imi2-reboot-device.sh
+#!/usr/bin/env bash
+# Requires Bash, curl, jq and IMI scopes imi:devices:read and imi:devices:command.
+
+#
+# Prompt for the device name and IMI token if not supplied in environment
+# variables. Then submit a reboot command to UMS and monitor the device
+# until it is offline and then online again.
+#
+
+UMS_SERVER="UMS-SERVER-HERE"
+
+set -euo pipefail
+die() { echo "$*" >&2; exit 1; }
+mode=confirm
+case ${1:-} in
+  --dry-run|--yes|--monitor) mode=$1; shift ;;
+  -h|--help) echo "Usage: $0 [--dry-run|--yes|--monitor] [DEVICE_NAME]"; exit ;;
+esac
+(( $# <= 1 )) || die "Supply exactly one device name."
+name=${1:-}
+if [[ -z $name ]]; then IFS= read -rp "Device name: " name; fi
+[[ -n $name && $name != -* ]] || die "Invalid device name or option."
+base=${IMI_BASE_URL:-https://${UMS_SERVER}:8443/imi-service/api/v1}
+base=${base%/}
+[[ $base == https://* ]] || die "HTTPS required."
+if [[ -z ${IMI_TOKEN:-} ]]; then
+  IFS= read -rsp "IMI token: " IMI_TOKEN
+  echo >&2
+fi
+[[ -n $IMI_TOKEN && $IMI_TOKEN != *$'\n'* && $IMI_TOKEN != *$'\r'* ]] || die "Invalid token."
+export -n IMI_TOKEN
+request() {
+  printf 'Authorization: Bearer %s\n' "$IMI_TOKEN" |
+    curl -q -fsS --connect-timeout 10 --max-time 120 -H @- "$@"
+}
+offset=0
+id=''
+while :; do
+  page=$(request -G --data-urlencode 'sort=name asc' --data-urlencode limit=100 \
+    --data-urlencode "offset=$offset" "$base/devices")
+  jq -e --argjson off "$offset" '(.items|type)=="array" and (.total|type)=="number" and .offset==$off' <<<"$page" >/dev/null || die "Invalid inventory response."
+  matches=$(jq -c --arg n "$name" '[.items[]|select(.name==$n)]' <<<"$page")
+  if [[ $matches != '[]' ]]; then
+    [[ -z $id && $(jq length <<<"$matches") == 1 ]] || die "Duplicate device name. No command sent."
+    device=$(jq -c '.[0]' <<<"$matches")
+    id=$(jq -r '.id' <<<"$device")
+    [[ $id =~ ^[0-9]+$ ]] || die "Invalid device ID."
+    jq -e '.movedToBin==null or .movedToBin==false' <<<"$device" >/dev/null || die "Device is in the Recycling Bin."
+  fi
+  count=$(jq '.items|length' <<<"$page")
+  total=$(jq '.total' <<<"$page")
+  offset=$((offset+count))
+  ((offset < total)) || break
+  ((count > 0)) || die "Incomplete inventory."
+done
+[[ -n $id ]] || die "No exact match for $name."
+jq -r '"Device: \(.name)  ID: \(.id)  IP: \(.ip // "-")  Unit: \(.unitId // "-")"' <<<"$device"
+if [[ $mode == --dry-run ]]; then echo "Dry run. No command sent."; exit 0; fi
+if [[ $mode == confirm ]]; then
+  read -rp "Reboot $name and interrupt active sessions? [y/N] " answer
+  [[ $answer == [yY] || $answer == yes ]] || { echo "Cancelled."; exit 0; }
+fi
+interval=${POLL_INTERVAL:-2}
+timeout=${REBOOT_TIMEOUT:-600}
+[[ $interval =~ ^[1-9][0-9]{0,6}$ && $timeout =~ ^(0|[1-9][0-9]{0,6})$ ]] ||
+  die "Use whole seconds for POLL_INTERVAL (>0) and REBOOT_TIMEOUT (0 disables timeout)."
+
+# Boot-time fields vary across UMS releases. Ignore absent or empty values.
+boot_time() {
+  jq -r '(.details.lastBootTime // .details.lastBoottime // .lastBootTime // .lastBoottime // empty)
+    | select(type=="string" or type=="number") | tostring | select(.!="0" and .!="-" and .!="unknown")'
+}
+url="$base/devices/$id?include=details,connectionstate"
+before=$(request "$url") || die "Cannot read device details. No reboot sent."
+initial=$(boot_time <<<"$before")
+echo "Initial boot time: ${initial:-unavailable}"
+ip=$(jq -r '.ip // empty' <<<"$device")
+probe=0
+misses=0
+hits=0
+if [[ ${USE_PING:-0} == 1 ]]; then
+  [[ $ip =~ ^[0-9]+(\.[0-9]+){3}$ ]] || die "No IPv4 address to ping."
+  command -v ping >/dev/null || die "ping is required for USE_PING=1."
+  ping -n -c 1 -W 1 "$ip" >/dev/null || die "No initial ping reply from $ip. No reboot sent."
+  probe=1
+fi
+if [[ $mode == --monitor ]]; then
+  echo "Monitoring only. No reboot sent."
+  status=unknown
+else
+  result=$(request -H 'Content-Type: application/json' --data '{"commandType":"reboot"}' \
+    "$base/devices/$id/command?waitForResult=false") || die "Reboot unconfirmed. Check UMS before retrying."
+  cmdid=$(jq -er '.commandId | select(. != null) | tostring | @uri' <<<"$result") ||
+    die "Missing command ID. Check UMS before retrying."
+  echo "Reboot submitted ($cmdid)."
+  status=pending
+fi
+echo "Waiting for a boot-time change or reconnect. Ctrl+C stops monitoring."
+start=$SECONDS
+offline=0
+while :; do
+  remaining=15
+  if ((timeout)); then
+    left=$((timeout - SECONDS + start))
+    (( left > 0 )) || die "Timed out after ${timeout}s. No confirmed recovery. Check UMS before retrying."
+    if (( left < remaining )); then remaining=$left; fi
+  fi
+  state=unknown
+  boot=""
+  network=disabled
+  if ((probe)); then
+    if ping -n -c 1 -W 1 "$ip" >/dev/null; then
+      network=up
+      if ((misses>=2)); then hits=$((hits+1)); else misses=0; fi
+    elif [[ $? == 1 ]]; then
+      network=down
+      misses=$((misses+1))
+      hits=0
+    else
+      network=error
+      misses=0
+      hits=0
+    fi
+  fi
+  if reply=$(request --max-time "$remaining" "$url"); then
+    boot=$(boot_time <<<"$reply") || boot=""
+    state=$(jq -er '.connectionState.state | ascii_downcase' <<<"$reply") || state=unknown
+  fi
+  printf '[%ss] %s  UMS=%s  boot=%s  ping=%s\n' "$((SECONDS-start))" "$name" "$state" "${boot:-unavailable}" "$network"
+  if [[ $state == offline ]]; then offline=1; fi
+  if [[ $state == online ]]; then
+    if [[ -n $initial && -n $boot && $initial != "$boot" ]]; then
+      echo "$name is online with a changed boot time."; exit 0
+    elif ((offline)); then
+      echo "$name reconnected to UMS."; exit 0
+    elif ((hits>=2)); then
+      echo "$ip is reachable again and UMS reports online. Network recovery only; reboot unverified."; exit 0
+    fi
+  fi
+  # Only explicit device states count. A failed HTTP request is not a disconnect.
+  if [[ $status != success && $status != timeout && $status != unknown ]]; then
+    if (( timeout && SECONDS-start+remaining > timeout )); then remaining=$((timeout-SECONDS+start)); fi
+    if ((remaining>0)) && reply=$(request --max-time "$remaining" "$base/devices/commands/$cmdid"); then
+      status=$(jq -er '.status | ascii_downcase' <<<"$reply") || status=pending
+      echo "Command status: $status"
+      [[ $status != failed ]] || die "UMS reported reboot failure: $reply"
+    fi
+  fi
+  delay=$interval
+  if ((timeout && SECONDS-start+delay > timeout)); then delay=$((timeout-SECONDS+start)); fi
+  if ((delay>0)); then sleep "$delay"; fi
+done
+EOF
+chmod a+rx igel-imi2-reboot-device.sh
+```
+
 -----
 
 -----

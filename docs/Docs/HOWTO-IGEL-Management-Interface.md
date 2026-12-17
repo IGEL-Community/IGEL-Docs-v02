@@ -181,7 +181,7 @@ DEVICE_FOLDERS=$(
   '
 ) && {
 
-  printf 'DEVICE ID\tDEVICE NAME\tUNIT ID\tIP ADDRESS\tOS VERSION\tMAC ADDRESS\tDEVICE FOLDER\tMOVED TO BIN\n'
+  printf 'DEVICE ID\tDEVICE NAME\tUNIT ID\tIP ADDRESS\tOS VERSION\tMAC ADDRESS\tDEVICE FOLDER\n'
 
   for offset in 0 100 200 300; do
     curl --get --silent --show-error --fail \
@@ -199,8 +199,7 @@ DEVICE_FOLDERS=$(
         (.ip // "-"),
         (.version // "-"),
         (.macAddress // "-"),
-        ($folders[.parentId | tostring] // ("Unknown (" + (.parentId | tostring) + ")")),
-        (.movedToBin // "-")
+        ($folders[.parentId | tostring] // ("Unknown (" + (.parentId | tostring) + ")"))
       ] | @tsv
     '
   done | sort -f -t $'\t' -k7,7 -k2,2

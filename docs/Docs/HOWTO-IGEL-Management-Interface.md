@@ -168,6 +168,41 @@ IMI_TOKEN="PAT-STRING-HERE"
 # device folder and device name.
 #
 
+# Match direct fields, nested properties and named property records.
+COMMENT_JQ='
+  def iscomment: type == "string" and
+    (ascii_downcase | gsub("[ _-]"; "") | test("^(device)?comments?$"));
+  def populated: type == "string" and test("[^[:space:]]");
+  def candidates:
+    .. | objects |
+    (to_entries[] | select(.key | iscomment) | .value),
+    (select((.name // .key // .label // .attributeName // .propertyName) | iscomment)
+      | (.value // .attributeValue // .propertyValue));
+  def device_comment:
+    first((.details.comment?, .comment?, (candidates |
+      if type == "object" then (.value // .text) else . end))
+      | select(populated)) // "-";
+'
+
+if [[ ${1:-} == --debug-comment ]]; then
+  [[ ${2:-} =~ ^[0-9]+$ ]] || { echo "Usage: $0 --debug-comment DEVICE_ID" >&2; exit 2; }
+  set -o pipefail
+  curl --silent --show-error --fail \
+    --header "Authorization: Bearer ${IMI_TOKEN}" \
+    "${IMI_BASE_URL}/devices/$2?include=details" |
+  jq -e "$COMMENT_JQ"'
+    {matched: (device_comment != "-"),
+     fields: [paths as $p | getpath($p) as $v |
+       select(($p | length) == 1 or
+         ($p | map(tostring) | join(".") | test("detail|comment|custom|propert|attrib";"i")) or
+         ($v | iscomment)) |
+       {path:$p, type:($v|type)} +
+       (if ($v|type) == "string" then
+         {populated:($v|populated), comment_label:($v|iscomment)} else {} end)]}
+  '
+  exit $?
+fi
+
 DEVICE_FOLDERS=$(
   curl --get --silent --show-error --fail \
     --header "Authorization: Bearer ${IMI_TOKEN}" \
@@ -181,16 +216,17 @@ DEVICE_FOLDERS=$(
   '
 ) && {
 
-  printf 'DEVICE ID\tDEVICE NAME\tUNIT ID\tIP ADDRESS\tOS VERSION\tMAC ADDRESS\tDEVICE FOLDER\n'
+  printf 'DEVICE ID\tDEVICE NAME\tUNIT ID\tIP ADDRESS\tOS VERSION\tMAC ADDRESS\tDEVICE FOLDER\tCOMMENT\n'
 
   for offset in 0 100 200 300; do
     curl --get --silent --show-error --fail \
       --header "Authorization: Bearer ${IMI_TOKEN}" \
+      --data-urlencode 'include=details' \
       --data-urlencode 'sort=name asc' \
       --data-urlencode 'limit=100' \
       --data-urlencode "offset=${offset}" \
       "${IMI_BASE_URL}/devices" |
-    jq -r --argjson folders "$DEVICE_FOLDERS" '
+    jq -r --argjson folders "$DEVICE_FOLDERS" "$COMMENT_JQ"'
       .items[] |
       [
         .id,
@@ -199,10 +235,26 @@ DEVICE_FOLDERS=$(
         (.ip // "-"),
         (.version // "-"),
         (.macAddress // "-"),
-        ($folders[.parentId | tostring] // ("Unknown (" + (.parentId | tostring) + ")"))
+        ($folders[.parentId | tostring] // ("Unknown (" + (.parentId | tostring) + ")")),
+        device_comment
       ] | @tsv
     '
-  done | sort -f -t $'\t' -k7,7 -k2,2
+  done | {
+    while IFS= read -r row; do
+      id=${row%%$'\t'*}
+      if [[ $row == *$'\t-' && $id =~ ^[0-9]+$ ]]; then
+        if comment=$(curl --silent --show-error --fail \
+            --header "Authorization: Bearer ${IMI_TOKEN}" \
+            "${IMI_BASE_URL}/devices/$id?include=details" |
+            jq -er "$COMMENT_JQ"'[device_comment] | @tsv'); then
+          row="${row%-}$comment"
+        else
+          echo "Could not read details for device $id" >&2
+        fi
+      fi
+        printf '%s\n' "$row"
+      done
+  } | sort -f -t $'\t' -k7,7 -k2,2
 
 } | awk -F '\t' '
 BEGIN {

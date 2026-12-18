@@ -450,6 +450,219 @@ EOF
 chmod a+rx igel-imi2-reboot-device.sh
 ```
 
+- Device Settings
+
+```bash linenums="1"
+cat << "EOF" > igel-imi2-device-settings.sh
+#!/bin/bash
+#set -x
+#trap read debug
+
+#
+# Prompt for UMS, IMI Token, and device name
+#
+
+# Read-only IMI 2.0 device report. Python 3.9+ standard library.
+set -eu
+exec python3 -c "$(cat <<'PY'
+import os, sys, re, json, getpass, datetime, tempfile
+from pathlib import Path
+from urllib.request import Request, build_opener, HTTPRedirectHandler
+from urllib.parse import urlencode, urlsplit
+from urllib.error import URLError, HTTPError
+
+os.umask(0o077)
+env=os.environ
+folder=Path(sys.argv[1]).resolve().parent
+cfg={}
+# Read only literal settings. Never execute the companion script.
+for filename in ["igel-imi2-list-devices.sh","igel-imi2-list-devices(2).sh"]:
+    path=folder/filename
+    if path.is_file():
+        for line in path.read_text().splitlines():
+            m=re.fullmatch(r'(UMS_SERVER|IMI_BASE_URL|IMI_TOKEN)="([^"]*)"',line.strip())
+            if m: cfg[m[1]]=m[2]
+        break
+base=env.get("IMI_BASE_URL","").rstrip("/")
+token=env.get("IMI_TOKEN","")
+if not base:
+    base=cfg.get("IMI_BASE_URL","").replace("${UMS_SERVER}",cfg.get("UMS_SERVER","")).rstrip("/")
+    token=token or cfg.get("IMI_TOKEN","")
+if not base:
+    base="https://"+input("UMS hostname or IP (without port): ").strip()+":8443/imi-service/api/v1"
+u=urlsplit(base)
+if u.scheme!="https" or not u.hostname or u.username or u.query or u.fragment or u.path!="/imi-service/api/v1":
+    sys.exit("Expected https://host:8443/imi-service/api/v1")
+if not token: token=getpass.getpass("IMI2 token: ").strip()
+if not token: sys.exit("Missing token")
+name=(sys.argv[2] if len(sys.argv)>2 else input("IGEL device name: ")).strip()
+if not name: sys.exit("A device name is required.")
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self,*args): return None
+client=build_opener(NoRedirect())
+def get(path,**params):
+    req=Request(base+path+("?"+urlencode(params) if params else ""),
+                headers={"Authorization":"Bearer "+token,"Accept":"application/json"})
+    try:
+        with client.open(req,timeout=30) as resp: return json.load(resp)
+    except HTTPError as e: raise ValueError(f"{path} HTTP {e.code}") from None
+    except (URLError,OSError,ValueError) as e: raise ValueError(f"{path} {e}") from None
+def obj(path,**params):
+    v=get(path,**params)
+    if not isinstance(v,dict): raise ValueError(path+" expected a JSON object")
+    return v
+def ident(x):
+    x=str(x)
+    if not re.fullmatch("[0-9]+",x): raise ValueError("Missing or invalid UMS ID")
+    return x
+def clean(s):
+    return "".join(c if c.isprintable() else " " for c in str(s))
+def find():
+    matches={}
+    start=0
+    seen=set()
+    while True:
+        page=obj("/devices",query=name,limit=100,offset=start)
+        items=page.get("items")
+        if not isinstance(items,list): raise ValueError("Unexpected device list")
+        if not items: break
+        ids=tuple(ident(x.get("id")) for x in items)
+        if ids in seen: raise ValueError("Repeated device page")
+        seen.add(ids)
+        for d in items:
+            if str(d.get("name")).casefold()==name.casefold(): matches[str(d["id"])]=d
+        start+=len(items)
+        total=page.get("total",page.get("totalElements"))
+        if (total is not None and start>=int(total)) or (total is None and len(items)<100): break
+    if not matches: sys.exit("No exact device name found.")
+    if len(matches)==1: return next(iter(matches.values()))
+    for k,d in matches.items(): print(k,clean(d.get("unitId")),clean(d.get("ip")))
+    key=input("Select device ID: ").strip()
+    if key not in matches: sys.exit("Unknown selection")
+    return matches[key]
+try:
+    device=find()
+    did=ident(device["id"])
+except ValueError as e: sys.exit(str(e))
+
+sections=["details","networkadapters","connectionstate","hardwareinformation","loginhistory"]
+notes=[]
+route="/devices/"+did
+# Separate requests preserve the rest of the report if one include is denied.
+for section in sections:
+    try:
+        data=obj(route,include=section)
+        if str(data.get("id",did))!=did: raise ValueError("Unexpected device ID")
+        for key,value in data.items():
+            if key not in device or device[key] is None or device[key] in ([],{}):
+                device[key]=value
+        if not any(k.lower().replace("_","")==section for k in data):
+            notes.append(section+" | no matching section key. Check additional fields.")
+    except ValueError as e:
+        notes.append(section+" | "+str(e))
+        if "HTTP 401" in str(e): sys.exit(str(e))
+parent=device.get("parentId")
+if parent is not None:
+    try:
+        directory=obj("/device-directories/"+ident(parent))
+        if directory.get("name"): device["folderName"]=directory["name"]
+    except ValueError as e: notes.append("Folder name | "+str(e))
+
+secret=re.compile(r"password|passphrase|passwd|secret|token|private.?key|credential|api.?key|authorization",re.I)
+def redact(v):
+    if isinstance(v,list): return [redact(x) for x in v]
+    if isinstance(v,dict):
+        sensitive=any(secret.search(str(v.get(k,""))) for k in ("name","key","label","attributeName"))
+        return {k:("[redacted]" if secret.search(k) or (sensitive and k not in ("name","key","label","attributeName")) else redact(x)) for k,x in v.items()}
+    return v.replace(token,"[redacted]") if isinstance(v,str) else v
+device=redact(device)
+now=datetime.datetime.now().astimezone()
+lines=["IGEL IMI 2.0 | Device settings and inventory",now.isoformat(timespec="seconds"),
+       "UMS device record. Effective registry and profile settings may be absent."]
+def heading(title):
+    lines.extend(["",title,"-"*len(title)])
+def render(v,prefix=""):
+    if isinstance(v,dict) and v:
+        for k,x in v.items(): render(x,(prefix+"." if prefix else "")+clean(k))
+    elif isinstance(v,list) and v:
+        for i,x in enumerate(v,1): render(x,f"{prefix}[{i}]")
+    else:
+        value=clean(v) if isinstance(v,str) and v else json.dumps(v,ensure_ascii=False)
+        lines.append(f"{prefix or 'Value':30}  {value}")
+heading("Device")
+remaining=device.copy()
+for k in ["name","id","unitId","version","ip","macAddress","folderName","parentId","movedToBin"]:
+    if k in remaining: render(remaining.pop(k),k)
+for key,title in [("details","Device details"),("customattributes","Custom attributes"),
+                  ("connectionstate","Connection state"),("networkadapters","Network adapters"),
+                  ("hardwareinformation","Hardware information"),("loginhistory","Login history")]:
+    for k in list(remaining):
+        if k.lower().replace("_","")==key:
+            heading(title)
+            render(remaining.pop(k))
+heading("Peripheral inventory")
+lines.append("UMS inventory snapshot. Only explicit connection fields indicate status at collection time.")
+def norm(x):
+    return re.sub("[^a-z0-9]","",str(x).lower())
+groups={"peripherals","connectedperipherals","peripheraldevices","usbdevices",
+        "connectedusbdevices","monitors","monitorinformation","printers","webcams",
+        "headsets","keyboards","mice","smartcardreaders","audiodevices","inputdevices"}
+def inventory(v,path="",in_group=False):
+    if isinstance(v,list):
+        for i,item in enumerate(v,1):
+            yield from inventory(item,f"{path}[{i}]",in_group)
+    elif isinstance(v,dict):
+        fields={norm(k):x for k,x in v.items()}
+        for k in ("items","devices","peripherals","results"):
+            if in_group and isinstance(fields.get(k),list):
+                yield from inventory(fields[k],path+"."+k,True)
+                return
+        if v and (in_group or norm(fields.get("type","")) in ("peripheral","usbdevice","monitor","printer","webcam","headset","keyboard","mouse")):
+            state=next((norm(fields[k]) for k in ("connected","isconnected","currentlyconnected","connectionstate","connectionstatus") if k in fields),"")
+            label="Inventory only (connection status unavailable)"
+            if state in ("true","connected","yes","1"): label="Reported connected"
+            elif state in ("false","disconnected","no","0","removed"): label="Reported disconnected"
+            yield label,path,v
+            return
+        for k,x in v.items():
+            key=norm(k)
+            if key in groups or path or key in ("hardwareinformation","details","inventory","assetinventory","hardware"):
+                yield from inventory(x,clean(path+"."+k if path else k),key in groups or key=="connecteddevices")
+    elif in_group and isinstance(v,str) and v.strip():
+        yield "Inventory only (connection status unavailable)",path,v
+records=list(inventory(device))
+monitors=sum(bool(re.search(r"(?:^|[.])monitors(?:\[|$)",path,re.I)) for _,path,_ in records)
+if monitors:
+    lines.append(f"Monitor records: {monitors}")
+    if monitors==len(records):
+        lines.append("No other peripheral records identified in the IMI2 response.")
+for k in list(remaining):
+    if norm(k) in groups and any(path==k or path.startswith(k+"[") or path.startswith(k+".") for _,path,_ in records): remaining.pop(k)
+if not records:
+    lines.append("No identifiable peripheral records returned by IMI2. Connection status unknown.")
+for label in ("Reported connected","Inventory only (connection status unavailable)","Reported disconnected"):
+    for state,path,item in records:
+        if label==state:
+            lines.append("\n"+state+" | "+path)
+            render(item)
+if remaining:
+    heading("Additional fields")
+    render(remaining)
+if notes:
+    heading("Retrieval notes")
+    lines.extend(map(clean,notes))
+report="\n".join(lines)+"\n"
+print(report)
+stem="IGEL-"+re.sub("[^a-zA-Z0-9_-]","_",name)[:64]+"-"+did+"-"+now.strftime("%Y%m%d-%H%M%S")+"-"
+with tempfile.NamedTemporaryFile(mode="w",encoding="utf8",prefix=stem,suffix=".txt",dir=".",delete=False) as f:
+    f.write(report)
+print("Saved",f.name)
+PY
+)" "$0" "$@"
+EOF
+chmod a+rx igel-imi2-device-settings.sh
+```
+
 -----
 
 -----

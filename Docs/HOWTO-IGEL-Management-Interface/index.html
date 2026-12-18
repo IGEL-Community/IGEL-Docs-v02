@@ -3565,7 +3565,29 @@ chmod<span class="w"> </span>a+rx<span class="w"> </span>igel-imi2-reboot-device
 <span class="normal">205</span>
 <span class="normal">206</span>
 <span class="normal">207</span>
-<span class="normal">208</span></pre></div></td><td class="code"><div><pre><span></span><code>cat<span class="w"> </span>&lt;&lt;<span class="w"> </span><span class="s2">"EOF"</span><span class="w"> </span>&gt;<span class="w"> </span>igel-imi2-device-settings.sh
+<span class="normal">208</span>
+<span class="normal">209</span>
+<span class="normal">210</span>
+<span class="normal">211</span>
+<span class="normal">212</span>
+<span class="normal">213</span>
+<span class="normal">214</span>
+<span class="normal">215</span>
+<span class="normal">216</span>
+<span class="normal">217</span>
+<span class="normal">218</span>
+<span class="normal">219</span>
+<span class="normal">220</span>
+<span class="normal">221</span>
+<span class="normal">222</span>
+<span class="normal">223</span>
+<span class="normal">224</span>
+<span class="normal">225</span>
+<span class="normal">226</span>
+<span class="normal">227</span>
+<span class="normal">228</span>
+<span class="normal">229</span>
+<span class="normal">230</span></pre></div></td><td class="code"><div><pre><span></span><code>cat<span class="w"> </span>&lt;&lt;<span class="w"> </span><span class="s2">"EOF"</span><span class="w"> </span>&gt;<span class="w"> </span>igel-imi2-device-settings.sh
 <span class="c1">#!/bin/bash</span>
 <span class="c1">#set -x</span>
 <span class="c1">#trap read debug</span>
@@ -3705,7 +3727,29 @@ chmod<span class="w"> </span>a+rx<span class="w"> </span>igel-imi2-reboot-device
 <span class="s">remaining=device.copy()</span>
 <span class="s">for k in ["name","id","unitId","version","ip","macAddress","folderName","parentId","movedToBin"]:</span>
 <span class="s">    if k in remaining: render(remaining.pop(k),k)</span>
-<span class="s">for key,title in [("details","Device details"),("customattributes","Custom attributes"),</span>
+<span class="s">def comment(v):</span>
+<span class="s">    if isinstance(v,list):</span>
+<span class="s">        return next((c for item in v if (c:=comment(item))),"")</span>
+<span class="s">    if not isinstance(v,dict): return ""</span>
+<span class="s">    fields={re.sub("[ _-]","",k.lower()):x for k,x in v.items()}</span>
+<span class="s">    labels=("comment","comments","devicecomment")</span>
+<span class="s">    values=[fields.get(k) for k in labels]</span>
+<span class="s">    if any(str(fields.get(k,"")).strip().lower() in labels for k in ("name","key","label","attributename","propertyname")):</span>
+<span class="s">        values.extend(fields.get(k) for k in ("value","attributevalue","propertyvalue"))</span>
+<span class="s">    for x in values:</span>
+<span class="s">        if isinstance(x,dict): x=x.get("value") or x.get("text")</span>
+<span class="s">        if isinstance(x,str) and x.strip(): return x.strip()</span>
+<span class="s">    return ""</span>
+
+<span class="s">attrs=remaining.pop("customAttributes",None)</span>
+<span class="s">details=device.get("details") or {}</span>
+<span class="s">nested=details.get("customAttributes") if isinstance(details,dict) else None</span>
+<span class="s">heading("Custom attributes")</span>
+<span class="s">render(comment(attrs) or comment(nested) or comment(details) or comment(device) or "-", "Comment")</span>
+<span class="s">if isinstance(attrs,dict):</span>
+<span class="s">    attrs={k:v for k,v in attrs.items() if k.lower()!="comment" or not isinstance(v,str)}</span>
+<span class="s">if attrs: render(attrs)</span>
+<span class="s">for key,title in [("details","Device details"),</span>
 <span class="s">                  ("connectionstate","Connection state"),("networkadapters","Network adapters"),</span>
 <span class="s">                  ("hardwareinformation","Hardware information"),("loginhistory","Login history")]:</span>
 <span class="s">    for k in list(remaining):</span>

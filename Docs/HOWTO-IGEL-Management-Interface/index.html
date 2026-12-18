@@ -3355,6 +3355,425 @@ boot_time<span class="o">()</span><span class="w"> </span><span class="o">{</spa
 EOF
 chmod<span class="w"> </span>a+rx<span class="w"> </span>igel-imi2-reboot-device.sh
 </code></pre></div></td></tr></table></div>
+<ul>
+<li>Device Settings</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">  1</span>
+<span class="normal">  2</span>
+<span class="normal">  3</span>
+<span class="normal">  4</span>
+<span class="normal">  5</span>
+<span class="normal">  6</span>
+<span class="normal">  7</span>
+<span class="normal">  8</span>
+<span class="normal">  9</span>
+<span class="normal"> 10</span>
+<span class="normal"> 11</span>
+<span class="normal"> 12</span>
+<span class="normal"> 13</span>
+<span class="normal"> 14</span>
+<span class="normal"> 15</span>
+<span class="normal"> 16</span>
+<span class="normal"> 17</span>
+<span class="normal"> 18</span>
+<span class="normal"> 19</span>
+<span class="normal"> 20</span>
+<span class="normal"> 21</span>
+<span class="normal"> 22</span>
+<span class="normal"> 23</span>
+<span class="normal"> 24</span>
+<span class="normal"> 25</span>
+<span class="normal"> 26</span>
+<span class="normal"> 27</span>
+<span class="normal"> 28</span>
+<span class="normal"> 29</span>
+<span class="normal"> 30</span>
+<span class="normal"> 31</span>
+<span class="normal"> 32</span>
+<span class="normal"> 33</span>
+<span class="normal"> 34</span>
+<span class="normal"> 35</span>
+<span class="normal"> 36</span>
+<span class="normal"> 37</span>
+<span class="normal"> 38</span>
+<span class="normal"> 39</span>
+<span class="normal"> 40</span>
+<span class="normal"> 41</span>
+<span class="normal"> 42</span>
+<span class="normal"> 43</span>
+<span class="normal"> 44</span>
+<span class="normal"> 45</span>
+<span class="normal"> 46</span>
+<span class="normal"> 47</span>
+<span class="normal"> 48</span>
+<span class="normal"> 49</span>
+<span class="normal"> 50</span>
+<span class="normal"> 51</span>
+<span class="normal"> 52</span>
+<span class="normal"> 53</span>
+<span class="normal"> 54</span>
+<span class="normal"> 55</span>
+<span class="normal"> 56</span>
+<span class="normal"> 57</span>
+<span class="normal"> 58</span>
+<span class="normal"> 59</span>
+<span class="normal"> 60</span>
+<span class="normal"> 61</span>
+<span class="normal"> 62</span>
+<span class="normal"> 63</span>
+<span class="normal"> 64</span>
+<span class="normal"> 65</span>
+<span class="normal"> 66</span>
+<span class="normal"> 67</span>
+<span class="normal"> 68</span>
+<span class="normal"> 69</span>
+<span class="normal"> 70</span>
+<span class="normal"> 71</span>
+<span class="normal"> 72</span>
+<span class="normal"> 73</span>
+<span class="normal"> 74</span>
+<span class="normal"> 75</span>
+<span class="normal"> 76</span>
+<span class="normal"> 77</span>
+<span class="normal"> 78</span>
+<span class="normal"> 79</span>
+<span class="normal"> 80</span>
+<span class="normal"> 81</span>
+<span class="normal"> 82</span>
+<span class="normal"> 83</span>
+<span class="normal"> 84</span>
+<span class="normal"> 85</span>
+<span class="normal"> 86</span>
+<span class="normal"> 87</span>
+<span class="normal"> 88</span>
+<span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span>
+<span class="normal">149</span>
+<span class="normal">150</span>
+<span class="normal">151</span>
+<span class="normal">152</span>
+<span class="normal">153</span>
+<span class="normal">154</span>
+<span class="normal">155</span>
+<span class="normal">156</span>
+<span class="normal">157</span>
+<span class="normal">158</span>
+<span class="normal">159</span>
+<span class="normal">160</span>
+<span class="normal">161</span>
+<span class="normal">162</span>
+<span class="normal">163</span>
+<span class="normal">164</span>
+<span class="normal">165</span>
+<span class="normal">166</span>
+<span class="normal">167</span>
+<span class="normal">168</span>
+<span class="normal">169</span>
+<span class="normal">170</span>
+<span class="normal">171</span>
+<span class="normal">172</span>
+<span class="normal">173</span>
+<span class="normal">174</span>
+<span class="normal">175</span>
+<span class="normal">176</span>
+<span class="normal">177</span>
+<span class="normal">178</span>
+<span class="normal">179</span>
+<span class="normal">180</span>
+<span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span>
+<span class="normal">185</span>
+<span class="normal">186</span>
+<span class="normal">187</span>
+<span class="normal">188</span>
+<span class="normal">189</span>
+<span class="normal">190</span>
+<span class="normal">191</span>
+<span class="normal">192</span>
+<span class="normal">193</span>
+<span class="normal">194</span>
+<span class="normal">195</span>
+<span class="normal">196</span>
+<span class="normal">197</span>
+<span class="normal">198</span>
+<span class="normal">199</span>
+<span class="normal">200</span>
+<span class="normal">201</span>
+<span class="normal">202</span>
+<span class="normal">203</span>
+<span class="normal">204</span>
+<span class="normal">205</span>
+<span class="normal">206</span>
+<span class="normal">207</span>
+<span class="normal">208</span></pre></div></td><td class="code"><div><pre><span></span><code>cat<span class="w"> </span>&lt;&lt;<span class="w"> </span><span class="s2">"EOF"</span><span class="w"> </span>&gt;<span class="w"> </span>igel-imi2-device-settings.sh
+<span class="c1">#!/bin/bash</span>
+<span class="c1">#set -x</span>
+<span class="c1">#trap read debug</span>
+
+<span class="c1">#</span>
+<span class="c1"># Prompt for UMS, IMI Token, and device name</span>
+<span class="c1">#</span>
+
+<span class="c1"># Read-only IMI 2.0 device report. Python 3.9+ standard library.</span>
+<span class="nb">set</span><span class="w"> </span>-eu
+<span class="nb">exec</span><span class="w"> </span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>cat<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
+<span class="s">import os, sys, re, json, getpass, datetime, tempfile</span>
+<span class="s">from pathlib import Path</span>
+<span class="s">from urllib.request import Request, build_opener, HTTPRedirectHandler</span>
+<span class="s">from urllib.parse import urlencode, urlsplit</span>
+<span class="s">from urllib.error import URLError, HTTPError</span>
+
+<span class="s">os.umask(0o077)</span>
+<span class="s">env=os.environ</span>
+<span class="s">folder=Path(sys.argv[1]).resolve().parent</span>
+<span class="s">cfg={}</span>
+<span class="s"># Read only literal settings. Never execute the companion script.</span>
+<span class="s">for filename in ["igel-imi2-list-devices.sh","igel-imi2-list-devices(2).sh"]:</span>
+<span class="s">    path=folder/filename</span>
+<span class="s">    if path.is_file():</span>
+<span class="s">        for line in path.read_text().splitlines():</span>
+<span class="s">            m=re.fullmatch(r'(UMS_SERVER|IMI_BASE_URL|IMI_TOKEN)="([^"]*)"',line.strip())</span>
+<span class="s">            if m: cfg[m[1]]=m[2]</span>
+<span class="s">        break</span>
+<span class="s">base=env.get("IMI_BASE_URL","").rstrip("/")</span>
+<span class="s">token=env.get("IMI_TOKEN","")</span>
+<span class="s">if not base:</span>
+<span class="s">    base=cfg.get("IMI_BASE_URL","").replace("${UMS_SERVER}",cfg.get("UMS_SERVER","")).rstrip("/")</span>
+<span class="s">    token=token or cfg.get("IMI_TOKEN","")</span>
+<span class="s">if not base:</span>
+<span class="s">    base="https://"+input("UMS hostname or IP (without port): ").strip()+":8443/imi-service/api/v1"</span>
+<span class="s">u=urlsplit(base)</span>
+<span class="s">if u.scheme!="https" or not u.hostname or u.username or u.query or u.fragment or u.path!="/imi-service/api/v1":</span>
+<span class="s">    sys.exit("Expected https://host:8443/imi-service/api/v1")</span>
+<span class="s">if not token: token=getpass.getpass("IMI2 token: ").strip()</span>
+<span class="s">if not token: sys.exit("Missing token")</span>
+<span class="s">name=(sys.argv[2] if len(sys.argv)&gt;2 else input("IGEL device name: ")).strip()</span>
+<span class="s">if not name: sys.exit("A device name is required.")</span>
+<span class="s">class NoRedirect(HTTPRedirectHandler):</span>
+<span class="s">    def redirect_request(self,*args): return None</span>
+<span class="s">client=build_opener(NoRedirect())</span>
+<span class="s">def get(path,**params):</span>
+<span class="s">    req=Request(base+path+("?"+urlencode(params) if params else ""),</span>
+<span class="s">                headers={"Authorization":"Bearer "+token,"Accept":"application/json"})</span>
+<span class="s">    try:</span>
+<span class="s">        with client.open(req,timeout=30) as resp: return json.load(resp)</span>
+<span class="s">    except HTTPError as e: raise ValueError(f"{path} HTTP {e.code}") from None</span>
+<span class="s">    except (URLError,OSError,ValueError) as e: raise ValueError(f"{path} {e}") from None</span>
+<span class="s">def obj(path,**params):</span>
+<span class="s">    v=get(path,**params)</span>
+<span class="s">    if not isinstance(v,dict): raise ValueError(path+" expected a JSON object")</span>
+<span class="s">    return v</span>
+<span class="s">def ident(x):</span>
+<span class="s">    x=str(x)</span>
+<span class="s">    if not re.fullmatch("[0-9]+",x): raise ValueError("Missing or invalid UMS ID")</span>
+<span class="s">    return x</span>
+<span class="s">def clean(s):</span>
+<span class="s">    return "".join(c if c.isprintable() else " " for c in str(s))</span>
+<span class="s">def find():</span>
+<span class="s">    matches={}</span>
+<span class="s">    start=0</span>
+<span class="s">    seen=set()</span>
+<span class="s">    while True:</span>
+<span class="s">        page=obj("/devices",query=name,limit=100,offset=start)</span>
+<span class="s">        items=page.get("items")</span>
+<span class="s">        if not isinstance(items,list): raise ValueError("Unexpected device list")</span>
+<span class="s">        if not items: break</span>
+<span class="s">        ids=tuple(ident(x.get("id")) for x in items)</span>
+<span class="s">        if ids in seen: raise ValueError("Repeated device page")</span>
+<span class="s">        seen.add(ids)</span>
+<span class="s">        for d in items:</span>
+<span class="s">            if str(d.get("name")).casefold()==name.casefold(): matches[str(d["id"])]=d</span>
+<span class="s">        start+=len(items)</span>
+<span class="s">        total=page.get("total",page.get("totalElements"))</span>
+<span class="s">        if (total is not None and start&gt;=int(total)) or (total is None and len(items)&lt;100): break</span>
+<span class="s">    if not matches: sys.exit("No exact device name found.")</span>
+<span class="s">    if len(matches)==1: return next(iter(matches.values()))</span>
+<span class="s">    for k,d in matches.items(): print(k,clean(d.get("unitId")),clean(d.get("ip")))</span>
+<span class="s">    key=input("Select device ID: ").strip()</span>
+<span class="s">    if key not in matches: sys.exit("Unknown selection")</span>
+<span class="s">    return matches[key]</span>
+<span class="s">try:</span>
+<span class="s">    device=find()</span>
+<span class="s">    did=ident(device["id"])</span>
+<span class="s">except ValueError as e: sys.exit(str(e))</span>
+
+<span class="s">sections=["details","networkadapters","connectionstate","hardwareinformation","loginhistory"]</span>
+<span class="s">notes=[]</span>
+<span class="s">route="/devices/"+did</span>
+<span class="s"># Separate requests preserve the rest of the report if one include is denied.</span>
+<span class="s">for section in sections:</span>
+<span class="s">    try:</span>
+<span class="s">        data=obj(route,include=section)</span>
+<span class="s">        if str(data.get("id",did))!=did: raise ValueError("Unexpected device ID")</span>
+<span class="s">        for key,value in data.items():</span>
+<span class="s">            if key not in device or device[key] is None or device[key] in ([],{}):</span>
+<span class="s">                device[key]=value</span>
+<span class="s">        if not any(k.lower().replace("_","")==section for k in data):</span>
+<span class="s">            notes.append(section+" | no matching section key. Check additional fields.")</span>
+<span class="s">    except ValueError as e:</span>
+<span class="s">        notes.append(section+" | "+str(e))</span>
+<span class="s">        if "HTTP 401" in str(e): sys.exit(str(e))</span>
+<span class="s">parent=device.get("parentId")</span>
+<span class="s">if parent is not None:</span>
+<span class="s">    try:</span>
+<span class="s">        directory=obj("/device-directories/"+ident(parent))</span>
+<span class="s">        if directory.get("name"): device["folderName"]=directory["name"]</span>
+<span class="s">    except ValueError as e: notes.append("Folder name | "+str(e))</span>
+
+<span class="s">secret=re.compile(r"password|passphrase|passwd|secret|token|private.?key|credential|api.?key|authorization",re.I)</span>
+<span class="s">def redact(v):</span>
+<span class="s">    if isinstance(v,list): return [redact(x) for x in v]</span>
+<span class="s">    if isinstance(v,dict):</span>
+<span class="s">        sensitive=any(secret.search(str(v.get(k,""))) for k in ("name","key","label","attributeName"))</span>
+<span class="s">        return {k:("[redacted]" if secret.search(k) or (sensitive and k not in ("name","key","label","attributeName")) else redact(x)) for k,x in v.items()}</span>
+<span class="s">    return v.replace(token,"[redacted]") if isinstance(v,str) else v</span>
+<span class="s">device=redact(device)</span>
+<span class="s">now=datetime.datetime.now().astimezone()</span>
+<span class="s">lines=["IGEL IMI 2.0 | Device settings and inventory",now.isoformat(timespec="seconds"),</span>
+<span class="s">       "UMS device record. Effective registry and profile settings may be absent."]</span>
+<span class="s">def heading(title):</span>
+<span class="s">    lines.extend(["",title,"-"*len(title)])</span>
+<span class="s">def render(v,prefix=""):</span>
+<span class="s">    if isinstance(v,dict) and v:</span>
+<span class="s">        for k,x in v.items(): render(x,(prefix+"." if prefix else "")+clean(k))</span>
+<span class="s">    elif isinstance(v,list) and v:</span>
+<span class="s">        for i,x in enumerate(v,1): render(x,f"{prefix}[{i}]")</span>
+<span class="s">    else:</span>
+<span class="s">        value=clean(v) if isinstance(v,str) and v else json.dumps(v,ensure_ascii=False)</span>
+<span class="s">        lines.append(f"{prefix or 'Value':30}  {value}")</span>
+<span class="s">heading("Device")</span>
+<span class="s">remaining=device.copy()</span>
+<span class="s">for k in ["name","id","unitId","version","ip","macAddress","folderName","parentId","movedToBin"]:</span>
+<span class="s">    if k in remaining: render(remaining.pop(k),k)</span>
+<span class="s">for key,title in [("details","Device details"),("customattributes","Custom attributes"),</span>
+<span class="s">                  ("connectionstate","Connection state"),("networkadapters","Network adapters"),</span>
+<span class="s">                  ("hardwareinformation","Hardware information"),("loginhistory","Login history")]:</span>
+<span class="s">    for k in list(remaining):</span>
+<span class="s">        if k.lower().replace("_","")==key:</span>
+<span class="s">            heading(title)</span>
+<span class="s">            render(remaining.pop(k))</span>
+<span class="s">heading("Peripheral inventory")</span>
+<span class="s">lines.append("UMS inventory snapshot. Only explicit connection fields indicate status at collection time.")</span>
+<span class="s">def norm(x):</span>
+<span class="s">    return re.sub("[^a-z0-9]","",str(x).lower())</span>
+<span class="s">groups={"peripherals","connectedperipherals","peripheraldevices","usbdevices",</span>
+<span class="s">        "connectedusbdevices","monitors","monitorinformation","printers","webcams",</span>
+<span class="s">        "headsets","keyboards","mice","smartcardreaders","audiodevices","inputdevices"}</span>
+<span class="s">def inventory(v,path="",in_group=False):</span>
+<span class="s">    if isinstance(v,list):</span>
+<span class="s">        for i,item in enumerate(v,1):</span>
+<span class="s">            yield from inventory(item,f"{path}[{i}]",in_group)</span>
+<span class="s">    elif isinstance(v,dict):</span>
+<span class="s">        fields={norm(k):x for k,x in v.items()}</span>
+<span class="s">        for k in ("items","devices","peripherals","results"):</span>
+<span class="s">            if in_group and isinstance(fields.get(k),list):</span>
+<span class="s">                yield from inventory(fields[k],path+"."+k,True)</span>
+<span class="s">                return</span>
+<span class="s">        if v and (in_group or norm(fields.get("type","")) in ("peripheral","usbdevice","monitor","printer","webcam","headset","keyboard","mouse")):</span>
+<span class="s">            state=next((norm(fields[k]) for k in ("connected","isconnected","currentlyconnected","connectionstate","connectionstatus") if k in fields),"")</span>
+<span class="s">            label="Inventory only (connection status unavailable)"</span>
+<span class="s">            if state in ("true","connected","yes","1"): label="Reported connected"</span>
+<span class="s">            elif state in ("false","disconnected","no","0","removed"): label="Reported disconnected"</span>
+<span class="s">            yield label,path,v</span>
+<span class="s">            return</span>
+<span class="s">        for k,x in v.items():</span>
+<span class="s">            key=norm(k)</span>
+<span class="s">            if key in groups or path or key in ("hardwareinformation","details","inventory","assetinventory","hardware"):</span>
+<span class="s">                yield from inventory(x,clean(path+"."+k if path else k),key in groups or key=="connecteddevices")</span>
+<span class="s">    elif in_group and isinstance(v,str) and v.strip():</span>
+<span class="s">        yield "Inventory only (connection status unavailable)",path,v</span>
+<span class="s">records=list(inventory(device))</span>
+<span class="s">monitors=sum(bool(re.search(r"(?:^|[.])monitors(?:\[|$)",path,re.I)) for _,path,_ in records)</span>
+<span class="s">if monitors:</span>
+<span class="s">    lines.append(f"Monitor records: {monitors}")</span>
+<span class="s">    if monitors==len(records):</span>
+<span class="s">        lines.append("No other peripheral records identified in the IMI2 response.")</span>
+<span class="s">for k in list(remaining):</span>
+<span class="s">    if norm(k) in groups and any(path==k or path.startswith(k+"[") or path.startswith(k+".") for _,path,_ in records): remaining.pop(k)</span>
+<span class="s">if not records:</span>
+<span class="s">    lines.append("No identifiable peripheral records returned by IMI2. Connection status unknown.")</span>
+<span class="s">for label in ("Reported connected","Inventory only (connection status unavailable)","Reported disconnected"):</span>
+<span class="s">    for state,path,item in records:</span>
+<span class="s">        if label==state:</span>
+<span class="s">            lines.append("\n"+state+" | "+path)</span>
+<span class="s">            render(item)</span>
+<span class="s">if remaining:</span>
+<span class="s">    heading("Additional fields")</span>
+<span class="s">    render(remaining)</span>
+<span class="s">if notes:</span>
+<span class="s">    heading("Retrieval notes")</span>
+<span class="s">    lines.extend(map(clean,notes))</span>
+<span class="s">report="\n".join(lines)+"\n"</span>
+<span class="s">print(report)</span>
+<span class="s">stem="IGEL-"+re.sub("[^a-zA-Z0-9_-]","_",name)[:64]+"-"+did+"-"+now.strftime("%Y%m%d-%H%M%S")+"-"</span>
+<span class="s">with tempfile.NamedTemporaryFile(mode="w",encoding="utf8",prefix=stem,suffix=".txt",dir=".",delete=False) as f:</span>
+<span class="s">    f.write(report)</span>
+<span class="s">print("Saved",f.name)</span>
+<span class="s">PY</span>
+<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$0</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$@</span><span class="s2">"</span>
+EOF
+chmod<span class="w"> </span>a+rx<span class="w"> </span>igel-imi2-device-settings.sh
+</code></pre></div></td></tr></table></div>
 <hr />
 <hr />
 <h2 id="imi-documentation-pre-ums-1216100">IMI Documentation (Pre UMS 12.16.100)</h2>

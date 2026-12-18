@@ -593,7 +593,29 @@ heading("Device")
 remaining=device.copy()
 for k in ["name","id","unitId","version","ip","macAddress","folderName","parentId","movedToBin"]:
     if k in remaining: render(remaining.pop(k),k)
-for key,title in [("details","Device details"),("customattributes","Custom attributes"),
+def comment(v):
+    if isinstance(v,list):
+        return next((c for item in v if (c:=comment(item))),"")
+    if not isinstance(v,dict): return ""
+    fields={re.sub("[ _-]","",k.lower()):x for k,x in v.items()}
+    labels=("comment","comments","devicecomment")
+    values=[fields.get(k) for k in labels]
+    if any(str(fields.get(k,"")).strip().lower() in labels for k in ("name","key","label","attributename","propertyname")):
+        values.extend(fields.get(k) for k in ("value","attributevalue","propertyvalue"))
+    for x in values:
+        if isinstance(x,dict): x=x.get("value") or x.get("text")
+        if isinstance(x,str) and x.strip(): return x.strip()
+    return ""
+
+attrs=remaining.pop("customAttributes",None)
+details=device.get("details") or {}
+nested=details.get("customAttributes") if isinstance(details,dict) else None
+heading("Custom attributes")
+render(comment(attrs) or comment(nested) or comment(details) or comment(device) or "-", "Comment")
+if isinstance(attrs,dict):
+    attrs={k:v for k,v in attrs.items() if k.lower()!="comment" or not isinstance(v,str)}
+if attrs: render(attrs)
+for key,title in [("details","Device details"),
                   ("connectionstate","Connection state"),("networkadapters","Network adapters"),
                   ("hardwareinformation","Hardware information"),("loginhistory","Login history")]:
     for k in list(remaining):

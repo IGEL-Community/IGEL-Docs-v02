@@ -59,18 +59,18 @@ System --> System Customization --> Custom Commands --> Desktop --> Final deskto
 
 | Name | Script |
 |------|--------|
-| Wrapper - Final desktop command | [LINK to script](../Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc.sh) |
-| Sort Desktop Icons | <a href="../Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-sorticons.sh" download>LINK to script</a> |
-| Let user choose display DPI (first desktop start) | <a href="../Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-dpi.sh" download>LINK to script</a> |
+| Wrapper - Final desktop command | [LINK to script](./Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc.sh) |
+| Sort Desktop Icons | <a href="./Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-sorticons.sh" download>LINK to script</a> |
+| Let user choose display DPI (first desktop start) | <a href="./Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-dpi.sh" download>LINK to script</a> |
 | Add CUPS Network Printers | <a href="./Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-cupsnetworkprinters.sh" download>LINK to script</a> |
-| USB Always On | <a href="../Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-usb-power.sh" download>LINK to script</a> |
-| Set Permissions on Apache Webdav Folder | <a href="../Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-apache.sh" download>LINK to script</a> |
-| Set Island.io as default browser | <a href="../Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-island.sh" download>LINK to script</a> |
-| How to remove --> `Currently being shadowed - Disconnect` | <a href="../Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-remove-being-shadowed.sh" download>LINK to script</a> |
-| AVD Post Session Logoff | <a href="../Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-avd-post-session-logoff.sh" download>LINK to script</a> |
-| Close application after idle time (xprintidle) | <a href="../Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-idle-close-app.sh" download>LINK to script</a> |
-| Reboot when lock screen running for WAIT_AFTER_START time | <a href="../Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-reboot-after-screen-lock.sh" download>LINK to script</a> |
-| Set terminal window to black background | <a href="../Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-terminal.sh" download>LINK to script</a> |
+| USB Always On | <a href="./Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-usb-power.sh" download>LINK to script</a> |
+| Set Permissions on Apache Webdav Folder | <a href="./Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-apache.sh" download>LINK to script</a> |
+| Set Island.io as default browser | <a href="./Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-island.sh" download>LINK to script</a> |
+| How to remove --> `Currently being shadowed - Disconnect` | <a href="./Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-remove-being-shadowed.sh" download>LINK to script</a> |
+| AVD Post Session Logoff | <a href="./Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-avd-post-session-logoff.sh" download>LINK to script</a> |
+| Close application after idle time (xprintidle) | <a href="./Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-idle-close-app.sh" download>LINK to script</a> |
+| Reboot when lock screen running for WAIT_AFTER_START time | <a href="./Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-reboot-after-screen-lock.sh" download>LINK to script</a> |
+| Set terminal window to black background | <a href="./Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-terminal.sh" download>LINK to script</a> |
 
 -----
 
@@ -679,9 +679,9 @@ exit 0
 
 | Name | Script |
 |------|--------|
-| Wrapper - Final initialization command | <a href="../Scripts/HOWTO-Custom-Commands-cc-base-4fic.sh" download>LINK to script</a> |
-| Link /media/hostname to /media mount point (GParted) | <a href="../Scripts/HOWTO-Custom-Commands-cc-base-4fic-linkmediadisk.sh" download>LINK to script</a> |
-| Link Shokz fix for 12.8+ | <a href="../Scripts/HOWTO-Custom-Commands-cc-base-4fic-shokz.sh" download>LINK to script</a> |
+| Wrapper - Final initialization command | <a href="./Scripts/HOWTO-Custom-Commands-cc-base-4fic.sh" download>LINK to script</a> |
+| Link /media/hostname to /media mount point (GParted) | <a href="./Scripts/HOWTO-Custom-Commands-cc-base-4fic-linkmediadisk.sh" download>LINK to script</a> |
+| Link Shokz fix for 12.8+ | <a href="./Scripts/HOWTO-Custom-Commands-cc-base-4fic-shokz.sh" download>LINK to script</a> |
 
 -----
 

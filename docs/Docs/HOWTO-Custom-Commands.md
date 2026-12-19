@@ -47,6 +47,9 @@ System --> System Customization --> Custom Commands --> Desktop --> Final deskto
 
 ### Desktop
 
+- [foo](../Docs/Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-cupsnetworkprinters.sh)
+- [foo](./Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-cupsnetworkprinters.sh)
+
 
 | Desktop Execution Times | Description | Basename of Scripts |
 |-------------------------|-------------|---------------------|
@@ -56,10 +59,10 @@ System --> System Customization --> Custom Commands --> Desktop --> Final deskto
 
 | Name | Script |
 |------|--------|
-| Wrapper - Final desktop command | <a href="../Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc.sh" download>LINK to script</a> |
+| Wrapper - Final desktop command | [LINK to script](../Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc.sh) |
 | Sort Desktop Icons | <a href="../Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-sorticons.sh" download>LINK to script</a> |
 | Let user choose display DPI (first desktop start) | <a href="../Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-dpi.sh" download>LINK to script</a> |
-| Add CUPS Network Printers | <a href="../Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-cupsnetworkprinters.sh" download>LINK to script</a> |
+| Add CUPS Network Printers | <a href="./Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-cupsnetworkprinters.sh" download>LINK to script</a> |
 | USB Always On | <a href="../Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-usb-power.sh" download>LINK to script</a> |
 | Set Permissions on Apache Webdav Folder | <a href="../Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-apache.sh" download>LINK to script</a> |
 | Set Island.io as default browser | <a href="../Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-island.sh" download>LINK to script</a> |

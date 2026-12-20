@@ -2523,10 +2523,6 @@ Comments
 <hr />
 <hr />
 <h3 id="desktop">Desktop</h3>
-<ul>
-<li><a href="../../Docs/Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-cupsnetworkprinters.sh">foo</a></li>
-<li><a href=".././Scripts/HOWTO-Custom-Commands-cc-desktop-3fdc-cupsnetworkprinters.sh">foo</a></li>
-</ul>
 <table>
 <thead>
 <tr>
@@ -2711,45 +2707,7 @@ ls<span class="w"> </span>/wfs/cc-desktop-3fdc-*.sh<span class="w"> </span><span
 <span class="normal">34</span>
 <span class="normal">35</span>
 <span class="normal">36</span>
-<span class="normal">37</span>
-<span class="normal">38</span>
-<span class="normal">39</span>
-<span class="normal">40</span>
-<span class="normal">41</span>
-<span class="normal">42</span>
-<span class="normal">43</span>
-<span class="normal">44</span>
-<span class="normal">45</span>
-<span class="normal">46</span>
-<span class="normal">47</span>
-<span class="normal">48</span>
-<span class="normal">49</span>
-<span class="normal">50</span>
-<span class="normal">51</span>
-<span class="normal">52</span>
-<span class="normal">53</span>
-<span class="normal">54</span>
-<span class="normal">55</span>
-<span class="normal">56</span>
-<span class="normal">57</span>
-<span class="normal">58</span>
-<span class="normal">59</span>
-<span class="normal">60</span>
-<span class="normal">61</span>
-<span class="normal">62</span>
-<span class="normal">63</span>
-<span class="normal">64</span>
-<span class="normal">65</span>
-<span class="normal">66</span>
-<span class="normal">67</span>
-<span class="normal">68</span>
-<span class="normal">69</span>
-<span class="normal">70</span>
-<span class="normal">71</span>
-<span class="normal">72</span>
-<span class="normal">73</span>
-<span class="normal">74</span>
-<span class="normal">75</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="ch">#!/bin/bash</span>
+<span class="normal">37</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="ch">#!/bin/bash</span>
 <span class="c1">#set -x</span>
 <span class="c1">#trap read debug</span>
 
@@ -2773,48 +2731,10 @@ ls<span class="w"> </span>/wfs/cc-desktop-3fdc-*.sh<span class="w"> </span><span
 <span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"ERROR: CUPS not installed. Please install CUPS app"</span>
 <span class="k">fi</span>
 
-<span class="c1"># Printer(s) may be sleeping, so loop for some time trying to wake them</span>
-
-<span class="nv">seconds</span><span class="o">=</span><span class="si">${</span><span class="nv">1</span><span class="p">-60</span><span class="si">}</span>
-<span class="nv">backend</span><span class="o">=</span>/usr/lib/cups/backend/snmp
-
-<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>!<span class="w"> </span><span class="nv">$seconds</span><span class="w"> </span><span class="o">=</span>~<span class="w"> </span>^<span class="o">[</span><span class="m">1</span>-9<span class="o">][</span><span class="m">0</span>-9<span class="o">]</span>*$<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">$#</span><span class="w"> </span>-gt<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Usage: </span><span class="nv">$0</span><span class="s2"> [positive whole seconds]"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
-<span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">2</span>
-<span class="k">fi</span>
-<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>!<span class="w"> </span>-x<span class="w"> </span><span class="nv">$backend</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Cannot execute </span><span class="nv">$backend</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
-<span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">2</span>
-<span class="k">fi</span>
-
-<span class="c1"># One deadline covers every scan and the pauses between scans.</span>
-timeout<span class="w"> </span>-k<span class="w"> </span>1s<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">seconds</span><span class="si">}</span><span class="s2">s"</span><span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s1">'</span>
-<span class="s1">    while true; do</span>
-<span class="s1">        exec 3&lt; &lt;(exec "$1")</span>
-<span class="s1">        pid=$!</span>
-<span class="s1">        while IFS= read -r line || [[ -n $line ]]; do</span>
-<span class="s1">            if [[ $line =~ [^[:space:]] ]]; then</span>
-<span class="s1">                printf "%s\n" "$line"</span>
-<span class="s1">                kill "$pid" 2&gt;/dev/null</span>
-<span class="s1">                exit 0</span>
-<span class="s1">            fi</span>
-<span class="s1">        done &lt;&amp;3</span>
-<span class="s1">        exec 3&lt;&amp;-</span>
-<span class="s1">        wait "$pid"</span>
-<span class="s1">        sleep 1</span>
-<span class="s1">    done</span>
-<span class="s1">'</span><span class="w"> </span>bash<span class="w"> </span><span class="s2">"</span><span class="nv">$backend</span><span class="s2">"</span>
-<span class="nv">status</span><span class="o">=</span><span class="nv">$?</span>
-<span class="k">if</span><span class="w"> </span><span class="o">((</span><span class="w"> </span><span class="nv">status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">124</span><span class="w"> </span><span class="o">))</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"No SNMP result within </span><span class="nv">$seconds</span><span class="s2"> seconds."</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
-<span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="s2">"</span><span class="nv">$status</span><span class="s2">"</span>
-<span class="k">fi</span>
-
-<span class="c1"># create network printers from /usr/lib/cups/backend/snmp</span>
-/usr/lib/cups/backend/snmp<span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>LINE
+<span class="c1"># create network printers from ippfind</span>
+ippfind<span class="w"> </span>-T<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>LINE
 <span class="w">  </span><span class="k">do</span>
-<span class="w">    </span><span class="nv">URI</span><span class="o">=</span>ipp://<span class="sb">`</span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">LINE</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>--field-separator<span class="w"> </span><span class="s2">" "</span><span class="w"> </span><span class="s1">'{print $2}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span>-e<span class="w"> </span><span class="s1">'s|^.*//||'</span><span class="w"> </span>-e<span class="w"> </span><span class="s1">'s|[:/].*||'</span><span class="sb">`</span>/ipp/print
-<span class="w">    </span>lpadmin<span class="w"> </span>-p<span class="w"> </span>wifiprinter<span class="si">${</span><span class="nv">COUNT</span><span class="si">}</span><span class="w"> </span>-E<span class="w"> </span>-v<span class="w"> </span><span class="nv">$URI</span><span class="w"> </span>-m<span class="w"> </span>everywhere
+<span class="w">    </span>lpadmin<span class="w"> </span>-p<span class="w"> </span>wifiprinter<span class="si">${</span><span class="nv">COUNT</span><span class="si">}</span><span class="w"> </span>-E<span class="w"> </span>-v<span class="w"> </span><span class="nv">$LINE</span><span class="w"> </span>-m<span class="w"> </span>everywhere
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="si">${</span><span class="nv">COUNT</span><span class="si">}</span><span class="w"> </span>-eq<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">      </span>lpoptions<span class="w"> </span>-d<span class="w"> </span>wifiprinter<span class="si">${</span><span class="nv">COUNT</span><span class="si">}</span>
 <span class="w">    </span><span class="k">fi</span>

@@ -2998,7 +2998,35 @@ mount<span class="w"> </span>/dev/mapper/encrypted_disk<span class="w"> </span>/
 <span class="normal">40</span>
 <span class="normal">41</span>
 <span class="normal">42</span>
-<span class="normal">43</span></pre></div></td><td class="code"><div><pre><span></span><code>cat<span class="w"> </span>&lt;&lt;<span class="w"> </span><span class="s2">"EOF"</span><span class="w"> </span>&gt;<span class="w"> </span>secure-disk-open.sh
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span>
+<span class="normal">70</span>
+<span class="normal">71</span></pre></div></td><td class="code"><div><pre><span></span><code>cat<span class="w"> </span>&lt;&lt;<span class="w"> </span><span class="s2">"EOF"</span><span class="w"> </span>&gt;<span class="w"> </span>secure-disk-open.sh
 <span class="c1">#!/bin/bash</span>
 <span class="c1">#set -x</span>
 <span class="c1">#trap read debug</span>
@@ -3031,12 +3059,40 @@ mount<span class="w"> </span>/dev/mapper/encrypted_disk<span class="w"> </span>/
 
 <span class="nv">ACTION</span><span class="o">=</span><span class="s2">"secure-disk-open"</span>
 <span class="c1"># Send all stdout/stderr from this script to journald/syslog</span>
-<span class="nb">exec</span><span class="w"> </span>&gt;<span class="w"> </span>&gt;<span class="o">(</span>logger<span class="w"> </span>-t<span class="w"> </span><span class="s2">"</span><span class="nv">$ACTION</span><span class="s2">"</span><span class="o">)</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+<span class="c1">#exec &gt; &gt;(logger -t "$ACTION") 2&gt;&amp;1</span>
 
 <span class="c1"># find disk</span>
-lsblk<span class="w"> </span><span class="p">|</span><span class="w"> </span>head
+<span class="c1">#lsblk | head</span>
 
-cryptsetup<span class="w"> </span>-v<span class="w"> </span>luksOpen<span class="w"> </span>/dev/sdc<span class="w"> </span>encrypted_disk
+<span class="c1"># Print only the selected device path to stdout.</span>
+<span class="nv">rows</span><span class="o">=</span><span class="k">$(</span>lsblk<span class="w"> </span>-dnro<span class="w"> </span>NAME,TYPE,SIZE<span class="k">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">2</span>
+<span class="nv">devices</span><span class="o">=()</span>
+<span class="k">while</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>name<span class="w"> </span><span class="nb">type</span><span class="w"> </span>size<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="o">[[</span><span class="w"> </span><span class="nv">$type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>disk<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">$name</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span>igf*<span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">continue</span>
+<span class="w">    </span><span class="nv">devices</span><span class="o">+=(</span><span class="s2">"/dev/</span><span class="nv">$name</span><span class="s2">"</span><span class="o">)</span>
+<span class="w">    </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'%2d) %-20s %s\n'</span><span class="w"> </span><span class="s2">"</span><span class="si">${#</span><span class="nv">devices</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="s2">"/dev/</span><span class="nv">$name</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$size</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="k">done</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$rows</span><span class="s2">"</span>
+
+<span class="k">if</span><span class="w"> </span><span class="o">((</span><span class="w"> </span>!<span class="w"> </span><span class="si">${#</span><span class="nv">devices</span><span class="p">[@]</span><span class="si">}</span><span class="w"> </span><span class="o">))</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"No matching disks found."</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">2</span>
+<span class="k">fi</span>
+
+<span class="k">while</span><span class="w"> </span>true<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'Select a device number or q to quit: '</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">    </span><span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>answer<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="w">    </span><span class="o">[[</span><span class="w"> </span><span class="nv">$answer</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="o">[</span>qQ<span class="o">]</span><span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="p">!devices[@]</span><span class="si">}</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$answer</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"</span><span class="k">$((</span><span class="nv">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="k">))</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">            </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'%s\n'</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">devices</span><span class="p">[i]</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">            </span><span class="nv">DEVICE</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">devices</span><span class="p">[i]</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">            </span><span class="k">break</span><span class="w"> </span><span class="m">2</span>
+<span class="w">        </span><span class="k">fi</span>
+<span class="w">    </span><span class="k">done</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Invalid selection. Try again."</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="k">done</span>
+
+cryptsetup<span class="w"> </span>-v<span class="w"> </span>luksOpen<span class="w"> </span><span class="s2">"</span><span class="nv">$DEVICE</span><span class="s2">"</span><span class="w"> </span>encrypted_disk
 mkdir<span class="w"> </span>-pv<span class="w"> </span>/media/secure
 mount<span class="w"> </span>-v<span class="w"> </span>/dev/mapper/encrypted_disk<span class="w"> </span>/media/secure
 EOF

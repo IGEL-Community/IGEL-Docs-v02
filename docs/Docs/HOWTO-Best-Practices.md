@@ -135,7 +135,7 @@ confirm "remove the backup from ${SSH_TO_SERVER}"
 ssh -t "${SSH_TO_SERVER}" 'rm -f /tmp/ums-backup-*.*bak'
 echo "======== Finished - Removing UMS backup ========"
 EOF
-chmod a+x get-backups-from-ums.sh
+chmod a+rx get-backups-from-ums.sh
 ```
 
 #### Backup UMS Files
@@ -218,7 +218,7 @@ done
 echo
 echo "Backup completed: $(date)" | tee -a "$LOGFILE"
 EOF
-chmod a+x get-rsync-from-ums.sh
+chmod a+rx get-rsync-from-ums.sh
 ```
 
 #### Restore UMS Files
@@ -318,7 +318,7 @@ ssh_command="ssh -i \"${ssh_key_for_rsync}\" -p ${REMOTE_PORT} -o Compression=no
     printf '\nUMS restore completed (%s) at %s\n' "$mode" "$(date)"
 } 2>&1 | tee -a "$LOGFILE"
 EOF
-chmod a+x restore-rsync-to-ums.sh
+chmod a+rx restore-rsync-to-ums.sh
 ```
 
 -----
@@ -615,7 +615,7 @@ javac -cp ".:/services/selenium/*" EdgeTest.java
 
 java -cp ".:/services/selenium/*" EdgeTest
 EOF
-chmod a+x automated-test-software.sh
+chmod a+rx automated-test-software.sh
 ```
 
 ### Script to collect data
@@ -996,5 +996,247 @@ echo
 echo "Upload this archive for analysis:"
 echo "  $ARCHIVE"
 EOF
-chmod a+x collect-perf-data.sh
+chmod a+rx collect-perf-data.sh
+```
+
+-----
+
+-----
+
+## IGEL OS - Healthcheck
+
+### Script to run healthcheck 
+
+```bash linenums="1"
+cat << "EOF" > igel_endpoint_health.sh
+#!/usr/bin/env bash
+#set -x
+#trap read debug
+
+#
+# IGEL endpoint snapshot. No self-tests, repairs, or configuration changes.
+#
+
+export LC_ALL=C
+PATH=/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/sbin:/usr/local/bin
+shopt -s nullglob
+case ${1:-} in
+  '') ;;
+  -h|--help)
+    echo "Usage: bash $0 [--verbose]"
+    echo "Must be run as root for full diagnostics."
+    echo "Verbose includes full SMART output (including serial numbers)."
+    echo "Exit 0 clear, 1 warning, 2 critical, 3 incomplete without alerts."
+    exit 0 ;;
+  --verbose) ;;
+  *) echo "Use --help for usage" >&2; exit 64 ;;
+esac
+warn=0 crit=0 missing=0
+report(){
+    case $1 in
+        WARN) ((++warn));;
+        CRIT) ((++crit));;
+        UNKNOWN) ((++missing));;
+    esac
+    printf '%-10s %s\n' "[$1]" "$2"
+}
+section(){ printf '\n--- %s ---\n' "$1"; }
+value(){ cat "$1" 2>/dev/null || echo '?'; }
+numeric(){ [[ $1 =~ ^[0-9]+$ ]]; }
+high(){
+    local level=OK
+    (( $1 >= $2 )) && level=WARN
+    (( $1 >= $3 )) && level=CRIT
+    report "$level" "$4"
+}
+printf 'Linux endpoint health | %s | %s | %s\n' "$(uname -n)" "$(date -Is)" "$(uname -r)"
+grep '^PRETTY_NAME=' /etc/os-release 2>/dev/null
+uptime
+(( EUID )) && report INFO "Run as root for best SMART and kernel log coverage."
+
+section 'Memory and hardware errors'
+read -r total avail swap freeSwap < <(awk '{m[$1]=$2} END{print m["MemTotal:"]+0,m["MemAvailable:"]+0,m["SwapTotal:"]+0,m["SwapFree:"]+0}' /proc/meminfo)
+if (( total > 0 )) && grep -q '^MemAvailable:' /proc/meminfo; then
+    high "$((100*(total-avail)/total))" 90 97 "Available RAM $((avail/1024)) of $((total/1024)) MiB | swap used $(((swap-freeSwap)/1024)) of $((swap/1024)) MiB"
+else
+    report UNKNOWN "RAM usage unavailable"
+fi
+controllers=(/sys/devices/system/edac/mc/mc[0-9]*)
+((${#controllers[@]})) || report INFO "No EDAC memory counters exposed. RAM error coverage limited to logs."
+for mc in "${controllers[@]}"; do
+    ce=$(value "$mc/ce_count")
+    ue=$(value "$mc/ue_count")
+    level=OK
+    numeric "$ce" && numeric "$ue" || level=UNKNOWN
+    numeric "$ce" && ((ce>0)) && level=WARN
+    numeric "$ue" && ((ue>0)) && level=CRIT
+    report "$level" "${mc##*/} ECC corrected=$ce uncorrected=$ue"
+done
+poison=$(awk '/^HardwareCorrupted:/{print $2}' /proc/meminfo)
+numeric "$poison" && high "$poison" 1 1 "Hardware-corrupted memory $poison KiB"
+
+section 'Disk SMART'
+disks=0
+if ! command -v smartctl >/dev/null; then
+    report UNKNOWN "Install smartmontools for SMART diagnostics"
+elif ! list=$(lsblk -bdn -o NAME,TYPE,SIZE); then
+    report UNKNOWN "Cannot enumerate disks"
+else
+    while read -r name type size; do
+        [[ $type == disk && $size != 0 ]] || continue
+        case $name in igf*|loop*|ram*|zram*|mmcblk*boot*) continue;; esac
+        ((++disks))
+        dev=/dev/$name
+        printf '\n%s (%s GiB)\n' "$dev" "$((size/1073741824))"
+        out=$(timeout -k 3 25 smartctl -a "$dev" 2>&1)
+        rc=$?
+        if ((rc==124 || rc==137 || rc==125 || rc==126 || rc==127)); then
+            report UNKNOWN "$dev SMART query interrupted or returned status $rc"
+            continue
+        fi
+        if [[ $1 == --verbose ]]; then
+            printf '%s\n' "$out"
+        else
+            grep -Ei '^(Device Model|Model Number|Product:|SMART overall|SMART Health|Critical Warning|Temperature:|Available Spare|Percentage Used|Power On Hours|Unsafe Shutdowns|Media and Data|Error Information|Current Drive Temperature|Elements in grown)|^[ ]*(5|9|12|187|188|190|194|197|198|199)[ ]' <<< "$out"
+        fi
+        if ((rc & 24)) || grep -Eiq 'SMART .*: FAILED|^Critical Warning: +0x0*[1-9a-f]' <<< "$out"; then
+            report CRIT "$dev SMART health or threshold failure"
+        elif ((rc & 3)); then
+            report UNKNOWN "$dev SMART access failed (status $rc)"
+            tail -n 4 <<< "$out"
+            continue
+        elif grep -Eq 'SMART .*: +(PASSED|OK)' <<< "$out"; then
+            report OK "$dev overall SMART status passed"
+        else
+            report UNKNOWN "$dev overall SMART health unavailable"
+        fi
+        ((rc & 4)) && report UNKNOWN "$dev incomplete SMART data"
+        ((rc & 32)) && report WARN "$dev previous threshold failure"
+        ((rc & 64)) && report WARN "$dev error log contains entries"
+        ((rc & 128)) && report WARN "$dev self-test log indicates failure"
+        while read -r key n; do
+            numeric "$n" || continue
+            case $key in
+                wear) high "$n" 90 100 "$dev estimated endurance used $n%";;
+                pending|uncorrectable|media) ((n>0)) && report CRIT "$dev $key count $n";;
+                *) ((n>0)) && report WARN "$dev $key count $n";;
+            esac
+        done < <(awk '
+          $1==5 && $2~/Reallocated/ {print "reallocated",$10}
+          $1==197 && $2~/Pending/ {print "pending",$10}
+          $1==198 && $2~/Uncorrect/ {print "uncorrectable",$10}
+          $1==199 && $2~/CRC/ {print "CRC",$10}
+          /^Media and Data Integrity Errors:/ {gsub(",","",$NF);print "media",$NF}
+          /^Percentage Used:/ {sub("%","",$NF);print "wear",$NF}' <<< "$out")
+    done <<< "$list"
+    ((disks)) || report UNKNOWN "No eligible disks detected"
+fi
+
+section 'Local filesystem use'
+for mode in space inodes; do
+    opts=(-lP -x tmpfs -x devtmpfs -x squashfs -x iso9660 -x erofs)
+    [[ $mode == inodes ]] && opts+=(-i)
+    if rows=$(df "${opts[@]}"); then
+        while read -r fs total used remaining pct target; do
+            case "$target" in /services|/services/*) continue ;; esac
+            pct=${pct%\%}
+            numeric "$pct" || continue
+            high "$pct" 85 95 "$target $mode $pct% used ($fs)"
+        done <<< "$rows"
+    else
+        report UNKNOWN "df failed for $mode"
+    fi
+done
+
+section 'Battery and external power'
+batteries=0
+for b in /sys/class/power_supply/*; do
+    label=${b##*/}
+    if [[ $(value "$b/type") != Battery ]]; then
+        [[ -r $b/online ]] && report INFO "$label online=$(value "$b/online")"
+        continue
+    fi
+    [[ $(value "$b/present") == 0 || $(value "$b/scope") == Device ]] && continue
+    ((++batteries))
+    charge=$(value "$b/capacity")
+    status=$(value "$b/status")
+    health=$(value "$b/health")
+    level=INFO
+    case $health in Good|'?'|Unknown) ;; *) level=WARN;; esac
+    if numeric "$charge" && [[ $status == Discharging ]]; then
+        ((charge<=20)) && level=WARN
+        ((charge<=5)) && level=CRIT
+    fi
+    report "$level" "$label $status | charge $charge% | health $health | cycles $(value "$b/cycle_count")"
+    for unit in energy charge; do
+        full=$(value "$b/${unit}_full")
+        design=$(value "$b/${unit}_full_design")
+        if numeric "$full" && numeric "$design" && ((design>0)); then
+            ratio=$((100*full/design))
+            high "$((100-ratio))" 21 41 "$label retains $ratio% of design capacity"
+            break
+        fi
+    done
+    [[ $unit == charge && ! -r $b/charge_full_design ]] && report INFO "$label design capacity unavailable"
+done
+((batteries)) || report INFO "No system battery detected"
+
+section 'Temperature sensors'
+count=0
+for f in /sys/class/hwmon/hwmon*/temp*_input /sys/class/thermal/thermal_zone*/temp; do
+    raw=$(value "$f")
+    numeric "$raw" && ((raw>0 && raw<200000)) || continue
+    ((++count))
+    dir=${f%/*}
+    label=$(value "$dir/name")
+    [[ $label == '?' ]] && label=$(value "$dir/type")
+    sensor=$(value "${f%_input}_label")
+    [[ $sensor == '?' ]] && sensor=${f##*/}
+    limit=$(value "${f%_input}_crit")
+    numeric "$limit" && ((limit>=20000 && limit<=150000)) || limit=95000
+    high "$raw" "$((limit-10000))" "$limit" "$label $sensor $((raw/1000)) C (critical threshold $((limit/1000)) C)"
+done
+((count)) || report INFO "No readable temperature sensors"
+
+section 'Kernel events from this boot'
+logs=$(journalctl -k -b --no-pager -q 2>/dev/null)
+[[ -n $logs ]] || logs=$(dmesg 2>/dev/null)
+if [[ -z $logs ]]; then
+    report UNKNOWN "Kernel logs inaccessible or empty"
+else
+    scan(){
+        local hits
+        if hits=$(grep -Ei "$2" <<< "$logs"); then
+            report "$1" "$3 ($(grep -c . <<< "$hits") matching lines, showing last 5)"
+            tail -n 5 <<< "$hits"
+        else
+            report OK "No matches for $3 in available logs"
+        fi
+    }
+    scan CRIT 'I/O error|EXT4-fs error|BTRFS (error|critical)|XFS .*corruption|uncorrectable (memory|ECC) error|EDAC MC[0-9]+: [0-9]+ UE|machine check exception' 'Storage or uncorrectable hardware errors'
+    scan WARN 'hardware error|EDAC MC[0-9]+: [0-9]+ CE|corrected memory error|out of memory:|oom-kill:|thermal throttling|temperature above threshold|nvme.*timeout|ata[0-9].*hard resetting link' 'Hardware, memory pressure or thermal events'
+fi
+section 'Services'
+if [[ -d /run/systemd/system ]]; then
+    if failed=$(timeout 10 systemctl --failed --type=service --no-legend --plain --no-pager); then
+        if [[ -n $failed ]]; then
+            report WARN "Failed services"
+            printf '%s\n' "$failed"
+        else
+            report OK "No failed systemd services"
+        fi
+    else
+        report UNKNOWN "Cannot query systemd"
+    fi
+else
+    report INFO "systemd unavailable"
+fi
+code=0 result="No alerts"
+((missing)) && { code=3; result=INCOMPLETE; }
+((warn)) && { code=1; result=WARNING; }
+((crit)) && { code=2; result=CRITICAL; }
+printf '\n%s | critical=%d warnings=%d unknown=%d | exit=%d\n' "$result" "$crit" "$warn" "$missing" "$code"
+exit "$code"
+EOF
+chmod a+rx igel_endpoint_health.sh
 ```

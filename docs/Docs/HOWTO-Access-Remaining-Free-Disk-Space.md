@@ -256,12 +256,40 @@ cat << "EOF" > secure-disk-open.sh
 
 ACTION="secure-disk-open"
 # Send all stdout/stderr from this script to journald/syslog
-exec > >(logger -t "$ACTION") 2>&1
+#exec > >(logger -t "$ACTION") 2>&1
 
 # find disk
-lsblk | head
+#lsblk | head
 
-cryptsetup -v luksOpen /dev/sdc encrypted_disk
+# Print only the selected device path to stdout.
+rows=$(lsblk -dnro NAME,TYPE,SIZE) || exit 2
+devices=()
+while read -r name type size; do
+    [[ $type == disk && $name != igf* ]] || continue
+    devices+=("/dev/$name")
+    printf '%2d) %-20s %s\n' "${#devices[@]}" "/dev/$name" "$size" >&2
+done <<< "$rows"
+
+if (( ! ${#devices[@]} )); then
+    echo "No matching disks found." >&2
+    exit 2
+fi
+
+while true; do
+    printf 'Select a device number or q to quit: ' >&2
+    read -r answer || exit 1
+    [[ $answer == [qQ] ]] && exit 1
+    for i in "${!devices[@]}"; do
+        if [[ $answer == "$((i + 1))" ]]; then
+            printf '%s\n' "${devices[i]}"
+            DEVICE="${devices[i]}"
+            break 2
+        fi
+    done
+    echo "Invalid selection. Try again." >&2
+done
+
+cryptsetup -v luksOpen "$DEVICE" encrypted_disk
 mkdir -pv /media/secure
 mount -v /dev/mapper/encrypted_disk /media/secure
 EOF

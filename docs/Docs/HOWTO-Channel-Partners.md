@@ -51,6 +51,15 @@ Your path to hands-on testing with IGEL OS and the IGEL Universal Management Sui
 - Interested in full NFR licenses? Contact your IGEL channel team for more information.
 - Questions? Reach out to your IGEL channel presales contact.
 
+### IGEL Cloud Services Company Account Requirements
+
+- Your name and email address
+- Must be a business email address with your company domain
+- No private email addresses (solely B2B)
+- No generic contact details or email addresses (e.g. info@company.tld)
+- Free email provider domains are not allowed (e.g. gmail.com, yahoo.com, etc.)
+- No shared (multi-user) accounts (e.g. support-team@company.tld)
+
 ----------
 
 ----------

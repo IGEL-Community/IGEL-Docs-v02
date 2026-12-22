@@ -930,6 +930,34 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#igel-os-healthcheck" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        IGEL OS - Healthcheck
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="IGEL OS - Healthcheck">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#script-to-run-healthcheck" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Script to run healthcheck
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2903,7 +2931,7 @@ confirm<span class="w"> </span><span class="s2">"remove the backup from </span><
 ssh<span class="w"> </span>-t<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">SSH_TO_SERVER</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="s1">'rm -f /tmp/ums-backup-*.*bak'</span>
 <span class="nb">echo</span><span class="w"> </span><span class="s2">"======== Finished - Removing UMS backup ========"</span>
 EOF
-chmod<span class="w"> </span>a+x<span class="w"> </span>get-backups-from-ums.sh
+chmod<span class="w"> </span>a+rx<span class="w"> </span>get-backups-from-ums.sh
 </code></pre></div></td></tr></table></div>
 <h4 id="backup-ums-files">Backup UMS Files</h4>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
@@ -3060,7 +3088,7 @@ mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span>
 <span class="nb">echo</span>
 <span class="nb">echo</span><span class="w"> </span><span class="s2">"Backup completed: </span><span class="k">$(</span>date<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>-a<span class="w"> </span><span class="s2">"</span><span class="nv">$LOGFILE</span><span class="s2">"</span>
 EOF
-chmod<span class="w"> </span>a+x<span class="w"> </span>get-rsync-from-ums.sh
+chmod<span class="w"> </span>a+rx<span class="w"> </span>get-rsync-from-ums.sh
 </code></pre></div></td></tr></table></div>
 <h4 id="restore-ums-files">Restore UMS Files</h4>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
@@ -3251,7 +3279,7 @@ usage<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 <span class="w">    </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'\nUMS restore completed (%s) at %s\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$mode</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>date<span class="k">)</span><span class="s2">"</span>
 <span class="o">}</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>-a<span class="w"> </span><span class="s2">"</span><span class="nv">$LOGFILE</span><span class="s2">"</span>
 EOF
-chmod<span class="w"> </span>a+x<span class="w"> </span>restore-rsync-to-ums.sh
+chmod<span class="w"> </span>a+rx<span class="w"> </span>restore-rsync-to-ums.sh
 </code></pre></div></td></tr></table></div>
 <hr />
 <h2 id="icg-vs-reverse-proxy">ICG vs. Reverse Proxy</h2>
@@ -3672,7 +3700,7 @@ javac<span class="w"> </span>-cp<span class="w"> </span><span class="s2">".:/ser
 
 java<span class="w"> </span>-cp<span class="w"> </span><span class="s2">".:/services/selenium/*"</span><span class="w"> </span>EdgeTest
 EOF
-chmod<span class="w"> </span>a+x<span class="w"> </span>automated-test-software.sh
+chmod<span class="w"> </span>a+rx<span class="w"> </span>automated-test-software.sh
 </code></pre></div></td></tr></table></div>
 <h3 id="script-to-collect-data">Script to collect data</h3>
 <ul>
@@ -4410,7 +4438,473 @@ tar<span class="w"> </span>-czf<span class="w"> </span><span class="s2">"</span>
 <span class="nb">echo</span><span class="w"> </span><span class="s2">"Upload this archive for analysis:"</span>
 <span class="nb">echo</span><span class="w"> </span><span class="s2">"  </span><span class="nv">$ARCHIVE</span><span class="s2">"</span>
 EOF
-chmod<span class="w"> </span>a+x<span class="w"> </span>collect-perf-data.sh
+chmod<span class="w"> </span>a+rx<span class="w"> </span>collect-perf-data.sh
+</code></pre></div></td></tr></table></div>
+<hr />
+<hr />
+<h2 id="igel-os-healthcheck">IGEL OS - Healthcheck</h2>
+<h3 id="script-to-run-healthcheck">Script to run healthcheck</h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">  1</span>
+<span class="normal">  2</span>
+<span class="normal">  3</span>
+<span class="normal">  4</span>
+<span class="normal">  5</span>
+<span class="normal">  6</span>
+<span class="normal">  7</span>
+<span class="normal">  8</span>
+<span class="normal">  9</span>
+<span class="normal"> 10</span>
+<span class="normal"> 11</span>
+<span class="normal"> 12</span>
+<span class="normal"> 13</span>
+<span class="normal"> 14</span>
+<span class="normal"> 15</span>
+<span class="normal"> 16</span>
+<span class="normal"> 17</span>
+<span class="normal"> 18</span>
+<span class="normal"> 19</span>
+<span class="normal"> 20</span>
+<span class="normal"> 21</span>
+<span class="normal"> 22</span>
+<span class="normal"> 23</span>
+<span class="normal"> 24</span>
+<span class="normal"> 25</span>
+<span class="normal"> 26</span>
+<span class="normal"> 27</span>
+<span class="normal"> 28</span>
+<span class="normal"> 29</span>
+<span class="normal"> 30</span>
+<span class="normal"> 31</span>
+<span class="normal"> 32</span>
+<span class="normal"> 33</span>
+<span class="normal"> 34</span>
+<span class="normal"> 35</span>
+<span class="normal"> 36</span>
+<span class="normal"> 37</span>
+<span class="normal"> 38</span>
+<span class="normal"> 39</span>
+<span class="normal"> 40</span>
+<span class="normal"> 41</span>
+<span class="normal"> 42</span>
+<span class="normal"> 43</span>
+<span class="normal"> 44</span>
+<span class="normal"> 45</span>
+<span class="normal"> 46</span>
+<span class="normal"> 47</span>
+<span class="normal"> 48</span>
+<span class="normal"> 49</span>
+<span class="normal"> 50</span>
+<span class="normal"> 51</span>
+<span class="normal"> 52</span>
+<span class="normal"> 53</span>
+<span class="normal"> 54</span>
+<span class="normal"> 55</span>
+<span class="normal"> 56</span>
+<span class="normal"> 57</span>
+<span class="normal"> 58</span>
+<span class="normal"> 59</span>
+<span class="normal"> 60</span>
+<span class="normal"> 61</span>
+<span class="normal"> 62</span>
+<span class="normal"> 63</span>
+<span class="normal"> 64</span>
+<span class="normal"> 65</span>
+<span class="normal"> 66</span>
+<span class="normal"> 67</span>
+<span class="normal"> 68</span>
+<span class="normal"> 69</span>
+<span class="normal"> 70</span>
+<span class="normal"> 71</span>
+<span class="normal"> 72</span>
+<span class="normal"> 73</span>
+<span class="normal"> 74</span>
+<span class="normal"> 75</span>
+<span class="normal"> 76</span>
+<span class="normal"> 77</span>
+<span class="normal"> 78</span>
+<span class="normal"> 79</span>
+<span class="normal"> 80</span>
+<span class="normal"> 81</span>
+<span class="normal"> 82</span>
+<span class="normal"> 83</span>
+<span class="normal"> 84</span>
+<span class="normal"> 85</span>
+<span class="normal"> 86</span>
+<span class="normal"> 87</span>
+<span class="normal"> 88</span>
+<span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span>
+<span class="normal">149</span>
+<span class="normal">150</span>
+<span class="normal">151</span>
+<span class="normal">152</span>
+<span class="normal">153</span>
+<span class="normal">154</span>
+<span class="normal">155</span>
+<span class="normal">156</span>
+<span class="normal">157</span>
+<span class="normal">158</span>
+<span class="normal">159</span>
+<span class="normal">160</span>
+<span class="normal">161</span>
+<span class="normal">162</span>
+<span class="normal">163</span>
+<span class="normal">164</span>
+<span class="normal">165</span>
+<span class="normal">166</span>
+<span class="normal">167</span>
+<span class="normal">168</span>
+<span class="normal">169</span>
+<span class="normal">170</span>
+<span class="normal">171</span>
+<span class="normal">172</span>
+<span class="normal">173</span>
+<span class="normal">174</span>
+<span class="normal">175</span>
+<span class="normal">176</span>
+<span class="normal">177</span>
+<span class="normal">178</span>
+<span class="normal">179</span>
+<span class="normal">180</span>
+<span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span>
+<span class="normal">185</span>
+<span class="normal">186</span>
+<span class="normal">187</span>
+<span class="normal">188</span>
+<span class="normal">189</span>
+<span class="normal">190</span>
+<span class="normal">191</span>
+<span class="normal">192</span>
+<span class="normal">193</span>
+<span class="normal">194</span>
+<span class="normal">195</span>
+<span class="normal">196</span>
+<span class="normal">197</span>
+<span class="normal">198</span>
+<span class="normal">199</span>
+<span class="normal">200</span>
+<span class="normal">201</span>
+<span class="normal">202</span>
+<span class="normal">203</span>
+<span class="normal">204</span>
+<span class="normal">205</span>
+<span class="normal">206</span>
+<span class="normal">207</span>
+<span class="normal">208</span>
+<span class="normal">209</span>
+<span class="normal">210</span>
+<span class="normal">211</span>
+<span class="normal">212</span>
+<span class="normal">213</span>
+<span class="normal">214</span>
+<span class="normal">215</span>
+<span class="normal">216</span>
+<span class="normal">217</span>
+<span class="normal">218</span>
+<span class="normal">219</span>
+<span class="normal">220</span>
+<span class="normal">221</span>
+<span class="normal">222</span>
+<span class="normal">223</span>
+<span class="normal">224</span>
+<span class="normal">225</span>
+<span class="normal">226</span>
+<span class="normal">227</span>
+<span class="normal">228</span>
+<span class="normal">229</span>
+<span class="normal">230</span>
+<span class="normal">231</span></pre></div></td><td class="code"><div><pre><span></span><code>cat<span class="w"> </span>&lt;&lt;<span class="w"> </span><span class="s2">"EOF"</span><span class="w"> </span>&gt;<span class="w"> </span>igel_endpoint_health.sh
+<span class="c1">#!/usr/bin/env bash</span>
+<span class="c1">#set -x</span>
+<span class="c1">#trap read debug</span>
+
+<span class="c1">#</span>
+<span class="c1"># IGEL endpoint snapshot. No self-tests, repairs, or configuration changes.</span>
+<span class="c1">#</span>
+
+<span class="nb">export</span><span class="w"> </span><span class="nv">LC_ALL</span><span class="o">=</span>C
+<span class="nv">PATH</span><span class="o">=</span>/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/sbin:/usr/local/bin
+<span class="nb">shopt</span><span class="w"> </span>-s<span class="w"> </span>nullglob
+<span class="k">case</span><span class="w"> </span><span class="si">${</span><span class="nv">1</span><span class="k">:-</span><span class="si">}</span><span class="w"> </span><span class="k">in</span>
+<span class="w">  </span><span class="s1">''</span><span class="o">)</span><span class="w"> </span><span class="p">;;</span>
+<span class="w">  </span>-h<span class="p">|</span>--help<span class="o">)</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Usage: bash </span><span class="nv">$0</span><span class="s2"> [--verbose]"</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Must be run as root for full diagnostics."</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Verbose includes full SMART output (including serial numbers)."</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Exit 0 clear, 1 warning, 2 critical, 3 incomplete without alerts."</span>
+<span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="p">;;</span>
+<span class="w">  </span>--verbose<span class="o">)</span><span class="w"> </span><span class="p">;;</span>
+<span class="w">  </span>*<span class="o">)</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Use --help for usage"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">64</span><span class="w"> </span><span class="p">;;</span>
+<span class="k">esac</span>
+<span class="nv">warn</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="nv">crit</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="nv">missing</span><span class="o">=</span><span class="m">0</span>
+report<span class="o">(){</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nv">$1</span><span class="w"> </span><span class="k">in</span>
+<span class="w">        </span>WARN<span class="o">)</span><span class="w"> </span><span class="o">((</span>++warn<span class="o">))</span><span class="p">;;</span>
+<span class="w">        </span>CRIT<span class="o">)</span><span class="w"> </span><span class="o">((</span>++crit<span class="o">))</span><span class="p">;;</span>
+<span class="w">        </span>UNKNOWN<span class="o">)</span><span class="w"> </span><span class="o">((</span>++missing<span class="o">))</span><span class="p">;;</span>
+<span class="w">    </span><span class="k">esac</span>
+<span class="w">    </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'%-10s %s\n'</span><span class="w"> </span><span class="s2">"[</span><span class="nv">$1</span><span class="s2">]"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$2</span><span class="s2">"</span>
+<span class="o">}</span>
+section<span class="o">(){</span><span class="w"> </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'\n--- %s ---\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+value<span class="o">(){</span><span class="w"> </span>cat<span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s1">'?'</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+numeric<span class="o">(){</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$1</span><span class="w"> </span><span class="o">=</span>~<span class="w"> </span>^<span class="o">[</span><span class="m">0</span>-9<span class="o">]</span>+$<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+high<span class="o">(){</span>
+<span class="w">    </span><span class="nb">local</span><span class="w"> </span><span class="nv">level</span><span class="o">=</span>OK
+<span class="w">    </span><span class="o">((</span><span class="w"> </span><span class="nv">$1</span><span class="w"> </span>&gt;<span class="o">=</span><span class="w"> </span><span class="nv">$2</span><span class="w"> </span><span class="o">))</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">level</span><span class="o">=</span>WARN
+<span class="w">    </span><span class="o">((</span><span class="w"> </span><span class="nv">$1</span><span class="w"> </span>&gt;<span class="o">=</span><span class="w"> </span><span class="nv">$3</span><span class="w"> </span><span class="o">))</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">level</span><span class="o">=</span>CRIT
+<span class="w">    </span>report<span class="w"> </span><span class="s2">"</span><span class="nv">$level</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$4</span><span class="s2">"</span>
+<span class="o">}</span>
+<span class="nb">printf</span><span class="w"> </span><span class="s1">'Linux endpoint health | %s | %s | %s\n'</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>uname<span class="w"> </span>-n<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>date<span class="w"> </span>-Is<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>uname<span class="w"> </span>-r<span class="k">)</span><span class="s2">"</span>
+grep<span class="w"> </span><span class="s1">'^PRETTY_NAME='</span><span class="w"> </span>/etc/os-release<span class="w"> </span><span class="m">2</span>&gt;/dev/null
+uptime
+<span class="o">((</span><span class="w"> </span>EUID<span class="w"> </span><span class="o">))</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>report<span class="w"> </span>INFO<span class="w"> </span><span class="s2">"Run as root for best SMART and kernel log coverage."</span>
+
+section<span class="w"> </span><span class="s1">'Memory and hardware errors'</span>
+<span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>total<span class="w"> </span>avail<span class="w"> </span>swap<span class="w"> </span>freeSwap<span class="w"> </span>&lt;<span class="w"> </span>&lt;<span class="o">(</span>awk<span class="w"> </span><span class="s1">'{m[$1]=$2} END{print m["MemTotal:"]+0,m["MemAvailable:"]+0,m["SwapTotal:"]+0,m["SwapFree:"]+0}'</span><span class="w"> </span>/proc/meminfo<span class="o">)</span>
+<span class="k">if</span><span class="w"> </span><span class="o">((</span><span class="w"> </span>total<span class="w"> </span>&gt;<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">))</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>grep<span class="w"> </span>-q<span class="w"> </span><span class="s1">'^MemAvailable:'</span><span class="w"> </span>/proc/meminfo<span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span>high<span class="w"> </span><span class="s2">"</span><span class="k">$((</span><span class="m">100</span><span class="o">*(</span><span class="nv">total</span><span class="o">-</span><span class="nv">avail</span><span class="o">)/</span><span class="nv">total</span><span class="k">))</span><span class="s2">"</span><span class="w"> </span><span class="m">90</span><span class="w"> </span><span class="m">97</span><span class="w"> </span><span class="s2">"Available RAM </span><span class="k">$((</span><span class="nv">avail</span><span class="o">/</span><span class="m">1024</span><span class="k">))</span><span class="s2"> of </span><span class="k">$((</span><span class="nv">total</span><span class="o">/</span><span class="m">1024</span><span class="k">))</span><span class="s2"> MiB | swap used </span><span class="k">$((</span><span class="o">(</span><span class="nv">swap</span><span class="o">-</span><span class="nv">freeSwap</span><span class="o">)/</span><span class="m">1024</span><span class="k">))</span><span class="s2"> of </span><span class="k">$((</span><span class="nv">swap</span><span class="o">/</span><span class="m">1024</span><span class="k">))</span><span class="s2"> MiB"</span>
+<span class="k">else</span>
+<span class="w">    </span>report<span class="w"> </span>UNKNOWN<span class="w"> </span><span class="s2">"RAM usage unavailable"</span>
+<span class="k">fi</span>
+<span class="nv">controllers</span><span class="o">=(</span>/sys/devices/system/edac/mc/mc<span class="o">[</span><span class="m">0</span>-9<span class="o">]</span>*<span class="o">)</span>
+<span class="o">((</span><span class="si">${#</span><span class="nv">controllers</span><span class="p">[@]</span><span class="si">}</span><span class="o">))</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>report<span class="w"> </span>INFO<span class="w"> </span><span class="s2">"No EDAC memory counters exposed. RAM error coverage limited to logs."</span>
+<span class="k">for</span><span class="w"> </span>mc<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">controllers</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="nv">ce</span><span class="o">=</span><span class="k">$(</span>value<span class="w"> </span><span class="s2">"</span><span class="nv">$mc</span><span class="s2">/ce_count"</span><span class="k">)</span>
+<span class="w">    </span><span class="nv">ue</span><span class="o">=</span><span class="k">$(</span>value<span class="w"> </span><span class="s2">"</span><span class="nv">$mc</span><span class="s2">/ue_count"</span><span class="k">)</span>
+<span class="w">    </span><span class="nv">level</span><span class="o">=</span>OK
+<span class="w">    </span>numeric<span class="w"> </span><span class="s2">"</span><span class="nv">$ce</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>numeric<span class="w"> </span><span class="s2">"</span><span class="nv">$ue</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">level</span><span class="o">=</span>UNKNOWN
+<span class="w">    </span>numeric<span class="w"> </span><span class="s2">"</span><span class="nv">$ce</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">((</span>ce&gt;0<span class="o">))</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">level</span><span class="o">=</span>WARN
+<span class="w">    </span>numeric<span class="w"> </span><span class="s2">"</span><span class="nv">$ue</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">((</span>ue&gt;0<span class="o">))</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">level</span><span class="o">=</span>CRIT
+<span class="w">    </span>report<span class="w"> </span><span class="s2">"</span><span class="nv">$level</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">mc</span><span class="p">##*/</span><span class="si">}</span><span class="s2"> ECC corrected=</span><span class="nv">$ce</span><span class="s2"> uncorrected=</span><span class="nv">$ue</span><span class="s2">"</span>
+<span class="k">done</span>
+<span class="nv">poison</span><span class="o">=</span><span class="k">$(</span>awk<span class="w"> </span><span class="s1">'/^HardwareCorrupted:/{print $2}'</span><span class="w"> </span>/proc/meminfo<span class="k">)</span>
+numeric<span class="w"> </span><span class="s2">"</span><span class="nv">$poison</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>high<span class="w"> </span><span class="s2">"</span><span class="nv">$poison</span><span class="s2">"</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="s2">"Hardware-corrupted memory </span><span class="nv">$poison</span><span class="s2"> KiB"</span>
+
+section<span class="w"> </span><span class="s1">'Disk SMART'</span>
+<span class="nv">disks</span><span class="o">=</span><span class="m">0</span>
+<span class="k">if</span><span class="w"> </span>!<span class="w"> </span><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>smartctl<span class="w"> </span>&gt;/dev/null<span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span>report<span class="w"> </span>UNKNOWN<span class="w"> </span><span class="s2">"Install smartmontools for SMART diagnostics"</span>
+<span class="k">elif</span><span class="w"> </span>!<span class="w"> </span><span class="nv">list</span><span class="o">=</span><span class="k">$(</span>lsblk<span class="w"> </span>-bdn<span class="w"> </span>-o<span class="w"> </span>NAME,TYPE,SIZE<span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span>report<span class="w"> </span>UNKNOWN<span class="w"> </span><span class="s2">"Cannot enumerate disks"</span>
+<span class="k">else</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>name<span class="w"> </span><span class="nb">type</span><span class="w"> </span>size<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">        </span><span class="o">[[</span><span class="w"> </span><span class="nv">$type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>disk<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">$size</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">continue</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="nv">$name</span><span class="w"> </span><span class="k">in</span><span class="w"> </span>igf*<span class="p">|</span>loop*<span class="p">|</span>ram*<span class="p">|</span>zram*<span class="p">|</span>mmcblk*boot*<span class="o">)</span><span class="w"> </span><span class="k">continue</span><span class="p">;;</span><span class="w"> </span><span class="k">esac</span>
+<span class="w">        </span><span class="o">((</span>++disks<span class="o">))</span>
+<span class="w">        </span><span class="nv">dev</span><span class="o">=</span>/dev/<span class="nv">$name</span>
+<span class="w">        </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'\n%s (%s GiB)\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$dev</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="k">$((</span><span class="nv">size</span><span class="o">/</span><span class="m">1073741824</span><span class="k">))</span><span class="s2">"</span>
+<span class="w">        </span><span class="nv">out</span><span class="o">=</span><span class="k">$(</span>timeout<span class="w"> </span>-k<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">25</span><span class="w"> </span>smartctl<span class="w"> </span>-a<span class="w"> </span><span class="s2">"</span><span class="nv">$dev</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="k">)</span>
+<span class="w">        </span><span class="nv">rc</span><span class="o">=</span><span class="nv">$?</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">((</span><span class="nv">rc</span><span class="o">==</span><span class="m">124</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">rc</span><span class="o">==</span><span class="m">137</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">rc</span><span class="o">==</span><span class="m">125</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">rc</span><span class="o">==</span><span class="m">126</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">rc</span><span class="o">==</span><span class="m">127</span><span class="o">))</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">            </span>report<span class="w"> </span>UNKNOWN<span class="w"> </span><span class="s2">"</span><span class="nv">$dev</span><span class="s2"> SMART query interrupted or returned status </span><span class="nv">$rc</span><span class="s2">"</span>
+<span class="w">            </span><span class="k">continue</span>
+<span class="w">        </span><span class="k">fi</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>--verbose<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">            </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'%s\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">"</span>
+<span class="w">        </span><span class="k">else</span>
+<span class="w">            </span>grep<span class="w"> </span>-Ei<span class="w"> </span><span class="s1">'^(Device Model|Model Number|Product:|SMART overall|SMART Health|Critical Warning|Temperature:|Available Spare|Percentage Used|Power On Hours|Unsafe Shutdowns|Media and Data|Error Information|Current Drive Temperature|Elements in grown)|^[ ]*(5|9|12|187|188|190|194|197|198|199)[ ]'</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">"</span>
+<span class="w">        </span><span class="k">fi</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">((</span>rc<span class="w"> </span><span class="p">&amp;</span><span class="w"> </span><span class="m">24</span><span class="o">))</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>grep<span class="w"> </span>-Eiq<span class="w"> </span><span class="s1">'SMART .*: FAILED|^Critical Warning: +0x0*[1-9a-f]'</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">            </span>report<span class="w"> </span>CRIT<span class="w"> </span><span class="s2">"</span><span class="nv">$dev</span><span class="s2"> SMART health or threshold failure"</span>
+<span class="w">        </span><span class="k">elif</span><span class="w"> </span><span class="o">((</span>rc<span class="w"> </span><span class="p">&amp;</span><span class="w"> </span><span class="m">3</span><span class="o">))</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">            </span>report<span class="w"> </span>UNKNOWN<span class="w"> </span><span class="s2">"</span><span class="nv">$dev</span><span class="s2"> SMART access failed (status </span><span class="nv">$rc</span><span class="s2">)"</span>
+<span class="w">            </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">"</span>
+<span class="w">            </span><span class="k">continue</span>
+<span class="w">        </span><span class="k">elif</span><span class="w"> </span>grep<span class="w"> </span>-Eq<span class="w"> </span><span class="s1">'SMART .*: +(PASSED|OK)'</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">            </span>report<span class="w"> </span>OK<span class="w"> </span><span class="s2">"</span><span class="nv">$dev</span><span class="s2"> overall SMART status passed"</span>
+<span class="w">        </span><span class="k">else</span>
+<span class="w">            </span>report<span class="w"> </span>UNKNOWN<span class="w"> </span><span class="s2">"</span><span class="nv">$dev</span><span class="s2"> overall SMART health unavailable"</span>
+<span class="w">        </span><span class="k">fi</span>
+<span class="w">        </span><span class="o">((</span>rc<span class="w"> </span><span class="p">&amp;</span><span class="w"> </span><span class="m">4</span><span class="o">))</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>report<span class="w"> </span>UNKNOWN<span class="w"> </span><span class="s2">"</span><span class="nv">$dev</span><span class="s2"> incomplete SMART data"</span>
+<span class="w">        </span><span class="o">((</span>rc<span class="w"> </span><span class="p">&amp;</span><span class="w"> </span><span class="m">32</span><span class="o">))</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>report<span class="w"> </span>WARN<span class="w"> </span><span class="s2">"</span><span class="nv">$dev</span><span class="s2"> previous threshold failure"</span>
+<span class="w">        </span><span class="o">((</span>rc<span class="w"> </span><span class="p">&amp;</span><span class="w"> </span><span class="m">64</span><span class="o">))</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>report<span class="w"> </span>WARN<span class="w"> </span><span class="s2">"</span><span class="nv">$dev</span><span class="s2"> error log contains entries"</span>
+<span class="w">        </span><span class="o">((</span>rc<span class="w"> </span><span class="p">&amp;</span><span class="w"> </span><span class="m">128</span><span class="o">))</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>report<span class="w"> </span>WARN<span class="w"> </span><span class="s2">"</span><span class="nv">$dev</span><span class="s2"> self-test log indicates failure"</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>key<span class="w"> </span>n<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">            </span>numeric<span class="w"> </span><span class="s2">"</span><span class="nv">$n</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">continue</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="nv">$key</span><span class="w"> </span><span class="k">in</span>
+<span class="w">                </span>wear<span class="o">)</span><span class="w"> </span>high<span class="w"> </span><span class="s2">"</span><span class="nv">$n</span><span class="s2">"</span><span class="w"> </span><span class="m">90</span><span class="w"> </span><span class="m">100</span><span class="w"> </span><span class="s2">"</span><span class="nv">$dev</span><span class="s2"> estimated endurance used </span><span class="nv">$n</span><span class="s2">%"</span><span class="p">;;</span>
+<span class="w">                </span>pending<span class="p">|</span>uncorrectable<span class="p">|</span>media<span class="o">)</span><span class="w"> </span><span class="o">((</span>n&gt;0<span class="o">))</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>report<span class="w"> </span>CRIT<span class="w"> </span><span class="s2">"</span><span class="nv">$dev</span><span class="s2"> </span><span class="nv">$key</span><span class="s2"> count </span><span class="nv">$n</span><span class="s2">"</span><span class="p">;;</span>
+<span class="w">                </span>*<span class="o">)</span><span class="w"> </span><span class="o">((</span>n&gt;0<span class="o">))</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>report<span class="w"> </span>WARN<span class="w"> </span><span class="s2">"</span><span class="nv">$dev</span><span class="s2"> </span><span class="nv">$key</span><span class="s2"> count </span><span class="nv">$n</span><span class="s2">"</span><span class="p">;;</span>
+<span class="w">            </span><span class="k">esac</span>
+<span class="w">        </span><span class="k">done</span><span class="w"> </span>&lt;<span class="w"> </span>&lt;<span class="o">(</span>awk<span class="w"> </span><span class="s1">'</span>
+<span class="s1">          $1==5 &amp;&amp; $2~/Reallocated/ {print "reallocated",$10}</span>
+<span class="s1">          $1==197 &amp;&amp; $2~/Pending/ {print "pending",$10}</span>
+<span class="s1">          $1==198 &amp;&amp; $2~/Uncorrect/ {print "uncorrectable",$10}</span>
+<span class="s1">          $1==199 &amp;&amp; $2~/CRC/ {print "CRC",$10}</span>
+<span class="s1">          /^Media and Data Integrity Errors:/ {gsub(",","",$NF);print "media",$NF}</span>
+<span class="s1">          /^Percentage Used:/ {sub("%","",$NF);print "wear",$NF}'</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">"</span><span class="o">)</span>
+<span class="w">    </span><span class="k">done</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$list</span><span class="s2">"</span>
+<span class="w">    </span><span class="o">((</span>disks<span class="o">))</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>report<span class="w"> </span>UNKNOWN<span class="w"> </span><span class="s2">"No eligible disks detected"</span>
+<span class="k">fi</span>
+
+section<span class="w"> </span><span class="s1">'Local filesystem use'</span>
+<span class="k">for</span><span class="w"> </span>mode<span class="w"> </span><span class="k">in</span><span class="w"> </span>space<span class="w"> </span>inodes<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="nv">opts</span><span class="o">=(</span>-lP<span class="w"> </span>-x<span class="w"> </span>tmpfs<span class="w"> </span>-x<span class="w"> </span>devtmpfs<span class="w"> </span>-x<span class="w"> </span>squashfs<span class="w"> </span>-x<span class="w"> </span>iso9660<span class="w"> </span>-x<span class="w"> </span>erofs<span class="o">)</span>
+<span class="w">    </span><span class="o">[[</span><span class="w"> </span><span class="nv">$mode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>inodes<span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">opts</span><span class="o">+=(</span>-i<span class="o">)</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nv">rows</span><span class="o">=</span><span class="k">$(</span>df<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">opts</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>fs<span class="w"> </span>total<span class="w"> </span>used<span class="w"> </span>remaining<span class="w"> </span>pct<span class="w"> </span>target<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="s2">"</span><span class="nv">$target</span><span class="s2">"</span><span class="w"> </span><span class="k">in</span><span class="w"> </span>/services<span class="p">|</span>/services/*<span class="o">)</span><span class="w"> </span><span class="k">continue</span><span class="w"> </span><span class="p">;;</span><span class="w"> </span><span class="k">esac</span>
+<span class="w">            </span><span class="nv">pct</span><span class="o">=</span><span class="si">${</span><span class="nv">pct</span><span class="p">%</span><span class="se">\%</span><span class="si">}</span>
+<span class="w">            </span>numeric<span class="w"> </span><span class="s2">"</span><span class="nv">$pct</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">continue</span>
+<span class="w">            </span>high<span class="w"> </span><span class="s2">"</span><span class="nv">$pct</span><span class="s2">"</span><span class="w"> </span><span class="m">85</span><span class="w"> </span><span class="m">95</span><span class="w"> </span><span class="s2">"</span><span class="nv">$target</span><span class="s2"> </span><span class="nv">$mode</span><span class="s2"> </span><span class="nv">$pct</span><span class="s2">% used (</span><span class="nv">$fs</span><span class="s2">)"</span>
+<span class="w">        </span><span class="k">done</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$rows</span><span class="s2">"</span>
+<span class="w">    </span><span class="k">else</span>
+<span class="w">        </span>report<span class="w"> </span>UNKNOWN<span class="w"> </span><span class="s2">"df failed for </span><span class="nv">$mode</span><span class="s2">"</span>
+<span class="w">    </span><span class="k">fi</span>
+<span class="k">done</span>
+
+section<span class="w"> </span><span class="s1">'Battery and external power'</span>
+<span class="nv">batteries</span><span class="o">=</span><span class="m">0</span>
+<span class="k">for</span><span class="w"> </span>b<span class="w"> </span><span class="k">in</span><span class="w"> </span>/sys/class/power_supply/*<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="nv">label</span><span class="o">=</span><span class="si">${</span><span class="nv">b</span><span class="p">##*/</span><span class="si">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="k">$(</span>value<span class="w"> </span><span class="s2">"</span><span class="nv">$b</span><span class="s2">/type"</span><span class="k">)</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span>Battery<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="o">[[</span><span class="w"> </span>-r<span class="w"> </span><span class="nv">$b</span>/online<span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>report<span class="w"> </span>INFO<span class="w"> </span><span class="s2">"</span><span class="nv">$label</span><span class="s2"> online=</span><span class="k">$(</span>value<span class="w"> </span><span class="s2">"</span><span class="nv">$b</span><span class="s2">/online"</span><span class="k">)</span><span class="s2">"</span>
+<span class="w">        </span><span class="k">continue</span>
+<span class="w">    </span><span class="k">fi</span>
+<span class="w">    </span><span class="o">[[</span><span class="w"> </span><span class="k">$(</span>value<span class="w"> </span><span class="s2">"</span><span class="nv">$b</span><span class="s2">/present"</span><span class="k">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">$(</span>value<span class="w"> </span><span class="s2">"</span><span class="nv">$b</span><span class="s2">/scope"</span><span class="k">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>Device<span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="k">continue</span>
+<span class="w">    </span><span class="o">((</span>++batteries<span class="o">))</span>
+<span class="w">    </span><span class="nv">charge</span><span class="o">=</span><span class="k">$(</span>value<span class="w"> </span><span class="s2">"</span><span class="nv">$b</span><span class="s2">/capacity"</span><span class="k">)</span>
+<span class="w">    </span><span class="nv">status</span><span class="o">=</span><span class="k">$(</span>value<span class="w"> </span><span class="s2">"</span><span class="nv">$b</span><span class="s2">/status"</span><span class="k">)</span>
+<span class="w">    </span><span class="nv">health</span><span class="o">=</span><span class="k">$(</span>value<span class="w"> </span><span class="s2">"</span><span class="nv">$b</span><span class="s2">/health"</span><span class="k">)</span>
+<span class="w">    </span><span class="nv">level</span><span class="o">=</span>INFO
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nv">$health</span><span class="w"> </span><span class="k">in</span><span class="w"> </span>Good<span class="p">|</span><span class="s1">'?'</span><span class="p">|</span>Unknown<span class="o">)</span><span class="w"> </span><span class="p">;;</span><span class="w"> </span>*<span class="o">)</span><span class="w"> </span><span class="nv">level</span><span class="o">=</span>WARN<span class="p">;;</span><span class="w"> </span><span class="k">esac</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span>numeric<span class="w"> </span><span class="s2">"</span><span class="nv">$charge</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>Discharging<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="o">((</span>charge&lt;<span class="o">=</span><span class="m">20</span><span class="o">))</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">level</span><span class="o">=</span>WARN
+<span class="w">        </span><span class="o">((</span>charge&lt;<span class="o">=</span><span class="m">5</span><span class="o">))</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">level</span><span class="o">=</span>CRIT
+<span class="w">    </span><span class="k">fi</span>
+<span class="w">    </span>report<span class="w"> </span><span class="s2">"</span><span class="nv">$level</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$label</span><span class="s2"> </span><span class="nv">$status</span><span class="s2"> | charge </span><span class="nv">$charge</span><span class="s2">% | health </span><span class="nv">$health</span><span class="s2"> | cycles </span><span class="k">$(</span>value<span class="w"> </span><span class="s2">"</span><span class="nv">$b</span><span class="s2">/cycle_count"</span><span class="k">)</span><span class="s2">"</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span>unit<span class="w"> </span><span class="k">in</span><span class="w"> </span>energy<span class="w"> </span>charge<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">        </span><span class="nv">full</span><span class="o">=</span><span class="k">$(</span>value<span class="w"> </span><span class="s2">"</span><span class="nv">$b</span><span class="s2">/</span><span class="si">${</span><span class="nv">unit</span><span class="si">}</span><span class="s2">_full"</span><span class="k">)</span>
+<span class="w">        </span><span class="nv">design</span><span class="o">=</span><span class="k">$(</span>value<span class="w"> </span><span class="s2">"</span><span class="nv">$b</span><span class="s2">/</span><span class="si">${</span><span class="nv">unit</span><span class="si">}</span><span class="s2">_full_design"</span><span class="k">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span>numeric<span class="w"> </span><span class="s2">"</span><span class="nv">$full</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>numeric<span class="w"> </span><span class="s2">"</span><span class="nv">$design</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">((</span>design&gt;0<span class="o">))</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">            </span><span class="nv">ratio</span><span class="o">=</span><span class="k">$((</span><span class="m">100</span><span class="o">*</span><span class="nv">full</span><span class="o">/</span><span class="nv">design</span><span class="k">))</span>
+<span class="w">            </span>high<span class="w"> </span><span class="s2">"</span><span class="k">$((</span><span class="m">100</span><span class="o">-</span><span class="nv">ratio</span><span class="k">))</span><span class="s2">"</span><span class="w"> </span><span class="m">21</span><span class="w"> </span><span class="m">41</span><span class="w"> </span><span class="s2">"</span><span class="nv">$label</span><span class="s2"> retains </span><span class="nv">$ratio</span><span class="s2">% of design capacity"</span>
+<span class="w">            </span><span class="k">break</span>
+<span class="w">        </span><span class="k">fi</span>
+<span class="w">    </span><span class="k">done</span>
+<span class="w">    </span><span class="o">[[</span><span class="w"> </span><span class="nv">$unit</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>charge<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>!<span class="w"> </span>-r<span class="w"> </span><span class="nv">$b</span>/charge_full_design<span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>report<span class="w"> </span>INFO<span class="w"> </span><span class="s2">"</span><span class="nv">$label</span><span class="s2"> design capacity unavailable"</span>
+<span class="k">done</span>
+<span class="o">((</span>batteries<span class="o">))</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>report<span class="w"> </span>INFO<span class="w"> </span><span class="s2">"No system battery detected"</span>
+
+section<span class="w"> </span><span class="s1">'Temperature sensors'</span>
+<span class="nv">count</span><span class="o">=</span><span class="m">0</span>
+<span class="k">for</span><span class="w"> </span>f<span class="w"> </span><span class="k">in</span><span class="w"> </span>/sys/class/hwmon/hwmon*/temp*_input<span class="w"> </span>/sys/class/thermal/thermal_zone*/temp<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="nv">raw</span><span class="o">=</span><span class="k">$(</span>value<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="k">)</span>
+<span class="w">    </span>numeric<span class="w"> </span><span class="s2">"</span><span class="nv">$raw</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">((</span>raw&gt;0<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>raw&lt;<span class="m">200000</span><span class="o">))</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">continue</span>
+<span class="w">    </span><span class="o">((</span>++count<span class="o">))</span>
+<span class="w">    </span><span class="nv">dir</span><span class="o">=</span><span class="si">${</span><span class="nv">f</span><span class="p">%/*</span><span class="si">}</span>
+<span class="w">    </span><span class="nv">label</span><span class="o">=</span><span class="k">$(</span>value<span class="w"> </span><span class="s2">"</span><span class="nv">$dir</span><span class="s2">/name"</span><span class="k">)</span>
+<span class="w">    </span><span class="o">[[</span><span class="w"> </span><span class="nv">$label</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'?'</span><span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">label</span><span class="o">=</span><span class="k">$(</span>value<span class="w"> </span><span class="s2">"</span><span class="nv">$dir</span><span class="s2">/type"</span><span class="k">)</span>
+<span class="w">    </span><span class="nv">sensor</span><span class="o">=</span><span class="k">$(</span>value<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">f</span><span class="p">%_input</span><span class="si">}</span><span class="s2">_label"</span><span class="k">)</span>
+<span class="w">    </span><span class="o">[[</span><span class="w"> </span><span class="nv">$sensor</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'?'</span><span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">sensor</span><span class="o">=</span><span class="si">${</span><span class="nv">f</span><span class="p">##*/</span><span class="si">}</span>
+<span class="w">    </span><span class="nv">limit</span><span class="o">=</span><span class="k">$(</span>value<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">f</span><span class="p">%_input</span><span class="si">}</span><span class="s2">_crit"</span><span class="k">)</span>
+<span class="w">    </span>numeric<span class="w"> </span><span class="s2">"</span><span class="nv">$limit</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">((</span>limit&gt;<span class="o">=</span><span class="m">20000</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>limit&lt;<span class="o">=</span><span class="m">150000</span><span class="o">))</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">limit</span><span class="o">=</span><span class="m">95000</span>
+<span class="w">    </span>high<span class="w"> </span><span class="s2">"</span><span class="nv">$raw</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="k">$((</span><span class="nv">limit</span><span class="o">-</span><span class="m">10000</span><span class="k">))</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$limit</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$label</span><span class="s2"> </span><span class="nv">$sensor</span><span class="s2"> </span><span class="k">$((</span><span class="nv">raw</span><span class="o">/</span><span class="m">1000</span><span class="k">))</span><span class="s2"> C (critical threshold </span><span class="k">$((</span><span class="nv">limit</span><span class="o">/</span><span class="m">1000</span><span class="k">))</span><span class="s2"> C)"</span>
+<span class="k">done</span>
+<span class="o">((</span>count<span class="o">))</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>report<span class="w"> </span>INFO<span class="w"> </span><span class="s2">"No readable temperature sensors"</span>
+
+section<span class="w"> </span><span class="s1">'Kernel events from this boot'</span>
+<span class="nv">logs</span><span class="o">=</span><span class="k">$(</span>journalctl<span class="w"> </span>-k<span class="w"> </span>-b<span class="w"> </span>--no-pager<span class="w"> </span>-q<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="k">)</span>
+<span class="o">[[</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$logs</span><span class="w"> </span><span class="o">]]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">logs</span><span class="o">=</span><span class="k">$(</span>dmesg<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="k">)</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-z<span class="w"> </span><span class="nv">$logs</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span>report<span class="w"> </span>UNKNOWN<span class="w"> </span><span class="s2">"Kernel logs inaccessible or empty"</span>
+<span class="k">else</span>
+<span class="w">    </span>scan<span class="o">(){</span>
+<span class="w">        </span><span class="nb">local</span><span class="w"> </span>hits
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="nv">hits</span><span class="o">=</span><span class="k">$(</span>grep<span class="w"> </span>-Ei<span class="w"> </span><span class="s2">"</span><span class="nv">$2</span><span class="s2">"</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$logs</span><span class="s2">"</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">            </span>report<span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$3</span><span class="s2"> (</span><span class="k">$(</span>grep<span class="w"> </span>-c<span class="w"> </span>.<span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$hits</span><span class="s2">"</span><span class="k">)</span><span class="s2"> matching lines, showing last 5)"</span>
+<span class="w">            </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="w"> </span><span class="s2">"</span><span class="nv">$hits</span><span class="s2">"</span>
+<span class="w">        </span><span class="k">else</span>
+<span class="w">            </span>report<span class="w"> </span>OK<span class="w"> </span><span class="s2">"No matches for </span><span class="nv">$3</span><span class="s2"> in available logs"</span>
+<span class="w">        </span><span class="k">fi</span>
+<span class="w">    </span><span class="o">}</span>
+<span class="w">    </span>scan<span class="w"> </span>CRIT<span class="w"> </span><span class="s1">'I/O error|EXT4-fs error|BTRFS (error|critical)|XFS .*corruption|uncorrectable (memory|ECC) error|EDAC MC[0-9]+: [0-9]+ UE|machine check exception'</span><span class="w"> </span><span class="s1">'Storage or uncorrectable hardware errors'</span>
+<span class="w">    </span>scan<span class="w"> </span>WARN<span class="w"> </span><span class="s1">'hardware error|EDAC MC[0-9]+: [0-9]+ CE|corrected memory error|out of memory:|oom-kill:|thermal throttling|temperature above threshold|nvme.*timeout|ata[0-9].*hard resetting link'</span><span class="w"> </span><span class="s1">'Hardware, memory pressure or thermal events'</span>
+<span class="k">fi</span>
+section<span class="w"> </span><span class="s1">'Services'</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-d<span class="w"> </span>/run/systemd/system<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nv">failed</span><span class="o">=</span><span class="k">$(</span>timeout<span class="w"> </span><span class="m">10</span><span class="w"> </span>systemctl<span class="w"> </span>--failed<span class="w"> </span>--type<span class="o">=</span>service<span class="w"> </span>--no-legend<span class="w"> </span>--plain<span class="w"> </span>--no-pager<span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$failed</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">            </span>report<span class="w"> </span>WARN<span class="w"> </span><span class="s2">"Failed services"</span>
+<span class="w">            </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'%s\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$failed</span><span class="s2">"</span>
+<span class="w">        </span><span class="k">else</span>
+<span class="w">            </span>report<span class="w"> </span>OK<span class="w"> </span><span class="s2">"No failed systemd services"</span>
+<span class="w">        </span><span class="k">fi</span>
+<span class="w">    </span><span class="k">else</span>
+<span class="w">        </span>report<span class="w"> </span>UNKNOWN<span class="w"> </span><span class="s2">"Cannot query systemd"</span>
+<span class="w">    </span><span class="k">fi</span>
+<span class="k">else</span>
+<span class="w">    </span>report<span class="w"> </span>INFO<span class="w"> </span><span class="s2">"systemd unavailable"</span>
+<span class="k">fi</span>
+<span class="nv">code</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="nv">result</span><span class="o">=</span><span class="s2">"No alerts"</span>
+<span class="o">((</span>missing<span class="o">))</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nv">code</span><span class="o">=</span><span class="m">3</span><span class="p">;</span><span class="w"> </span><span class="nv">result</span><span class="o">=</span>INCOMPLETE<span class="p">;</span><span class="w"> </span><span class="o">}</span>
+<span class="o">((</span>warn<span class="o">))</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nv">code</span><span class="o">=</span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="nv">result</span><span class="o">=</span>WARNING<span class="p">;</span><span class="w"> </span><span class="o">}</span>
+<span class="o">((</span>crit<span class="o">))</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nv">code</span><span class="o">=</span><span class="m">2</span><span class="p">;</span><span class="w"> </span><span class="nv">result</span><span class="o">=</span>CRITICAL<span class="p">;</span><span class="w"> </span><span class="o">}</span>
+<span class="nb">printf</span><span class="w"> </span><span class="s1">'\n%s | critical=%d warnings=%d unknown=%d | exit=%d\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$result</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$crit</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$warn</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$missing</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$code</span><span class="s2">"</span>
+<span class="nb">exit</span><span class="w"> </span><span class="s2">"</span><span class="nv">$code</span><span class="s2">"</span>
+EOF
+chmod<span class="w"> </span>a+rx<span class="w"> </span>igel_endpoint_health.sh
 </code></pre></div></td></tr></table></div>
 
 

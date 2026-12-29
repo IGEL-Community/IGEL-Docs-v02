@@ -22,7 +22,7 @@ A recipe is a folder of metadata files and scripts that the IGEL App Creator Por
 - [IGEL Community Docs: HOWTO Add Applications](./HOWTO-Add-Applications.md)
 - [IGEL Community Docs: HOWTO Docker - Using IGEL OS App SDK Docker image](./HOWTO-Docker.md#using-igel-os-app-sdk-docker-image)
 - [IGEL Community Slack: #igel-app-creator-portal](https://igelcommunity.slack.com/archives/C08D44B2J2X)
-- [IGEL KB: Difference between Apps Created by IGEL and Apps Created by IGEL Ready Partners](https://kb.igel.com/en/apps-created-by-igel-ready-partners/current/difference-between-apps-created-by-igel-and-apps-created-by-igel-ready-partners) -- IGEL supports only the apps IGEL creates
+- [IGEL KB: Difference between Apps Created by IGEL and Apps Created by IGEL Ready Partners](https://kb.igel.com/en/apps-created-by-igel-ready-partners/current/difference-between-apps-created-by-igel-and-apps-c) -- IGEL supports only the apps IGEL creates
 
 **Please Note:**
 

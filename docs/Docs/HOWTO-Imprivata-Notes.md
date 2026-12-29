@@ -14,10 +14,6 @@
 
 ## [IGEL KB: Configuration of the IGEL Agent for Imprivata on IGEL OS](https://kb.igel.com/en/igel-apps/current/configuration-of-the-igel-agent-for-imprivata-on-i)
 
-## [IGEL KB: Imprivata on OS 11](https://kb.igel.com/en/igel-os/11.10/imprivata-1)
-
-## [IGEL KB: Imprivata Articles on OS 11](https://kb.igel.com/en/igel-os/11.10/imprivata-1)
-
 ## [IGEL KB: IGEL Agent for Imprivata (IAFI) Configuration Guide](https://kb.igel.com/en/igel-apps/current/igel-agent-for-imprivata-iafi-configuration-guide)
 
 ## [IGEL KB: IGEL Agent for Imprivata (IAFI) Articles](https://kb.igel.com/en/igel-apps/current/igel-agent-for-imprivata-iafi-articles)

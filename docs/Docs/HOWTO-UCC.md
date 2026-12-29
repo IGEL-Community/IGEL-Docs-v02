@@ -178,7 +178,7 @@ Compatibility lists for Cisco Webex Meetings VDI & Cisco Webex App VDI:
  
  **Must** keep up the race to stay on latest version of IGEL OS so as to not fall out of sync with backend releases as noted in links above.
 
- For example, when the latest version was 43.5, then [IGEL OS 11.08.248](https://github.com/IGEL-Community/IGEL-Docs/blob/main/Docs/ReleaseNotes/01-OS11/readme11.08.248.txt) is needed since it includes the plugin for Cisco Webex Meetings VDI plugin 42.10.
+ For example, when the latest version was 43.5, then [IGEL OS 11.08.248](./ReleaseNotes/01-OS11/readme11.08.248.txt) is needed since it includes the plugin for Cisco Webex Meetings VDI plugin 42.10.
 
 -----
 
@@ -392,7 +392,7 @@ The removal of NPAPI support by Firefox will affect user experience for users wh
 
 There are two options how to configure the virtual channel allow list for enabling FabulaTech in a Citrix Virtual Apps and Desktops environment: Allowing all virtual channels or Allowing all Citrix channels and FabulaTech channel. Both settings need to be set on VDA level. The required configuration can be found in the Citrix farm policies. The setting’s name is "Virtual channel allow list".
 
-- [FabulaTech Support: Adding FabulaTech to the Virtual Channel Allow List of Citrix](https://www.fabulatech.com/support-articles/citrix-allow-list.html)
+- [FabulaTech Support: Adding FabulaTech to the Virtual Channel Allow List of Citrix](https://www.fabulatech.com/articles/citrix-allow-list.html)
 
 -----
 

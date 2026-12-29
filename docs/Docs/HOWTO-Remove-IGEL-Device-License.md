@@ -4,7 +4,7 @@
 
 ## UMS 12
 
-[Resetting a Device to Factory Defaults via the IGEL UMS Web App](https://kb.igel.com/en/universal-management-suite/current/how-to-reset-a-device-to-factory-defaults-via-the-)
+[Resetting a Device to Factory Defaults via the IGEL UMS Web App](https://kb.igel.com/en/universal-management-suite/current/how-to-reset-a-device-to-factory-defaults-via-the-igel-ums-web-app)
 
 [Recycle Bin - Deleting Objects in the IGEL UMS](https://kb.igel.com/en/universal-management-suite/current/recycle-bin-deleting-objects-in-the-igel-ums)
 

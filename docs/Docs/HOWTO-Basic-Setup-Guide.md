@@ -92,7 +92,7 @@ If a device does not appear on either the IGEL Ready Showcase or the IGEL list o
 
 ### Option 3: Purchase a UD Pocket from IGEL
 
-The [UD Pocket (UDP)](https://kb.igel.com/hardware/current/ud-pocket-powered-by-igel-ud-pocket) is a keychain-sized USB drive that comes preloaded with IGEL OS. You can plug it into an x86 device that meets the minimum requirements and boot from USB to access the same IGEL OS experience you’d get if you converted the device. The difference? The UD Pocket is portable and preserves the underlying OS on the hardware you plug it into, making it the perfect BYOD solution.
+The [UD Pocket (UDP)](https://kb.igel.com/en/hardware/current/ud-pocket-2) is a keychain-sized USB drive that comes preloaded with IGEL OS. You can plug it into an x86 device that meets the minimum requirements and boot from USB to access the same IGEL OS experience you’d get if you converted the device. The difference? The UD Pocket is portable and preserves the underlying OS on the hardware you plug it into, making it the perfect BYOD solution.
 
 Once you’ve chosen your hardware and installed or booted IGEL OS on it, you are now ready to install the UMS server and put a Demo License on your IGEL endpoints!
 
@@ -661,7 +661,7 @@ There are multiple ways to register your IGEL endpoints with UMS:
 1. Manually Scan for your IGEL Endpoints.
 2. Set up a DNS Record or DHCP Tag for automatic registration.
 
-**Note:** [Registration of a Device in the IGEL UMS Fails](https://kb.igel.com/en/universal-management-suite/current/troubleshooting-registration-of-a-device-via-scann)
+**Note:** [Registration of a Device in the IGEL UMS Fails](https://kb.igel.com/en/universal-management-suite/current/troubleshooting-registration-of-a-device-via-scanning-for-devices-fails)
 
 ### Manually Scan for your IGEL Endpoints
 

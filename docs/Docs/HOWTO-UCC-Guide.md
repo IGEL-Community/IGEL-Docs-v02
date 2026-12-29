@@ -1049,7 +1049,7 @@ Additional information you will find here: [Configuring Media Optimization for M
 
 **Troubleshooting**
 
-[All VMware articles for Troubleshooting MS Teams Optimization](https://kb.vmware.com/s/global-search/%40uri#q=HorizonTeamsOptimization&t=MoreContent&sort=relevancy)
+[All VMware articles for Troubleshooting MS Teams Optimization](https://kb.omnissa.com/s/global-search/%40uri?utm_source=chatgpt.com#q=HorizonTeamsOptimization&t=MoreContent&sort=relevancy&f:@commonlanguage=[English])
 
 Sometimes it is also helpful to do a connection check on the endpoint. Execute these lines inside a local terminal and you can check if the needed addresses and ports can be reached:
 
@@ -1326,7 +1326,7 @@ To enable media optimization for Teams, set the following registry key on the ho
 
 **Install the Teams WebSocket Service**
 
-Install the latest version of the [Remote Desktop WebRTC Redirector Service](https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE4YM8L) on your VM image. If you encounter an installation error, install the latest [Microsoft Visual C++ Redistributable](https://support.microsoft.com/help/2977003/the-latest-supported-visual-c-downloads) and try again.
+Install the latest version of the [Remote Desktop WebRTC Redirector Service](https://aka.ms/msrdcwebrtcsvc/msi) on your VM image. If you encounter an installation error, install the latest [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?utm_source=chatgpt.com) and try again.
 
 **Latest WebSocket Service versions**
 

@@ -167,7 +167,7 @@ Open the following link and type in command to get examples of usage - [Cheat Sh
 |---------|------|-------------------------------------------|--------------------------------------------|
 | get_icg_info                                          | :material-check-bold: | :material-close-circle:| Get ICG connection information |
 | get_rmsettings                                          | :material-check-bold: | :material-close-circle:| Get UMS config (reboot to apply)                            |
-| [icg-config](Cheatsheet-IGELOS-General.md#icgconfig)    | :material-check-bold: | :material-close-circle:| IGEL Cloud Gateway config; with url and mass deployment key |
+| [icg-config](Cheatsheet-IGELOS-General.md#icg-config)    | :material-check-bold: | :material-close-circle:| IGEL Cloud Gateway config; with url and mass deployment key |
 | icg-setup                                               | :material-check-bold: | :material-close-circle:| Start the ICG GUI Setup or with parameters the CLI          |
 | rmagent_cli                                             | :material-check-bold: | :material-close-circle:| UMS Agent commandline                                       |
 | rmagent-devattrs-enum | :material-check-bold: | :material-check-bold:| Lists all device attributes including the current value for this device. The enumeration is ordered according to the attribute's order id. |

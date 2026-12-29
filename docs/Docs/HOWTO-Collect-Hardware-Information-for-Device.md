@@ -450,7 +450,7 @@ update
 
 - [Secured-Core PCs: Microsoft 3d-Party UEFI Certificate for Secure Boot](https://kb.igel.com/security-safety/current/secured-core-pcs-microsoft-3rd-party-uefi-certific)
 
-- [Dynabook Setup TECRA A40-J (PMM10U) || Version: PMM10U-00101U](https://github.com/IGEL-Community/IGEL-Docs/blob/main/Docs/HOWTO-Dynabook-Setup.md)
+- [Dynabook Setup TECRA A40-J (PMM10U) || Version: PMM10U-00101U](HOWTO-Dynabook-Setup.md)
 
 - [Lenovo - PSREF Product Specifications Reference](https://psref.lenovo.com/)
 
@@ -460,7 +460,7 @@ update
 
   - <a href="../Scripts/HOWTO-Collect-Hardware-Information-for-Device-set-BOOT-PWD.sh" download>Sample script to set BIOS password</a>
 
-- [Laptop Docking Station - HP USB-C Dock G5](https://kb.igel.com/en/igel-os/11.10/resolved-issues-11-10-100). Link to HP's web site -- [LINK](https://www.hp.com/us-en/shop/pdp/hp-usb-c-dock-g5-p-5tw10aa-aba-1). This device will work for other laptops that support USB-C docks. IGEL UMS supports firmware updates to this dock.
+- [Laptop Docking Station - HP USB-C Dock G5](https://kb.igel.com/en/hardware/current/devices-supported-by-igel-os-12-1#HP-Docking-Stations).  Link to HP's web site -- [LINK](https://www.hp.com/us-en/shop/pdp/hp-usb-c-dock-g5-p-5tw10aa-aba-1). This device will work for other laptops that support USB-C docks. IGEL UMS supports firmware updates to this dock.
 
 - [Microsoft Surface: If a feature requires linux-surface kernel then that feature will not work with IGEL](https://github.com/linux-surface/linux-surface/wiki/Supported-Devices-and-Features#feature-matrix)
 

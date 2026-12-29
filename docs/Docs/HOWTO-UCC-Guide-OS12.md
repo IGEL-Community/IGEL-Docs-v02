@@ -91,7 +91,7 @@ Create a Profile based on the [Zoom Media Plugins for VDI](https://app.igel.com/
 
 ### Citrix Base configuration (HDX optimized) for CWA 2505
 
-- [Citrix Workspace App for Linux 2505](https://www.citrix.com/downloads/workspace-app/linux/workspace-app-for-linux-latest.html)
+- [Citrix Workspace App for Linux](https://www.citrix.com/downloads/workspace-app)
 
 Create a Profile based on the [Citrix Workspace App](https://app.igel.com/cwa/).
 

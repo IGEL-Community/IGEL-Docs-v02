@@ -24,15 +24,6 @@ flowchart LR
     style E fill:#828282
 ```
 
-### Steps to request a Private Build
-
-- Log onto [IGEL Community on Slack](https://www.igelcommunity.com/)
-- Select channel [#new-product-releases](https://igelcommunity.slack.com/archives/C8EQWAPAP)
-- The release is available by using the `Workflow Feature`. Click on `+`, then select `Software Request 01` and fill out the data needed.
-
-![requestrelease](../../Images/IGEL-OS-Branches-01.png)
-
-
 -----
 
 ## IGEL OS 11.11

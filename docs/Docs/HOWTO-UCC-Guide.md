@@ -504,7 +504,7 @@ Install the right software at the backend infrastructure:
 
 Cisco WebEx
 
-[Only 64-bit installer](https://binaries.webex.com/Webex-Desktop-Windows-x64-Combined-VDI-Gold/20230711062013/WebexBundle.msi)
+[Only 64-bit installer](https://help.webex.com/en-us/article/ntp1us7/Webex-App-%7C-VDI-release-notes?utm_source=chatgpt.com)
 
 Next, install the Host Installer package, Webex.msi, in the VDI image. 
 You can use the following commands to do this:
@@ -904,7 +904,7 @@ Check if you have the right Connection configuration:
 
 Install the right software at the backend infrastructure: 
 
-[Only 64-bit installer](https://binaries.webex.com/Webex-Desktop-Windows-x64-Combined-VDI-Gold/20230711062013/WebexBundle.msi)
+[Only 64-bit installer](https://help.webex.com/en-us/article/dyitdcb?utm_source=chatgpt.com)
 
 Next, install the Host Installer package, Webex.msi, in the VDI image. 
 You can use the following commands to do this:

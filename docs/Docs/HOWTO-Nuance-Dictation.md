@@ -1,8 +1,8 @@
 # HOWTO Nuance Dictation
 
-## [Nuance Compatibility with Citrix](https://kb.igel.com/en/igel-os/current/nuance-compatibility)
+## [Profile Templates for Dictation](https://kb.igel.com/en/igel-apps/current/iafi-profile-templates#Non-workflow-Templates:)
 
-## [Dragon Medical One Desktop Application 2023.4](https://isupportcontent.nuance.com/healthcare/documents/relnotes/direct/SOD_RELEASE_NOTES_2023.4_US.htm)
+## [Dragon Medical One Desktop Application](https://learn.microsoft.com/en-us/industry/healthcare/dragon-medical-one/release-notes/)
 
 ## USB Devices and UCC
 

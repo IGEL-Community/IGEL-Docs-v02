@@ -4011,7 +4011,7 @@ C{Onbarding}</code></pre>
 <h4 id="public-ca-certificate">Public CA Certificate</h4>
 <p>ICG supports public CA root certificates. The public end certificate must also be imported into the UMS in two parts: the certificate file and the private key file. You will typically extract these parts from a PFX file by using a tool like OpenSSL. As an added benefit to using a public certificate, you will not be required to type in the missing fingerprint field when authenticating a device to the ICG server. This will be fully explained under the ICG Installation section.</p>
 <p>Extracting Parts of a PFX Certificate Using OpenSSL</p>
-<p>You will need to follow these instructions prior to the ICG installation if you plan on using either an internal CA certificate or a public CA certificate. <a href="https://www.ibm.com/docs/en/arl/9.7?topic=certification-extracting-certificate-keys-from-pfx-file">Here is another guide to using OpenSSL</a> which you may find helpful.</p>
+<p>You will need to follow these instructions prior to the ICG installation if you plan on using either an internal CA certificate or a public CA certificate. <a href="https://docs.openssl.org/4.1/man1/openssl-pkcs12/">Here is another guide to using OpenSSL</a> which you may find helpful.</p>
 <p>Here are the steps to take to extract certs and private keys from a PFX:</p>
 <ol>
 <li>Obtain your certificate (PFX file) from your certificate authority.</li>

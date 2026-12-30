@@ -903,7 +903,7 @@ xmodmap -e 'keycode 37 = Control_L'
 
 command-line X11 automation tool
 
-- [Automating X11 with xdotool (with examples)](https://commandmasters.com/commands/xdotool-linux/)
+- [Automating X11 with xdotool](https://manpages.debian.org/bookworm/xdotool/xdotool.1.en.html?utm_source=chatgpt.com)
 
 ## xinput
 

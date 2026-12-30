@@ -348,7 +348,7 @@ Use pfSense to create firewall (DMZ)
 
 -	Place the ICG and IGEL OS clients outside the firewall (internet)
 -	Place the UMS inside the firewall (company network)
--	Follow this guide for setting up pfSense - [LINK](https://resources.infosecinstitute.com/topic/setting-pentest-lab-pfsense-virtualbox/)
+-	Follow this guide for setting up pfSense - [LINK](https://www.infosecinstitute.com/resources/penetration-testing/setting-pentest-lab-pfsense-virtualbox/)
 -	Setup network discovery and security auditing software (Zenmap) to probe the servers and find open ports - [LINK](https://nmap.org/zenmap/)
 
 ![image01](Images/HOWTO-Setup-Lab-Sandbox-Environment-01.png)

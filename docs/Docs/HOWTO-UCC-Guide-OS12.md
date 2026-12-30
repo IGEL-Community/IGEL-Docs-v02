@@ -1180,7 +1180,7 @@ Create a Profile based on the [Cisco Jabber VDI](https://app.igel.com/cisco_jvdi
 
 Install the right software at the backend infrastructure [Jabber Softphone for VDI - Windows](https://software.cisco.com/download/home/286304684/type/283802941/release/15.0(0))
 
-How to install: [Deployment and Installation Guide for Cisco Jabber Softphone for VDI Release](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/jvdi/14_1/jvdi_b_deploy-install-jvdi-141.pdf)
+How to install: [Deployment and Installation Guide for Cisco Jabber Softphone for VDI Release](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/jvdi/14_1/jvdi_b_deploy-install-jvdi-141.pdf). [Cisco Jabber Softphone for VDI - Documentation](https://www.cisco.com/c/en/us/support/collaboration-endpoints/virtualization-experience-media-engine/series.html)
 
 all clients are available on this page [Cisco Jabber VDI](https://www.webex.com/downloads/jabber/jabber-vdi.html)
 

@@ -176,7 +176,7 @@ openconnect --protocol=gp -c 'URL-CERT' -k 'URL-KEY' -u 'placeholder' vpn.exampl
 
 - IGEL Knowledge Base: [OpenVPN](https://kb.igel.com/en/igel-os/current/openvpn)
 
-- [Reference manual for OpenVPN](https://openvpn.net/community-resources/reference-manual-for-openvpn-2-6/)
+- [Reference manual for OpenVPN](https://openvpn.net/community-docs/community-articles/openvpn-2-7-manual/)
 
 - [11.08.440](ReleaseNotes/01-OS11/readme11.08.440.txt), released on 16-August-2023, added the following:
 

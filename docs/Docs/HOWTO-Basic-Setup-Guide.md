@@ -865,7 +865,7 @@ ICG supports public CA root certificates. The public end certificate must also b
 
 Extracting Parts of a PFX Certificate Using OpenSSL
 
-You will need to follow these instructions prior to the ICG installation if you plan on using either an internal CA certificate or a public CA certificate. [Here is another guide to using OpenSSL](https://www.ibm.com/docs/en/arl/9.7?topic=certification-extracting-certificate-keys-from-pfx-file) which you may find helpful.
+You will need to follow these instructions prior to the ICG installation if you plan on using either an internal CA certificate or a public CA certificate. [Here is another guide to using OpenSSL](https://docs.openssl.org/4.1/man1/openssl-pkcs12/) which you may find helpful.
 
 Here are the steps to take to extract certs and private keys from a PFX:
 

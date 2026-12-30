@@ -188,7 +188,7 @@ Sample profile to use with 11.08.360 and above for HDX webcam redirection. Teste
 
 <a href="../Profiles/HOWTO-UCC-Citrix-Global-64bit-Webcam-Delay-Type-2-Manual-Config-Logitech-HD-Pro-Webcam-C920.xml" download> HOWTO-UCC-Citrix-Global-64bit-Webcam-Delay-Type-2-Manual-Config-Logitech-HD-Pro-Webcam-C920</a> 
 
-[KB: HDX Multimedia Settings for an IGEL OS Citrix Session](https://kb.igel.com/en/igel-os/current/hdx-multimedia-settings-for-an-igel-os-citrix-sess)
+[KB: HDX Multimedia Settings for an IGEL OS Citrix Session](https://kb.igel.com/en/igel-os/current/hdx-multimedia-settings-for-an-igel-os-citrix-session)
  
 Also, please note that if using Chromium to connect to Citrix to set the following in the registry for the session:
 
